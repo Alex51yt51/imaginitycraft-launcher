@@ -7,7 +7,7 @@
 <meta name="description" content="Los cumples del grupo: cuenta atrás, una tarjeta para cada amigo, frases del chat y calendario de Carmen, Chey, Gisela, Omy, Diana, Xavi, Hugo, Nis, Maria y Mou." />
 <meta name="theme-color" content="#0a0618" />
 <meta property="og:title" content="🎉 Cumples de la pandilla" />
-<meta property="og:description" content="Cuenta atrás, una tarjeta para cada amigo y las frases del chat. Entra y sopla las velas." />
+<meta property="og:description" content="Cuenta atrás, una tarjeta para cada amigo, la rueda del año y las frases del chat. Entra y felicita." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -828,192 +828,6 @@
     color: rgba(255,255,255,.22);
   }
 
-  /* ================= sopla las velas ================= */
-  .cake-zone {
-    --lit: 1;
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
-    align-items: center;
-    padding: 34px clamp(20px, 4vw, 44px) 30px;
-    margin-bottom: 58px;
-    border-radius: var(--radius);
-    background:
-      radial-gradient(520px 320px at 74% 42%, rgba(255, 190, 90, calc(.2 * var(--lit))), transparent 70%),
-      linear-gradient(165deg, rgba(48, 26, 96, .82), rgba(22, 12, 48, .9));
-    border: 1px solid var(--stroke);
-    box-shadow: var(--shadow-xl);
-    overflow: hidden;
-    transition: background .6s ease;
-  }
-  .cake-copy h2 {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(26px, 4vw, 38px);
-    line-height: 1.05;
-    letter-spacing: .02em;
-    text-transform: uppercase;
-  }
-  .cake-copy h2 em {
-    font-style: normal;
-    background: linear-gradient(90deg, #ffd97d, #ff5fa2);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .cake-copy p { margin-top: 10px; color: var(--muted); font-weight: 700; line-height: 1.55; max-width: 40ch; }
-  .cake-copy p b { color: var(--text); }
-  .cake-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
-  .btn.small { font-size: 15px; padding: 12px 24px; }
-  .btn.small[aria-pressed="true"] {
-    background: linear-gradient(135deg, #ffd0e2, #ff5fa2);
-    box-shadow: 0 16px 40px rgba(255, 95, 162, .45);
-  }
-  .mic-meter {
-    margin-top: 14px;
-    height: 8px;
-    max-width: 260px;
-    border-radius: 99px;
-    background: rgba(255,255,255,.08);
-    overflow: hidden;
-  }
-  .mic-meter i {
-    display: block;
-    height: 100%;
-    width: 0%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #5eead4, #ffd97d, #ff5fa2);
-    transition: width .08s linear;
-  }
-  .cake-count {
-    margin-top: 14px;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .cake { position: relative; width: min(100%, 340px); margin: 0 auto; padding-top: 44px; }
-  .cake::before {
-    content: "";
-    position: absolute;
-    left: 50%; top: 0;
-    width: 120%; height: 150px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(255, 200, 100, .5), transparent);
-    opacity: var(--lit);
-    filter: blur(10px);
-    transition: opacity .5s ease;
-    pointer-events: none;
-  }
-  .candles {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    gap: 6px;
-    height: 58px;
-    margin-bottom: -4px;
-  }
-  .candle {
-    position: relative;
-    width: 15px;
-    height: 46px;
-    padding: 0;
-    border: 0;
-    border-radius: 4px 4px 2px 2px;
-    background: repeating-linear-gradient(140deg, var(--accent) 0 6px, #fff7fb 6px 10px);
-    box-shadow: inset -3px 0 0 rgba(0,0,0,.18), 0 4px 10px rgba(0,0,0,.25);
-    cursor: pointer;
-  }
-  .candle:nth-child(even) { height: 52px; }
-  .candle::before {
-    content: "";
-    position: absolute;
-    left: 50%; top: -7px;
-    width: 2px; height: 8px;
-    border-radius: 2px;
-    background: #2b1a10;
-    transform: translateX(-50%);
-  }
-  .candle:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
-  .flame {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 4px);
-    width: 13px; height: 24px;
-    margin-left: -6.5px;
-    border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-    background: radial-gradient(ellipse at 50% 72%, #fff 0 16%, #ffe38a 30%, #ffae42 58%, rgba(255, 90, 60, 0) 74%);
-    filter: drop-shadow(0 0 7px rgba(255, 190, 90, .95));
-    transform-origin: 50% 90%;
-    animation: flicker .16s ease-in-out infinite alternate;
-    transition: opacity .25s ease, transform .25s ease;
-    pointer-events: none;
-  }
-  .candle:nth-child(3n) .flame { animation-duration: .21s; }
-  .candle:nth-child(3n+1) .flame { animation-duration: .13s; }
-  @keyframes flicker {
-    from { transform: scale(1, 1) rotate(-3deg); }
-    to   { transform: scale(.9, 1.1) rotate(3deg); }
-  }
-  .smoke {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 6px);
-    width: 7px; height: 7px;
-    margin-left: -3.5px;
-    border-radius: 50%;
-    background: rgba(225, 220, 245, .55);
-    opacity: 0;
-    pointer-events: none;
-  }
-  .candle.out .flame { opacity: 0; transform: scale(.15) translateY(8px); animation: none; }
-  .candle.out .smoke { animation: smoke 1.8s ease-out forwards; }
-  @keyframes smoke {
-    0%   { opacity: .75; transform: translate(0, 0) scale(1); }
-    100% { opacity: 0;   transform: translate(6px, -52px) scale(4.5); }
-  }
-  .tier { position: relative; margin-inline: auto; }
-  .tier.top {
-    width: 80%;
-    height: 58px;
-    border-radius: 16px 16px 10px 10px;
-    background:
-      radial-gradient(circle at 11px 0, #fff1f7 11px, transparent 12px) 0 9px / 22px 22px repeat-x,
-      linear-gradient(#fff1f7, #fff1f7) top / 100% 12px no-repeat,
-      linear-gradient(180deg, #ff9cc4, #ff5fa2);
-    box-shadow: inset 0 -6px 0 rgba(0,0,0,.12);
-  }
-  .tier.bottom {
-    width: 100%;
-    height: 78px;
-    margin-top: -2px;
-    border-radius: 18px 18px 12px 12px;
-    background:
-      radial-gradient(circle, #ffd97d 3px, transparent 4px) 8px 46px / 24px 24px repeat-x,
-      radial-gradient(circle at 13px 0, #f3e8ff 13px, transparent 14px) 0 10px / 26px 26px repeat-x,
-      linear-gradient(#f3e8ff, #f3e8ff) top / 100% 12px no-repeat,
-      linear-gradient(180deg, #a78bfa, #6d4ad8);
-    box-shadow: inset 0 -8px 0 rgba(0,0,0,.14);
-  }
-  .plate {
-    width: 112%;
-    height: 18px;
-    margin: -6px 0 0 -6%;
-    border-radius: 50%;
-    background: linear-gradient(180deg, #f1edff, #a99cd6);
-    box-shadow: 0 20px 34px rgba(0,0,0,.55);
-  }
-  .cake-zone.wished .cake { animation: cakeHop .7s cubic-bezier(.2,.8,.3,1.4); }
-  @keyframes cakeHop {
-    0%, 100% { transform: translateY(0); }
-    40% { transform: translateY(-14px) rotate(-1.5deg); }
-  }
-
   /* ================= la rueda del año ================= */
   .year {
     display: grid;
@@ -1436,11 +1250,7 @@
     .hero-kicker { margin-inline: auto; }
     .wrap { padding-top: 18px; }
     .rays { width: 260px; height: 260px; top: -16px; }
-    .cake-zone, .year { grid-template-columns: 1fr; }
-    .cake-copy { text-align: center; }
-    .cake-copy p { margin-inline: auto; }
-    .cake-btns { justify-content: center; }
-    .mic-meter { margin-inline: auto; }
+    .year { grid-template-columns: 1fr; }
     .wheel { max-width: 420px; }
   }
 
@@ -1457,8 +1267,6 @@
     .countdown { gap: 6px; }
     .cd-cell { padding-inline: 3px; }
     .cd-lbl { letter-spacing: .1em; }
-    .candles { gap: 4px; }
-    .candle { width: 13px; }
     .sheet-panel { padding: 22px 16px 18px; }
     .actions { flex-direction: column; }
     .section-title { font-size: 22px; }
@@ -1530,7 +1338,7 @@
         <div class="hero-visual">
           <div class="rays" aria-hidden="true"></div>
           <button class="portrait" id="heroPortrait" type="button">
-            <img id="heroImg" src="img/carmen.webp" alt="" width="520" height="520" />
+            <img id="heroImg" src="img/carmen.webp?v=3" alt="" width="520" height="520" />
             <span class="bday" id="heroCake" aria-hidden="true">🎂</span>
           </button>
           <button class="btn" id="celebrate" type="button">🎉 Celebrar</button>
@@ -1548,29 +1356,6 @@
     <span class="orn" aria-hidden="true"></span>
   </div>
   <section class="grid" id="grid"></section>
-
-  <div class="section-head reveal">
-    <span class="section-title">Sopla las <em>velas</em></span>
-    <span class="orn" aria-hidden="true"></span>
-  </div>
-  <section class="cake-zone reveal" id="cakeZone" aria-labelledby="cakeTitle">
-    <div class="cake-copy">
-      <h2 id="cakeTitle">Una vela por <em>cada amigo</em></h2>
-      <p id="cakeHint">Sopla al micro o toca las velas para apagarlas, y pide un deseo.</p>
-      <div class="cake-btns">
-        <button class="btn small" id="micBtn" type="button" aria-pressed="false">🎤 Soplar con el micro</button>
-        <button class="tool" id="relight" type="button" hidden>🕯️ Encender otra vez</button>
-      </div>
-      <div class="mic-meter" id="micMeter" hidden aria-hidden="true"><i></i></div>
-      <p class="cake-count" id="cakeCount" aria-live="polite"></p>
-    </div>
-    <div class="cake" aria-label="Tarta con velas">
-      <div class="candles" id="candles"></div>
-      <div class="tier top" aria-hidden="true"></div>
-      <div class="tier bottom" aria-hidden="true"></div>
-      <div class="plate" aria-hidden="true"></div>
-    </div>
-  </section>
 
   <div class="section-head reveal">
     <span class="section-title">La rueda <em>del año</em></span>
@@ -1794,7 +1579,7 @@
     PEOPLE.slice(0, 5).forEach(p => {
       const a = document.createElement("span");
       a.className = "mini";
-      a.innerHTML = `<img src="img/${slug(p.name)}-sm.webp" alt="" width="160" height="160" loading="lazy" />`;
+      a.innerHTML = `<img src="img/${slug(p.name)}-sm.webp?v=3" alt="" width="160" height="160" loading="lazy" />`;
       host.appendChild(a);
     });
     const more = document.createElement("span");
@@ -1821,7 +1606,7 @@
   document.getElementById("heroDate").innerHTML =
     `${nextUp.emoji} ${longDate(nextUp.month, nextUp.day)} <span class="zod">${nextUp.zodiac.sym} ${nextUp.zodiac.name}</span>`;
   document.getElementById("heroCake").textContent = isToday ? "🥳" : "🎂";
-  document.getElementById("heroImg").src = `img/${slug(nextUp.name)}.webp`;
+  document.getElementById("heroImg").src = `img/${slug(nextUp.name)}.webp?v=3`;
   document.getElementById("heroImg").alt = `Avatar de ${nextUp.name}`;
   document.getElementById("heroPortrait").setAttribute("aria-label", `Felicitar a ${nextUp.name}`);
   document.getElementById("heroPortrait").addEventListener("click", () => openSheet(nextUp));
@@ -1916,7 +1701,7 @@
       <div class="card-inner">
         <div class="glare" aria-hidden="true"></div>
         <div class="card-top">
-          <div class="ava" aria-hidden="true"><img src="img/${id}-sm.webp" alt="" width="160" height="160" loading="lazy" /></div>
+          <div class="ava" aria-hidden="true"><img src="img/${id}-sm.webp?v=3" alt="" width="160" height="160" loading="lazy" /></div>
           <div class="card-id">
             <h3>${p.name}</h3>
             <p>${p.emoji} ${whenText} · ${p.zodiac.sym}</p>
@@ -2118,7 +1903,7 @@
       const hh = 9 + i;
       const mm = String((hash(text) % 50) + 10).slice(0, 2);
       row.innerHTML = `
-        <div class="chat-ava" aria-hidden="true"><img src="img/${slug(who.name)}-sm.webp" alt="" width="160" height="160" loading="lazy" /></div>
+        <div class="chat-ava" aria-hidden="true"><img src="img/${slug(who.name)}-sm.webp?v=3" alt="" width="160" height="160" loading="lazy" /></div>
         <div class="chat-bubble" role="button" tabindex="0">
           <span class="chat-name">${who.name}</span>
           ${text}
@@ -2196,7 +1981,7 @@
     sheetIdx = (hash(p.name) + new Date().getDate()) % list.length;
     sheet.style.setProperty("--accent", p.accent);
     const img = document.getElementById("sheetImg");
-    img.src = `img/${slug(p.name)}.webp`;
+    img.src = `img/${slug(p.name)}.webp?v=3`;
     img.alt = `Avatar de ${p.name}`;
     document.getElementById("sheetName").textContent = p.name;
     document.getElementById("sheetDate").textContent =
@@ -2238,146 +2023,6 @@
     const r = sheetWa.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top, 40, 6);
   });
-
-  /* ============================================================
-     SOPLA LAS VELAS (una por amigo; micro o toque)
-  ============================================================ */
-  (function cake() {
-    const zone = document.getElementById("cakeZone");
-    const host = document.getElementById("candles");
-    const countEl = document.getElementById("cakeCount");
-    const hint = document.getElementById("cakeHint");
-    const micBtn = document.getElementById("micBtn");
-    const relight = document.getElementById("relight");
-    const meter = document.getElementById("micMeter");
-    const meterFill = meter.querySelector("i");
-
-    hint.innerHTML = isToday
-      ? `¡Hoy cumple <b>${nextUp.name}</b>! Sopla al micro o toca las velas para apagarlas, y pide un deseo.`
-      : `Sopla al micro o toca las velas para apagarlas, y pide un deseo para el cumple de <b>${nextUp.name}</b>.`;
-
-    const candles = PEOPLE.map(p => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "candle";
-      b.style.setProperty("--accent", p.accent);
-      b.title = p.name;
-      b.setAttribute("aria-label", `Apagar la vela de ${p.name}`);
-      b.innerHTML = `<span class="flame"></span><span class="smoke"></span>`;
-      b.addEventListener("click", () => blowOut(b));
-      host.appendChild(b);
-      return b;
-    });
-
-    const litCandles = () => candles.filter(c => !c.classList.contains("out"));
-
-    function render() {
-      const lit = litCandles().length;
-      zone.style.setProperty("--lit", (lit / candles.length).toFixed(2));
-      countEl.textContent = lit === 0 ? "🌠 Deseo pedido"
-        : lit === 1 ? "Queda 1 vela" : `${lit} velas encendidas`;
-    }
-
-    function blowOut(c) {
-      if (c.classList.contains("out")) return;
-      c.classList.add("out");
-      c.setAttribute("aria-label", c.getAttribute("aria-label").replace("Apagar", "Vela apagada:"));
-      render();
-      if (!litCandles().length) wished();
-    }
-
-    function blowSome(n) {
-      const lit = litCandles();
-      for (let i = 0; i < n && lit.length; i++) {
-        blowOut(lit.splice((Math.random() * lit.length) | 0, 1)[0]);
-      }
-    }
-
-    function wished() {
-      stopMic();
-      zone.classList.remove("wished");
-      void zone.offsetWidth;
-      zone.classList.add("wished");
-      relight.hidden = false;
-      const r = host.getBoundingClientRect();
-      burst(r.left + r.width / 2, r.top + 20, 120, 10);
-      rain(70);
-      showToast(isToday ? `🌠 ¡Deseo pedido! Feliz cumple, ${nextUp.name}` : `🌠 ¡Deseo pedido! Ahora, a esperar el cumple de ${nextUp.name}`);
-    }
-
-    relight.addEventListener("click", () => {
-      candles.forEach(c => {
-        c.classList.remove("out");
-        c.setAttribute("aria-label", c.getAttribute("aria-label").replace("Vela apagada:", "Apagar"));
-      });
-      relight.hidden = true;
-      zone.classList.remove("wished");
-      render();
-    });
-
-    /* micrófono: si el sonido es fuerte y seguido, es un soplido */
-    let stream = null, audio = null, analyser = null, data = null, raf = 0, stopTimer = 0, acc = 0;
-
-    async function startMic() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast("Este navegador no deja usar el micro: toca las velas 👆");
-        return;
-      }
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
-        });
-      } catch (err) {
-        showToast("Sin permiso para el micro: toca las velas 👆");
-        return;
-      }
-      if (!litCandles().length) relight.click();
-      audio = new (window.AudioContext || window.webkitAudioContext)();
-      analyser = audio.createAnalyser();
-      analyser.fftSize = 1024;
-      audio.createMediaStreamSource(stream).connect(analyser);
-      data = new Float32Array(analyser.fftSize);
-      micBtn.textContent = "⏹️ Parar el micro";
-      micBtn.setAttribute("aria-pressed", "true");
-      meter.hidden = false;
-      showToast("🎤 ¡Sopla fuerte hacia el móvil!");
-      clearTimeout(stopTimer);
-      stopTimer = setTimeout(stopMic, 40000);
-      listen();
-    }
-
-    function listen() {
-      if (!analyser) return;
-      analyser.getFloatTimeDomainData(data);
-      let sum = 0;
-      for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
-      const rms = Math.sqrt(sum / data.length);
-      meterFill.style.width = Math.min(100, rms / 0.3 * 100).toFixed(0) + "%";
-      if (rms > 0.12) {
-        acc += rms;
-        if (acc > 1.2) { acc = 0; blowSome(rms > 0.28 ? 2 : 1); }
-      } else {
-        acc = Math.max(0, acc - 0.04);
-      }
-      if (analyser) raf = requestAnimationFrame(listen);
-    }
-
-    function stopMic() {
-      cancelAnimationFrame(raf);
-      clearTimeout(stopTimer);
-      if (stream) stream.getTracks().forEach(t => t.stop());
-      if (audio) audio.close().catch(() => {});
-      stream = audio = analyser = null;
-      acc = 0;
-      meter.hidden = true;
-      meterFill.style.width = "0%";
-      micBtn.textContent = "🎤 Soplar con el micro";
-      micBtn.setAttribute("aria-pressed", "false");
-    }
-
-    micBtn.addEventListener("click", () => (stream ? stopMic() : startMic()));
-    render();
-  })();
 
   /* ============================================================
      LA RUEDA DEL AÑO + DATOS CURIOSOS
@@ -2477,7 +2122,7 @@
       b.style.left = (x / 440 * 100).toFixed(2) + "%";
       b.style.top = (y / 440 * 100).toFixed(2) + "%";
       b.setAttribute("aria-label", `${p.name}: ${p.day} de ${MONTHS_ES[p.month - 1]}, ${p.days === 0 ? "hoy" : "faltan " + p.days + " días"}`);
-      b.innerHTML = `<img src="img/${slug(p.name)}-sm.webp" alt="" width="160" height="160" loading="lazy" />`;
+      b.innerHTML = `<img src="img/${slug(p.name)}-sm.webp?v=3" alt="" width="160" height="160" loading="lazy" />`;
       const on = () => { box.querySelectorAll(".wheel-ava.on").forEach(e => e.classList.remove("on")); b.classList.add("on"); showCenter(p); };
       const off = () => { b.classList.remove("on"); showCenter(nextUp); };
       b.addEventListener("pointerenter", on);
