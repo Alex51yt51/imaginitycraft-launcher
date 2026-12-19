@@ -409,7 +409,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 22px;
     text-align: center;
   }
   .rays {
@@ -447,15 +447,6 @@
     50%      { opacity: 1; transform: scale(1.15) rotate(25deg); }
   }
 
-  .hero-quote {
-    color: #c3b6ea;
-    font-size: 12.5px;
-    font-weight: 700;
-    font-style: italic;
-    max-width: 280px;
-    line-height: 1.5;
-  }
-
   .btn {
     position: relative;
     overflow: hidden;
@@ -488,55 +479,12 @@
   .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 22px 50px rgba(255, 159, 67, .55), inset 0 1px 0 rgba(255,255,255,.7); }
   .btn:active { transform: scale(.97); }
 
-  /* ================= siguientes ================= */
-  .upnext {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 36px;
-  }
-  .upnext-label {
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--body);
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--text);
-    background: rgba(255,255,255,.05);
-    border: 1px solid var(--stroke);
-    border-radius: 999px;
-    padding: 6px 14px 6px 7px;
-    cursor: pointer;
-    transition: transform .16s ease, border-color .16s ease, background .16s ease;
-  }
-  .chip:hover { transform: translateY(-2px); background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.3); }
-  .chip .pin {
-    width: 22px; height: 22px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-size: 11px;
-    font-weight: 900;
-    color: #170b33;
-    background: var(--accent, var(--pink));
-  }
-  .chip b { color: var(--gold); }
-
   /* ================= títulos de sección ================= */
   .section-head {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 22px;
+    margin-bottom: 26px;
   }
   .section-head .orn {
     flex: 1;
@@ -545,7 +493,7 @@
   }
   .section-title {
     font-family: var(--display);
-    font-size: clamp(24px, 4.4vw, 38px);
+    font-size: clamp(22px, 3.8vw, 32px);
     font-weight: 400;
     letter-spacing: .03em;
     text-transform: uppercase;
@@ -565,9 +513,9 @@
   /* ================= tarjetas legendarias ================= */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
-    gap: 18px;
-    margin-bottom: 54px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 58px;
     perspective: 1400px;
   }
 
@@ -603,7 +551,7 @@
     position: relative;
     height: 100%;
     border-radius: 21px;
-    padding: 17px 16px 14px;
+    padding: 19px 18px 16px;
     background:
       radial-gradient(300px 180px at 80% -20%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
       linear-gradient(165deg, rgba(19, 10, 38, .97), rgba(12, 6, 27, .98));
@@ -619,27 +567,6 @@
     pointer-events: none;
   }
   .card:hover .glare { opacity: 1; }
-
-  .tag {
-    position: absolute;
-    top: 11px;
-    right: 11px;
-    z-index: 3;
-    font-size: 9px;
-    font-weight: 900;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    padding: 4px 9px;
-    border-radius: 999px;
-    color: #2b1500;
-    background: linear-gradient(135deg, #ffe9b8, #ffd97d 55%, #ffb347);
-    box-shadow: 0 6px 14px rgba(0,0,0,.35);
-  }
-  .tag.today {
-    background: linear-gradient(135deg, #ffe9f4, #ff5fa2);
-    color: #2a0016;
-    animation: pulseGlow 1.6s ease-in-out infinite;
-  }
 
   .role {
     position: relative;
@@ -663,10 +590,44 @@
   .card-top {
     position: relative;
     z-index: 2;
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
-    gap: 11px;
-    padding-right: 62px;
+    gap: 12px;
+  }
+
+  .card-days {
+    text-align: right;
+    line-height: 1;
+    padding-left: 4px;
+  }
+  .card-days b {
+    display: block;
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: .01em;
+    background: linear-gradient(180deg, #fff, #ffd97d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-days small {
+    display: block;
+    margin-top: 3px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .card-days.today b {
+    background: linear-gradient(180deg, #fff, #ff5fa2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-size: 22px;
+    animation: pulse 1.6s ease-in-out infinite;
   }
   .ava {
     width: 46px; height: 46px;
@@ -705,7 +666,11 @@
   .caption {
     position: relative;
     z-index: 2;
-    margin: 13px 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 11px 0 0;
     padding: 11px 12px;
     border-radius: 13px 13px 13px 4px;
     background: color-mix(in srgb, var(--accent) 13%, rgba(10, 5, 24, .6));
@@ -718,42 +683,6 @@
     text-transform: uppercase;
     color: #fff;
     text-shadow: 0 2px 10px rgba(0,0,0,.55);
-  }
-
-  .stats {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-top: 12px;
-  }
-  .statbox {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px;
-    padding: 7px 4px;
-    border-radius: 11px;
-    background: rgba(255,255,255,.045);
-    border: 1px solid rgba(255,255,255,.08);
-  }
-  .statbox b {
-    font-family: var(--display);
-    font-size: 15px;
-    font-weight: 400;
-    letter-spacing: .03em;
-    color: #fff;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-  .statbox b.hot { color: var(--gold); }
-  .statbox small {
-    font-size: 8.5px;
-    font-weight: 900;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: var(--muted);
   }
 
   .reactions {
@@ -852,10 +781,10 @@
     align-items: center;
     gap: 8px;
     padding-right: 30px;
-    font-size: 13px;
-    font-weight: 900;
+    font-size: 12.5px;
+    font-weight: 800;
     letter-spacing: .02em;
-    color: #e8e0ff;
+    color: #cfc4ee;
     white-space: nowrap;
   }
   .marquee-item i { font-style: normal; font-size: 15px; }
@@ -1026,28 +955,6 @@
     color: var(--muted);
     text-align: right;
   }
-  .typing {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    margin: 4px 0 0 35px;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--muted);
-  }
-  .typing .dots { display: inline-flex; gap: 3px; }
-  .typing .dots i {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--muted);
-    animation: typing 1.2s ease-in-out infinite;
-  }
-  .typing .dots i:nth-child(2) { animation-delay: .18s; }
-  .typing .dots i:nth-child(3) { animation-delay: .36s; }
-  @keyframes typing {
-    0%, 60%, 100% { transform: translateY(0); opacity: .45; }
-    30% { transform: translateY(-4px); opacity: 1; }
-  }
   .phone-foot {
     display: flex;
     gap: 7px;
@@ -1138,7 +1045,6 @@
 
   @media (max-width: 420px) {
     .actions { flex-direction: column; }
-    .statbox b { font-size: 13.5px; }
     .section-title { font-size: 22px; }
   }
 
@@ -1174,14 +1080,14 @@
     <div class="avatars" id="groupAvatars" aria-hidden="true"></div>
     <div class="group-meta">
       <h1>Cumples de la pandilla</h1>
-      <p><span class="live-dot"></span> <span id="groupLine">10 amigos · 3 en línea</span> · <span>el siguiente, en <b id="statDays">…</b></span></p>
+      <p><span class="live-dot"></span> <span id="groupLine">10 amigos · 3 en línea</span></p>
     </div>
   </header>
 
   <div class="toolbar reveal" style="--d:.05s">
-    <button class="tool gold" id="icsAll" type="button">📅 Calendario de todos</button>
+    <button class="tool gold" id="icsAll" type="button" aria-label="Descargar el calendario con todos los cumpleaños">📅 Calendario</button>
     <button class="tool" id="share" type="button">🔗 Compartir</button>
-    <button class="tool violet" id="spamBtn" type="button">🗯️ Spam de felicitaciones</button>
+    <button class="tool violet" id="spamBtn" type="button" aria-label="Lanzar spam de felicitaciones">🗯️ Spam</button>
   </div>
 
   <div class="hero-shell reveal" style="--d:.1s">
@@ -1189,7 +1095,7 @@
     <section class="hero" id="hero" aria-labelledby="heroName">
       <div class="hero-inner">
         <div class="hero-info">
-          <div class="hero-kicker" id="heroTag">🎈 El siguiente en soplar velas</div>
+          <div class="hero-kicker" id="heroTag">🎈 Siguiente cumple</div>
           <div class="hero-name" id="heroName">…</div>
           <div class="hero-date" id="heroDate">…</div>
           <div class="countdown">
@@ -1203,7 +1109,6 @@
           <div class="rays" aria-hidden="true"></div>
           <div class="cake" id="heroCake">🎂</div>
           <button class="btn" id="celebrate" type="button">🎉 Celebrar</button>
-          <p class="hero-quote" id="heroQuote">«Que nunca falten tartas ni excusas para juntarse»</p>
         </div>
       </div>
     </section>
@@ -1213,10 +1118,6 @@
     <div class="marquee-track" id="marqueeTrack"></div>
   </div>
 
-  <div class="upnext" id="upnext" aria-label="Siguientes cumpleaños">
-    <span class="upnext-label">⏭️ Después</span>
-  </div>
-
   <div class="section-head reveal">
     <span class="section-title">La <em>pandilla</em></span>
     <span class="orn" aria-hidden="true"></span>
@@ -1224,7 +1125,7 @@
   <section class="grid" id="grid"></section>
 
   <div class="section-head reveal">
-    <span class="section-title">El grupo en <em>números</em></span>
+    <span class="section-title">En <em>números</em></span>
     <span class="orn" aria-hidden="true"></span>
   </div>
   <section class="numbers reveal" id="numbers"></section>
@@ -1240,23 +1141,21 @@
         <div class="phone-ava" aria-hidden="true">🎂</div>
         <div>
           <strong id="phrasesTitle">Cumples · la pandilla</strong>
-          <span>10 amigos · escribiendo…</span>
+          <span>10 amigos</span>
         </div>
         <span class="more" aria-hidden="true">⋯</span>
       </div>
       <div class="chat" id="chatPhrases"></div>
-      <div class="typing" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span> alguien está escribiendo…</div>
       <div class="phone-foot">
         <button class="tool" id="shufflePhrases" type="button">🔁 Otra ronda</button>
-        <button class="tool" id="copyLast" type="button">📋 Copiar la última</button>
+        <button class="tool" id="copyLast" type="button">📋 Copiar</button>
       </div>
     </div>
   </section>
 
   <footer>
     <span class="hearts">💖🎂🎈</span>
-    Hecho con mucho cariño (y demasiados memes) para la pandilla · <span id="year"></span>
-    <div class="signature">Toca una tarjeta para lanzar confeti · 📅 para llevar el cumple a tu calendario</div>
+    <span id="year"></span> · hecho con cariño para la pandilla
   </footer>
 
 </div>
@@ -1269,25 +1168,25 @@
   ============================================================ */
   const PEOPLE = [
     { name: "Carmen", month: 3,  day: 9,  accent: "#ff5fa2", emoji: "🌸", role: "la que organiza todo",
-      caption: "Dice «no hacía falta» mientras reparte el tercer trozo" },
+      caption: "«No hacía falta», dice con tarta" },
     { name: "Chey",   month: 3,  day: 23, accent: "#fb923c", emoji: "🌷", role: "la de los planes a última hora",
-      caption: "Nadie pidió tarta. Nosotros: tres tartas" },
+      caption: "Tres tartas y nadie pidió" },
     { name: "Gisela", month: 3,  day: 28, accent: "#e879f9", emoji: "🌼", role: "la que nunca dice que no",
-      caption: "El grupo: «¿quedamos?» Ella: cumple y ya veremos" },
+      caption: "Nunca dice que no a un plan" },
     { name: "Omy",    month: 5,  day: 3,  accent: "#34d399", emoji: "🍀", role: "el alma de la fiesta",
-      caption: "Modo celebración: activado. Modo vergüenza: desinstalado" },
+      caption: "Modo fiesta: activado" },
     { name: "Diana",  month: 6,  day: 27, accent: "#a78bfa", emoji: "🌙", role: "la DJ oficial",
-      caption: "Su cumple, su playlist, nuestras quejas en silencio" },
+      caption: "Su playlist manda en el grupo" },
     { name: "Xavi",   month: 7,  day: 1,  accent: "#5eead4", emoji: "🌊", role: "el del bizum puntual",
-      caption: "Llega el 1 de julio y el verano empieza oficialmente" },
+      caption: "El verano empieza con él" },
     { name: "Hugo",   month: 7,  day: 2,  accent: "#60a5fa", emoji: "🚀", role: "el que aparece con hambre",
-      caption: "24 horas después de Xavi y sin pedir perdón" },
+      caption: "1 día después de Xavi, sin perdón" },
     { name: "Nis",    month: 7,  day: 21, accent: "#22d3ee", emoji: "🍉", role: "el de las fotos que nadie ve",
-      caption: "Cumple en pleno julio: tarta derretida, 100% garantizado" },
+      caption: "Tarta derretida, 100% julio" },
     { name: "Maria",  month: 8,  day: 6,  accent: "#ffd166", emoji: "☀️", role: "la de los abrazos eternos",
-      caption: "Agosto sin ella no es agosto, es solo calor" },
+      caption: "Agosto sin ella no es agosto" },
     { name: "Mou",    month: 11, day: 2,  accent: "#f87171", emoji: "🔥", role: "el que llega y desaparece",
-      caption: "Aparece, sopla las velas y se va como si nada" },
+      caption: "Aparece, sopla y se va" },
   ];
 
   const PHRASES = [
@@ -1406,8 +1305,6 @@
   /* ============================================================
      CABECERA + HÉROE
   ============================================================ */
-  document.getElementById("statDays").textContent =
-    isToday ? "¡hoy! 🎉" : (isTomorrow ? "mañana 🎈" : nextUp.days + " días");
   document.getElementById("groupLine").textContent =
     todayPeople.length ? `${PEOPLE.length} amigos · hoy hay tarta` : `${PEOPLE.length} amigos · 3 en línea`;
   document.getElementById("year").textContent = new Date().getFullYear();
@@ -1434,12 +1331,9 @@
     const track = document.getElementById("marqueeTrack");
     if (!track) return;
     const ITEMS = [
-      ["🎂", "tartas"], ["🎁", "regalos sorpresa"], ["🍕", "pizzas de después"],
-      ["📸", "fotos que nadie sube"], ["💬", "4.000 mensajes al día"],
-      ["⏰", "el que llega tarde"], ["🧊", "quién lleva el hielo"],
-      ["🎶", "la playlist del grupo"], ["🚗", "quién conduce"],
-      ["💸", "el bizum del regalo"], ["🕯️", "soplar las velas"],
-      ["🎈", "el globo que se escapa"], ["☕", "la sobremesa eterna"],
+      ["🎂", "tartas"], ["🎁", "regalos"], ["🍕", "pizzas"],
+      ["📸", "fotos"], ["⏰", "el que llega tarde"], ["🧊", "el hielo"],
+      ["🎶", "la playlist"], ["☕", "la sobremesa"],
     ];
     const html = ITEMS.map(([e, t]) => `<span class="marquee-item"><i aria-hidden="true">${e}</i>${t}</span>`).join("");
     track.innerHTML = html + html; /* dos copias para que el bucle sea continuo */
@@ -1452,12 +1346,10 @@
     const monthCount = {};
     PEOPLE.forEach(p => { monthCount[p.month] = (monthCount[p.month] || 0) + 1; });
     const busiest = Object.entries(monthCount).sort((a, b) => b[1] - a[1])[0];
-    const last = sorted[sorted.length - 1];
     const cards = [
-      { n: PEOPLE.length, label: "amigos en el grupo" },
-      { n: nextUp.days === 0 ? "¡hoy!" : nextUp.days, label: `para el próximo (${nextUp.name})` },
-      { n: busiest[1], label: `cumples en ${MONTHS_ES[Number(busiest[0]) - 1]}` },
-      { n: last.days, label: `para el último del año (${last.name})` },
+      { n: PEOPLE.length, label: "amigos" },
+      { n: nextUp.days === 0 ? "¡hoy!" : nextUp.days, label: "días" },
+      { n: busiest[1], label: `en ${MONTHS_ES[Number(busiest[0]) - 1]}` },
     ];
     host.innerHTML = cards.map(c => `<div class="num-card"><b>${c.n}</b><span>${c.label}</span></div>`).join("");
   })();
@@ -1471,15 +1363,7 @@
   if (isToday) {
     const tag = document.getElementById("heroTag");
     tag.classList.add("party");
-    tag.innerHTML = "✦ ¡Es hoy! · a soplar velas ✦";
-    document.getElementById("heroQuote").textContent =
-      `«Hoy toca tarta, abrazos y una canción desafinada para ${nextUp.name}»`;
-  } else if (isTomorrow) {
-    document.getElementById("heroQuote").textContent =
-      `«Mañana es el gran día de ${nextUp.name}: deja la tarta cerca del frigorífico»`;
-  } else if (nextUp.days <= 7) {
-    document.getElementById("heroQuote").textContent =
-      `«Queda nada para ${nextUp.name}. Alguien que compre velas, por favor»`;
+    tag.textContent = "🎉 ¡Es hoy!";
   }
 
   /* chispas alrededor de la tarta */
@@ -1527,28 +1411,6 @@
   }, 60000);
 
   /* ============================================================
-     SIGUIENTES
-  ============================================================ */
-  const upnextHost = document.getElementById("upnext");
-  sorted.slice(1, 4).forEach(p => {
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "chip";
-    chip.style.setProperty("--accent", p.accent);
-    chip.innerHTML = `<span class="pin">${p.name.charAt(0)}</span> ${p.emoji} ${p.name} · <b>${p.days === 1 ? "mañana" : p.days + " días"}</b>`;
-    chip.addEventListener("click", () => {
-      const card = document.getElementById("card-" + slug(p.name));
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
-        card.classList.remove("flash");
-        void card.offsetWidth;
-        card.classList.add("flash");
-      }
-    });
-    upnextHost.appendChild(chip);
-  });
-
-  /* ============================================================
      REACCIONES
   ============================================================ */
   const RX_KEY = "cumples-reacciones-v1";
@@ -1567,7 +1429,7 @@
 
   sorted.forEach((p, i) => {
     const id = slug(p.name);
-    const tag = p.days === 0 ? "¡hoy es su día!" : (i === 0 ? "el siguiente" : (p.days === 1 ? "mañana" : ""));
+    const whenText = `${p.day} ${MONTHS_ES[p.month - 1].slice(0, 3)}`;
 
     const card = document.createElement("article");
     card.className = "card reveal" + (p.days === 0 ? " today" : (i === 0 ? " next" : ""));
@@ -1583,26 +1445,23 @@
                 aria-label="Reaccionar con ${e} al cumple de ${p.name}">${e} <span>${base + mine}</span></button>`;
     }).join("");
 
-    const daysLabel = p.days === 0 ? "¡hoy!" : (p.days === 1 ? "mañana" : String(p.days));
 
     card.innerHTML = `
       <div class="card-inner">
         <div class="glare" aria-hidden="true"></div>
-        ${tag ? `<span class="tag${p.days === 0 ? " today" : ""}">${tag}</span>` : ""}
         <div class="card-top">
           <div class="ava" aria-hidden="true">${p.name.charAt(0)}</div>
           <div class="card-id">
             <h3>${p.name}</h3>
-            <p>${p.emoji} ${longDate(p.month, p.day)}</p>
+            <p>${p.emoji} ${whenText} · ${p.zodiac.sym}</p>
+          </div>
+          <div class="card-days${p.days === 0 ? " today" : ""}">
+            <b>${p.days === 0 ? "¡hoy!" : p.days}</b>
+            <small>${p.days === 0 ? "a soplar" : (p.days === 1 ? "mañana" : "días")}</small>
           </div>
         </div>
         <p class="role"><i aria-hidden="true">${p.emoji}</i> ${p.role}</p>
         <p class="caption">${p.caption}</p>
-        <div class="stats">
-          <div class="statbox"><b class="${p.days <= 7 ? "hot" : ""}">${daysLabel}</b><small>${p.days === 0 ? "es hoy" : "días"}</small></div>
-          <div class="statbox"><b>${p.zodiac.sym}</b><small>${p.zodiac.name}</small></div>
-          <div class="statbox"><b>${p.risas}</b><small>risas</small></div>
-        </div>
         <div class="reactions">${rxHtml}</div>
         <div class="actions">
           <button class="ghost" type="button" data-action="celebrate">🎉 Felicitar</button>
@@ -1783,7 +1642,7 @@
 
   function renderPhrases() {
     chatHost.innerHTML = "";
-    pickPhrases(5).forEach((text, i) => {
+    pickPhrases(4).forEach((text, i) => {
       const who = PEOPLE[(hash(text) + i) % PEOPLE.length];
       const row = document.createElement("div");
       row.className = "chat-msg" + (i % 2 ? " right" : "");
