@@ -3,6 +3,9 @@ const fs = require("fs");
 const path = require("path");
 
 const root = __dirname;
+// Vercel empaqueta en la función solo los archivos que "ve" nombrados en el código.
+// Sin esta ruta explícita la carpeta img/ se quedaba fuera y las fotos daban 404.
+const IMG_DIR = path.join(__dirname, "img");
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".css": "text/css; charset=utf-8",
@@ -32,8 +35,12 @@ const server = http.createServer((req, res) => {
   if (urlPath === "/") urlPath = "/index.html";
   if (urlPath.endsWith("/")) urlPath += "index.html";
 
-  const filePath = path.normalize(path.join(root, urlPath));
-  if (!filePath.startsWith(root)) {
+  const isImg = urlPath.startsWith("/img/");
+  const base = isImg ? IMG_DIR : root;
+  const filePath = isImg
+    ? path.normalize(path.join(IMG_DIR, urlPath.slice("/img/".length)))
+    : path.normalize(path.join(root, urlPath));
+  if (!filePath.startsWith(base + path.sep)) {
     res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
     res.end("Forbidden");
     return;
