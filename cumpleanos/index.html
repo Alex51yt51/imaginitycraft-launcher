@@ -173,6 +173,7 @@
     transition: transform .22s cubic-bezier(.2,.8,.3,1.3);
   }
   .avatars .mini:first-child { margin-left: 0; }
+  .avatars .mini img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
   .avatars:hover .mini { transform: translateY(-3px); }
   .avatars .mini.more {
     background: linear-gradient(135deg, #ffe9b8, #ffd97d 55%, #ffb347);
@@ -422,12 +423,35 @@
     animation: spin 28s linear infinite;
     pointer-events: none;
   }
-  .cake {
+  .portrait {
     position: relative;
-    font-size: clamp(78px, 12vw, 120px);
-    line-height: 1;
-    animation: floaty 3.4s ease-in-out infinite;
-    filter: drop-shadow(0 22px 34px rgba(255, 95, 162, .42));
+    width: clamp(148px, 21vw, 196px);
+    aspect-ratio: 1;
+    padding: 4px;
+    border-radius: 50%;
+    background: conic-gradient(from 210deg, #ffd97d, #ff5fa2, #8b5cf6, #5eead4, #ffd97d);
+    box-shadow: 0 22px 50px rgba(255, 95, 162, .38);
+    animation: floaty 4.2s ease-in-out infinite;
+  }
+  .portrait img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 3px solid #150a2b;
+    background: #1b1035;
+  }
+  .portrait .bday {
+    position: absolute;
+    right: -4px; bottom: -4px;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    background: linear-gradient(135deg, #ffe9b8, #ffd97d 55%, #ffb347);
+    border: 3px solid #150a2b;
+    box-shadow: 0 10px 22px rgba(0,0,0,.45);
   }
   @keyframes floaty {
     0%, 100% { transform: translateY(0) rotate(-2.5deg); }
@@ -629,7 +653,9 @@
     font-size: 22px;
     animation: pulse 1.6s ease-in-out infinite;
   }
+  .ava img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 13px; }
   .ava {
+    overflow: hidden;
     width: 46px; height: 46px;
     flex-shrink: 0;
     border-radius: 14px;
@@ -908,7 +934,9 @@
     to   { opacity: 1; translate: 0 0; scale: 1; }
   }
   .chat-msg.right { margin-left: auto; flex-direction: row-reverse; }
+  .chat-ava img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 9px; }
   .chat-ava {
+    overflow: hidden;
     width: 27px; height: 27px;
     flex-shrink: 0;
     border-radius: 9px;
@@ -1107,7 +1135,10 @@
         </div>
         <div class="hero-visual">
           <div class="rays" aria-hidden="true"></div>
-          <div class="cake" id="heroCake">🎂</div>
+          <div class="portrait">
+            <img id="heroImg" src="img/carmen.webp" alt="" width="520" height="520" />
+            <span class="bday" id="heroCake" aria-hidden="true">🎂</span>
+          </div>
           <button class="btn" id="celebrate" type="button">🎉 Celebrar</button>
         </div>
       </div>
@@ -1141,7 +1172,7 @@
         <div class="phone-ava" aria-hidden="true">🎂</div>
         <div>
           <strong id="phrasesTitle">Cumples · la pandilla</strong>
-          <span>10 amigos</span>
+          <span>10 amigos · 4 llamadas perdidas · 37 sin leer</span>
         </div>
         <span class="more" aria-hidden="true">⋯</span>
       </div>
@@ -1190,22 +1221,22 @@
   ];
 
   const PHRASES = [
-    "¿Y al final quién lleva la tarta?",
-    "Yo ese día no puedo, ¿lo movemos al sábado?",
-    "Nadie: … Yo: FELIZ CUMPLE 🎉🎉🎉🎉",
-    "Llego 20 min tarde, pedid vosotros",
-    "¿El bizum del regalo a quién se lo hago? 👀",
-    "Sube la foto al grupo que no la tengo",
-    "Estoy dentro, pero me tengo que ir pronto",
-    "Pizza o menú del día. Votad y no os quejéis luego",
-    "Que sí, que voy. Dejad de mencionarme",
-    "El regalo lo pago yo y luego me lo pasáis",
-    "¿Alguien tiene el contacto del sitio?",
-    "Silencio… está escribiendo y no envía nada",
+    "¿Quién ha llamado 4 veces? Estoy trabajando 😤",
+    "Mou ha decidido sitio y hora. Otra vez.",
+    "El grupo: 47 mensajes. Información: 0.",
+    "Salgo del curro a las 20:00, llego a las 21:30",
+    "Llamada de 40 minutos para elegir la pizza",
+    "¿Esto es una quedada o una dictadura?",
+    "Turno de noche, no contéis conmigo",
+    "Nadie: … El grupo a las 3:00: «¿pedimos algo?»",
+    "Que sí, que voy. Pero no me esperéis.",
+    "Orden del día: caos, quejas y una tarta",
+    "Dictadura aprobada por unanimidad (nadie votó)",
+    "Me han pillado con el móvil en el curro, gracias",
+    "¿Se ha pagado la tarta o lo dejo a medias?",
+    "Llamada perdida tuya, llamada perdida mía…",
     "Yo solo venía por la comida 🍕",
-    "POV: llevas 40 minutos esperando en la puerta",
-    "Grupo creado. Ahora a no hablar en él hasta el año que viene",
-    "Lo apunto en el calendario para no dejarlo plantado otra vez",
+    "Sube la foto al grupo que no la tengo",
   ];
 
   const MONTHS_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -1316,8 +1347,7 @@
     PEOPLE.slice(0, 5).forEach(p => {
       const a = document.createElement("span");
       a.className = "mini";
-      a.style.setProperty("--accent", p.accent);
-      a.textContent = p.name.charAt(0);
+      a.innerHTML = `<img src="img/${slug(p.name)}-sm.webp" alt="" width="160" height="160" loading="lazy" />`;
       host.appendChild(a);
     });
     const more = document.createElement("span");
@@ -1359,6 +1389,8 @@
   document.getElementById("heroDate").innerHTML =
     `${nextUp.emoji} ${longDate(nextUp.month, nextUp.day)} <span class="zod">${nextUp.zodiac.sym} ${nextUp.zodiac.name}</span>`;
   document.getElementById("heroCake").textContent = isToday ? "🥳" : "🎂";
+  document.getElementById("heroImg").src = `img/${slug(nextUp.name)}.webp`;
+  document.getElementById("heroImg").alt = `Avatar de ${nextUp.name}`;
 
   if (isToday) {
     const tag = document.getElementById("heroTag");
@@ -1450,7 +1482,7 @@
       <div class="card-inner">
         <div class="glare" aria-hidden="true"></div>
         <div class="card-top">
-          <div class="ava" aria-hidden="true">${p.name.charAt(0)}</div>
+          <div class="ava" aria-hidden="true"><img src="img/${id}-sm.webp" alt="" width="160" height="160" loading="lazy" /></div>
           <div class="card-id">
             <h3>${p.name}</h3>
             <p>${p.emoji} ${whenText} · ${p.zodiac.sym}</p>
@@ -1651,7 +1683,7 @@
       const hh = 9 + i;
       const mm = String((hash(text) % 50) + 10).slice(0, 2);
       row.innerHTML = `
-        <div class="chat-ava" aria-hidden="true">${who.name.charAt(0)}</div>
+        <div class="chat-ava" aria-hidden="true"><img src="img/${slug(who.name)}-sm.webp" alt="" width="160" height="160" loading="lazy" /></div>
         <div class="chat-bubble" role="button" tabindex="0">
           <span class="chat-name">${who.name}</span>
           ${text}
