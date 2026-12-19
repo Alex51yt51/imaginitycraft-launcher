@@ -3,33 +3,34 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🎉 Cumples de la pandilla</title>
-<meta name="description" content="El grupo de los cumples: cuenta atrás, frases míticas, reacciones y calendario de Carmen, Chey, Gisela, Omy, Diana, Xavi, Hugo, Nis, Maria y Mou." />
-<meta name="theme-color" content="#0e0821" />
-<meta property="og:title" content="🎉 Cumples de la pandilla" />
-<meta property="og:description" content="Cuenta atrás, captions de meme y calendario de todos los cumpleaños del grupo." />
+<title>🎉 Cumples de la pandilla · la leyenda</title>
+<meta name="description" content="La web legendaria de los cumples del grupo: cuenta atrás épica, tarjetas de leyenda, frases del chat y calendario de Carmen, Chey, Gisela, Omy, Diana, Xavi, Hugo, Nis, Maria y Mou." />
+<meta name="theme-color" content="#0a0618" />
+<meta property="og:title" content="🎉 Cumples de la pandilla · la leyenda" />
+<meta property="og:description" content="Cuenta atrás épica, tarjetas de leyenda y frases del grupo. Entra y sopla las velas." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0e0821;
-    --bg-2: #170c33;
-    --card: rgba(255, 255, 255, 0.055);
-    --card-strong: rgba(255, 255, 255, 0.1);
-    --stroke: rgba(255, 255, 255, 0.12);
-    --text: #f7f3ff;
-    --muted: #b3a6da;
-    --gold: #ffd166;
+    --bg: #0a0618;
+    --bg-2: #140a2d;
+    --panel: rgba(255, 255, 255, 0.045);
+    --stroke: rgba(255, 255, 255, 0.11);
+    --text: #f8f5ff;
+    --muted: #a99cd6;
+    --gold: #ffd97d;
+    --gold-2: #ffb347;
     --pink: #ff5fa2;
     --violet: #8b5cf6;
     --cyan: #5eead4;
     --wa: #25d366;
+    --display: "Anton", Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+    --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
     --radius: 24px;
-    --shadow: 0 24px 60px rgba(4, 1, 16, 0.6);
-    --impact: Impact, "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Bold", "Anton", sans-serif;
+    --shadow-xl: 0 40px 90px rgba(3, 0, 12, 0.7);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -37,54 +38,68 @@
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: var(--body);
     background:
-      radial-gradient(1100px 650px at 82% -12%, #3a1466 0%, transparent 62%),
-      radial-gradient(900px 600px at -12% 28%, #45134f 0%, transparent 58%),
-      linear-gradient(165deg, var(--bg) 0%, var(--bg-2) 55%, #241046 100%);
+      radial-gradient(1200px 700px at 78% -14%, #3d1170 0%, transparent 62%),
+      radial-gradient(1000px 640px at -14% 22%, #4d1156 0%, transparent 58%),
+      radial-gradient(900px 700px at 50% 110%, #1b2a63 0%, transparent 60%),
+      linear-gradient(170deg, #0a0618 0%, #130a29 45%, #1a0d34 100%);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
+    -webkit-font-smoothing: antialiased;
   }
 
-  ::selection { background: rgba(255, 209, 102, .35); }
+  ::selection { background: rgba(255, 217, 125, .35); color: #fff; }
 
-  /* ---------- papel pintado de chat ---------- */
-  .doodles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .doodle {
-    position: absolute;
-    opacity: .055;
-    filter: saturate(.4);
-    user-select: none;
-  }
+  /* ================= capas de fondo ================= */
+  #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
   .aurora { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(90px);
-    opacity: .42;
-    animation: drift 18s ease-in-out infinite alternate;
+    filter: blur(100px);
+    opacity: .4;
+    animation: drift 20s ease-in-out infinite alternate;
   }
-  .blob.b1 { width: 460px; height: 460px; background: #7c3aed; top: -140px; left: -120px; }
-  .blob.b2 { width: 380px; height: 380px; background: #ff2d87; bottom: -120px; right: -80px; animation-delay: -6s; opacity: .32; }
-  .blob.b3 { width: 320px; height: 320px; background: #f59e0b; top: 42%; left: 56%; animation-delay: -12s; opacity: .2; }
+  .blob.b1 { width: 520px; height: 520px; background: #7c3aed; top: -180px; left: -140px; }
+  .blob.b2 { width: 420px; height: 420px; background: #ff2d87; bottom: -140px; right: -100px; animation-delay: -7s; opacity: .3; }
+  .blob.b3 { width: 360px; height: 360px; background: #f59e0b; top: 46%; left: 58%; animation-delay: -13s; opacity: .18; }
 
   @keyframes drift {
     from { transform: translate3d(0, 0, 0) scale(1); }
-    to   { transform: translate3d(60px, 50px, 0) scale(1.15); }
+    to   { transform: translate3d(70px, 60px, 0) scale(1.18); }
   }
 
-  /* ---------- globos ---------- */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: .045;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .spotlight {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 30%), rgba(139, 92, 246, .16), transparent 70%);
+    transition: background .12s linear;
+  }
+
+  /* globos */
   .balloons { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
   .balloon {
     position: absolute;
     bottom: -160px;
-    font-size: 46px;
     opacity: 0;
     animation: floatUp linear infinite;
-    filter: drop-shadow(0 8px 16px rgba(0,0,0,.35));
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,.45));
   }
   .balloon::after {
     content: "";
@@ -98,80 +113,92 @@
   }
   @keyframes floatUp {
     0%   { transform: translateY(0) rotate(-6deg); opacity: 0; }
-    8%   { opacity: .8; }
-    90%  { opacity: .7; }
-    100% { transform: translateY(-115vh) rotate(8deg); opacity: 0; }
+    9%   { opacity: .75; }
+    90%  { opacity: .6; }
+    100% { transform: translateY(-118vh) rotate(8deg); opacity: 0; }
   }
 
-  canvas#confetti { position: fixed; inset: 0; z-index: 50; pointer-events: none; }
+  canvas#confetti { position: fixed; inset: 0; z-index: 60; pointer-events: none; }
 
-  /* ---------- layout ---------- */
+  /* ================= layout ================= */
   .wrap {
     position: relative;
     z-index: 2;
-    max-width: 1080px;
+    max-width: 1120px;
     margin: 0 auto;
-    padding: 30px 20px 70px;
+    padding: 26px 20px 80px;
   }
 
-  /* ---------- cabecera tipo chat ---------- */
-  .chat-head {
+  .reveal {
+    opacity: 0;
+    translate: 0 28px;
+    transition: opacity .75s cubic-bezier(.2,.8,.3,1), translate .75s cubic-bezier(.2,.8,.3,1);
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.in { opacity: 1; translate: 0 0; }
+
+  /* ================= cabecera ================= */
+  .topbar {
     display: flex;
     align-items: center;
-    gap: 16px;
-    background: rgba(255, 255, 255, .055);
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
     border: 1px solid var(--stroke);
-    border-radius: 22px;
-    padding: 14px 18px;
-    backdrop-filter: blur(18px);
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 50px rgba(3,0,12,.5);
+    margin-bottom: 16px;
   }
-  .group-avatar {
+
+  .group-ava {
     position: relative;
-    width: 58px; height: 58px;
+    width: 56px; height: 56px;
     flex-shrink: 0;
     border-radius: 18px;
     display: grid;
     place-items: center;
-    font-size: 30px;
-    background: linear-gradient(135deg, #ffd166, #ff5fa2 55%, #8b5cf6);
-    box-shadow: 0 10px 24px rgba(255, 95, 162, .35);
+    font-size: 28px;
+    background: conic-gradient(from 210deg, #ffd166, #ff5fa2, #8b5cf6, #5eead4, #ffd166);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 14px 30px rgba(255, 95, 162, .35);
   }
-  .group-avatar .count {
+  .group-ava span { filter: drop-shadow(0 2px 4px rgba(0,0,0,.45)); }
+  .group-ava .count {
     position: absolute;
-    right: -6px; bottom: -6px;
-    min-width: 24px;
-    height: 24px;
+    right: -7px; bottom: -7px;
+    min-width: 25px; height: 25px;
     padding: 0 6px;
     border-radius: 999px;
     background: var(--wa);
-    color: #06210f;
+    color: #04230f;
+    font-family: var(--body);
     font-size: 12px;
     font-weight: 900;
     display: grid;
     place-items: center;
-    border: 3px solid #1a0f36;
+    border: 3px solid #170b2f;
   }
+
   .group-meta { flex: 1; min-width: 0; }
   .group-meta h1 {
-    font-family: "Fredoka", sans-serif;
-    font-size: clamp(22px, 4vw, 30px);
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-    background: linear-gradient(92deg, #ffd166 0%, #ff5fa2 38%, #a78bfa 70%, #5eead4 100%);
+    font-family: var(--display);
+    font-size: clamp(20px, 3.4vw, 27px);
+    font-weight: 400;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    background: linear-gradient(92deg, #fff 0%, #ffe2a1 25%, #ffd97d 45%, #ff9ec4 70%, #a78bfa 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    animation: shine 7s linear infinite;
+    animation: shine 8s linear infinite;
   }
   @keyframes shine { to { background-position: 220% center; } }
   .group-meta p {
-    margin-top: 3px;
-    font-size: 13.5px;
-    font-weight: 700;
+    margin-top: 4px;
+    font-size: 12.5px;
+    font-weight: 800;
     color: var(--muted);
     display: flex;
     align-items: center;
@@ -179,12 +206,11 @@
     flex-wrap: wrap;
   }
   .live-dot {
-    width: 8px; height: 8px;
+    width: 7px; height: 7px;
     border-radius: 50%;
     background: var(--wa);
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, .6);
-    animation: livePulse 2s ease-out infinite;
     flex-shrink: 0;
+    animation: livePulse 2s ease-out infinite;
   }
   @keyframes livePulse {
     0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
@@ -193,239 +219,292 @@
   }
   .group-meta b { color: var(--gold); }
 
-  /* ---------- barra de acciones ---------- */
-  .toolbar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 26px;
-  }
+  /* ================= botones ================= */
+  .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
   .tool {
-    font-family: "Fredoka", sans-serif;
-    font-size: 13.5px;
-    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    font-family: var(--body);
+    font-size: 13px;
+    font-weight: 900;
     color: var(--text);
-    background: rgba(255,255,255,.06);
+    background: rgba(255,255,255,.055);
     border: 1px solid var(--stroke);
     border-radius: 999px;
     padding: 10px 17px;
     cursor: pointer;
-    transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
   }
-  .tool:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.28); }
+  .tool:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); box-shadow: 0 12px 26px rgba(0,0,0,.35); }
   .tool:active { transform: scale(.97); }
-  .tool.primary {
-    background: linear-gradient(135deg, #ffd166, #ff9f43);
+  .tool.gold {
+    background: linear-gradient(135deg, #ffe4a3, #ffd97d 40%, #ff9f43);
     color: #2b1500;
     border-color: transparent;
-    box-shadow: 0 10px 24px rgba(255,159,67,.28);
+    box-shadow: 0 12px 28px rgba(255, 175, 67, .32);
   }
-  .tool.primary:hover { background: linear-gradient(135deg, #ffd166, #ff9f43); }
-  .tool.meme-btn {
-    background: linear-gradient(135deg, rgba(139,92,246,.28), rgba(255,95,162,.24));
-    border-color: rgba(255, 95, 162, .4);
+  .tool.violet {
+    background: linear-gradient(135deg, rgba(139,92,246,.35), rgba(255,95,162,.28));
+    border-color: rgba(255, 95, 162, .38);
   }
 
-  /* ---------- héroe ---------- */
+  /* ================= héroe ================= */
+  .hero-shell { position: relative; margin-bottom: 20px; }
+
+  .hero-glow {
+    position: absolute;
+    inset: -34px;
+    border-radius: 52px;
+    background: conic-gradient(from 0deg, #ffd166, #ff5fa2, #8b5cf6, #5eead4, #ffd166);
+    filter: blur(46px);
+    opacity: .38;
+    animation: spin 18s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
   .hero {
     position: relative;
     border-radius: 30px;
-    padding: 3px;
-    background: linear-gradient(135deg, rgba(255,209,102,.85), rgba(255,95,162,.7), rgba(139,92,246,.85), rgba(94,234,212,.65));
-    background-size: 300% 300%;
-    animation: borderFlow 9s ease infinite;
-    box-shadow: var(--shadow);
-    margin-bottom: 18px;
+    padding: 1.5px;
+    background: linear-gradient(150deg, rgba(255,217,125,.9), rgba(255,95,162,.55), rgba(139,92,246,.85), rgba(94,234,212,.5));
+    box-shadow: var(--shadow-xl);
   }
-  @keyframes borderFlow {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
-  }
+
   .hero-inner {
-    border-radius: 27px;
-    background: linear-gradient(150deg, rgba(22, 11, 44, 0.95), rgba(37, 15, 70, 0.93));
-    backdrop-filter: blur(20px);
-    padding: clamp(24px, 4.5vw, 44px);
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 30px;
-    align-items: center;
     position: relative;
+    border-radius: 29px;
+    background:
+      radial-gradient(600px 300px at 15% 0%, rgba(139, 92, 246, .18), transparent 70%),
+      linear-gradient(155deg, rgba(16, 8, 33, .96), rgba(29, 12, 56, .95));
+    backdrop-filter: blur(24px);
+    padding: clamp(26px, 4.6vw, 50px);
+    display: grid;
+    grid-template-columns: 1.15fr .95fr;
+    gap: 32px;
+    align-items: center;
     overflow: hidden;
   }
-  .hero-inner::before {
-    content: "🎂";
+  .hero-inner::after {
+    content: "";
     position: absolute;
-    right: -30px;
-    top: -40px;
-    font-size: 220px;
-    opacity: .07;
-    transform: rotate(-12deg);
+    inset: 0;
+    background: radial-gradient(700px 260px at 50% -40%, rgba(255, 217, 125, .14), transparent 70%);
     pointer-events: none;
   }
-  body.is-birthday .hero { animation-duration: 3.5s; }
 
-  .hero-tag {
+  .hero-kicker {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: .16em;
+    letter-spacing: .22em;
     text-transform: uppercase;
-    color: var(--wa);
-    background: rgba(37, 211, 102, 0.12);
-    border: 1px solid rgba(37, 211, 102, 0.4);
-    padding: 7px 14px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-  }
-  .hero-tag .dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--wa);
-    animation: pulse 1.4s ease-in-out infinite;
-  }
-  .hero-tag.party {
     color: var(--gold);
-    background: rgba(255, 209, 102, .14);
-    border-color: rgba(255, 209, 102, .5);
+    background: rgba(255, 217, 125, .09);
+    border: 1px solid rgba(255, 217, 125, .34);
+    padding: 7px 15px;
+    border-radius: 999px;
+    margin-bottom: 16px;
   }
-  .hero-tag.party .dot { background: var(--gold); }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50%      { transform: scale(1.5); opacity: .5; }
+  .hero-kicker.party {
+    color: #fff;
+    background: linear-gradient(90deg, rgba(255,95,162,.35), rgba(255,217,125,.28));
+    border-color: rgba(255, 95, 162, .55);
+    animation: pulseGlow 1.8s ease-in-out infinite;
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 95, 162, .35); }
+    50% { box-shadow: 0 0 26px 2px rgba(255, 95, 162, .45); }
   }
 
   .hero-name {
-    font-family: "Fredoka", sans-serif;
-    font-size: clamp(38px, 6.4vw, 66px);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    text-shadow: 0 10px 30px rgba(139, 92, 246, .35);
+    font-family: var(--display);
+    font-size: clamp(44px, 8vw, 86px);
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: .005em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff 10%, #ffe6b0 55%, #ffb347 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 14px 34px rgba(255, 179, 71, .28));
   }
-  .hero-name .wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; transform-origin: 70% 70%; }
+  .hero-name .wave { display: inline-block; -webkit-text-fill-color: initial; color: initial; animation: wave 2.4s ease-in-out infinite; transform-origin: 70% 70%; }
   @keyframes wave {
     0%, 60%, 100% { transform: rotate(0); }
-    70% { transform: rotate(16deg); }
-    80% { transform: rotate(-8deg); }
-    90% { transform: rotate(12deg); }
+    70% { transform: rotate(15deg); }
+    80% { transform: rotate(-7deg); }
+    90% { transform: rotate(11deg); }
   }
 
   .hero-date {
     margin-top: 10px;
-    color: var(--muted);
-    font-size: clamp(15px, 2.2vw, 18px);
-    font-weight: 700;
+    color: #cfc3f2;
+    font-size: clamp(14px, 2vw, 17px);
+    font-weight: 800;
     text-transform: capitalize;
+    letter-spacing: .01em;
   }
   .hero-date .zod {
     display: inline-block;
-    margin-left: 8px;
-    background: rgba(255,255,255,.09);
-    border: 1px solid var(--stroke);
+    margin-left: 9px;
+    background: rgba(255, 217, 125, .1);
+    border: 1px solid rgba(255, 217, 125, .3);
     border-radius: 999px;
     padding: 3px 11px;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--gold);
     text-transform: none;
   }
 
   .countdown { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
   .cd-cell {
-    flex: 1 1 74px;
-    max-width: 120px;
-    background: rgba(255,255,255,.07);
-    border: 1px solid var(--stroke);
-    border-radius: 17px;
-    padding: 12px 8px;
+    position: relative;
+    flex: 1 1 76px;
+    max-width: 122px;
+    background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.03));
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 16px;
+    padding: 12px 8px 10px;
     text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 14px 30px rgba(0,0,0,.35);
+    overflow: hidden;
+  }
+  .cd-cell::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,217,125,.85), transparent);
   }
   .cd-num {
-    font-family: "Fredoka", sans-serif;
-    font-size: clamp(26px, 4.4vw, 38px);
-    font-weight: 700;
+    font-family: var(--display);
+    font-size: clamp(28px, 4.6vw, 40px);
     line-height: 1;
-    background: linear-gradient(180deg, #fff, #ffd166);
+    letter-spacing: .02em;
+    background: linear-gradient(180deg, #fff, #ffd97d);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     font-variant-numeric: tabular-nums;
+    filter: drop-shadow(0 4px 14px rgba(255, 217, 125, .3));
   }
   .cd-lbl {
-    margin-top: 5px;
-    font-size: 10px;
+    margin-top: 6px;
+    font-size: 9.5px;
     font-weight: 900;
-    letter-spacing: .14em;
+    letter-spacing: .2em;
     text-transform: uppercase;
     color: var(--muted);
   }
 
   .hero-visual {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 14px;
     text-align: center;
   }
-  .cake {
-    font-size: clamp(80px, 13vw, 132px);
-    line-height: 1;
-    animation: bounce 3s ease-in-out infinite;
-    filter: drop-shadow(0 18px 30px rgba(255, 95, 162, .35));
+  .rays {
+    position: absolute;
+    top: -26px;
+    width: 330px; height: 330px;
+    background: repeating-conic-gradient(from 0deg, rgba(255, 217, 125, .2) 0deg 5deg, transparent 5deg 17deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 38%, transparent 66%);
+    mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 38%, transparent 66%);
+    animation: spin 28s linear infinite;
+    pointer-events: none;
   }
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50%      { transform: translateY(-12px) rotate(2deg); }
+  .cake {
+    position: relative;
+    font-size: clamp(78px, 12vw, 120px);
+    line-height: 1;
+    animation: floaty 3.4s ease-in-out infinite;
+    filter: drop-shadow(0 22px 34px rgba(255, 95, 162, .42));
+  }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotate(-2.5deg); }
+    50%      { transform: translateY(-14px) rotate(2.5deg); }
+  }
+
+  .spark {
+    position: absolute;
+    font-size: 15px;
+    opacity: .9;
+    animation: twinkle 2.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .15; transform: scale(.7) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1.15) rotate(25deg); }
   }
 
   .hero-quote {
-    color: var(--muted);
-    font-size: 13px;
+    color: #c3b6ea;
+    font-size: 12.5px;
     font-weight: 700;
     font-style: italic;
     max-width: 280px;
-    line-height: 1.45;
+    line-height: 1.5;
   }
 
   .btn {
-    font-family: "Fredoka", sans-serif;
-    font-size: 16px;
-    font-weight: 600;
-    color: #20103f;
-    background: linear-gradient(135deg, #ffd166, #ff9f43);
+    position: relative;
+    overflow: hidden;
+    font-family: var(--display);
+    font-size: 17px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #2b1500;
+    background: linear-gradient(135deg, #ffe9b8, #ffd166 45%, #ff9f43);
     border: none;
     border-radius: 999px;
-    padding: 14px 30px;
+    padding: 15px 34px;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(255, 159, 67, .32);
+    box-shadow: 0 16px 40px rgba(255, 159, 67, .4), inset 0 1px 0 rgba(255,255,255,.6);
     transition: transform .18s ease, box-shadow .18s ease;
   }
-  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 18px 38px rgba(255, 159, 67, .48); }
+  .btn::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -60%;
+    width: 45%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+    transform: skewX(-18deg);
+    animation: sweep 3.6s ease-in-out infinite;
+  }
+  @keyframes sweep {
+    0%, 62% { left: -60%; }
+    85%, 100% { left: 130%; }
+  }
+  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 22px 50px rgba(255, 159, 67, .55), inset 0 1px 0 rgba(255,255,255,.7); }
   .btn:active { transform: scale(.97); }
 
-  /* ---------- siguientes ---------- */
+  /* ================= siguientes ================= */
   .upnext {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     align-items: center;
-    margin-bottom: 34px;
+    margin-bottom: 36px;
   }
   .upnext-label {
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
-    letter-spacing: .1em;
+    letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--muted);
-    padding-right: 2px;
   }
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: "Nunito", sans-serif;
-    font-size: 13px;
+    font-family: var(--body);
+    font-size: 12.5px;
     font-weight: 800;
     color: var(--text);
     background: rgba(255,255,255,.05);
@@ -435,289 +514,278 @@
     cursor: pointer;
     transition: transform .16s ease, border-color .16s ease, background .16s ease;
   }
-  .chip:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+  .chip:hover { transform: translateY(-2px); background: rgba(255,255,255,.11); border-color: rgba(255,255,255,.3); }
   .chip .pin {
-    width: 23px; height: 23px;
+    width: 22px; height: 22px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 900;
     color: #170b33;
     background: var(--accent, var(--pink));
   }
   .chip b { color: var(--gold); }
 
-  /* ---------- títulos ---------- */
-  .section-title {
-    font-family: "Fredoka", sans-serif;
-    font-size: clamp(22px, 3.6vw, 30px);
-    font-weight: 600;
-    margin-bottom: 18px;
+  /* ================= títulos de sección ================= */
+  .section-head {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
+    margin-bottom: 22px;
   }
-  .section-title::after {
-    content: "";
+  .section-head .orn {
     flex: 1;
-    height: 1.5px;
-    background: linear-gradient(90deg, rgba(255,255,255,.26), transparent);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 217, 125, .45), transparent);
   }
-  .section-title small {
-    font-family: "Nunito", sans-serif;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: var(--muted);
-    letter-spacing: .02em;
-    text-transform: none;
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(24px, 4.4vw, 38px);
+    font-weight: 400;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 8px 30px rgba(139, 92, 246, .45);
+    white-space: nowrap;
+  }
+  .section-title em {
+    font-style: normal;
+    background: linear-gradient(90deg, #ffd97d, #ff5fa2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  /* ---------- rejilla de mensajes ---------- */
+  /* ================= tarjetas legendarias ================= */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(268px, 1fr));
     gap: 18px;
-    margin-bottom: 46px;
+    margin-bottom: 54px;
+    perspective: 1400px;
   }
 
-  .msg {
+  .card {
+    --rx: 0deg;
+    --ry: 0deg;
     --tilt: 0deg;
+    --mx: 50%;
+    --my: 0%;
     position: relative;
-    background: linear-gradient(165deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
-    border: 1px solid var(--stroke);
-    border-radius: var(--radius);
-    padding: 18px 18px 14px;
-    backdrop-filter: blur(16px);
-    box-shadow: 0 16px 34px rgba(4, 1, 16, .35);
-    transform: rotate(var(--tilt));
-    transition: transform .28s cubic-bezier(.2,.8,.3,1), box-shadow .28s, border-color .28s;
-    opacity: 1;
-    animation: rise .6s cubic-bezier(.2,.8,.3,1) both;
-    scroll-margin-top: 80px;
+    border-radius: 22px;
+    padding: 1.4px;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 70%, #fff) 0%, rgba(255,255,255,.06) 40%, color-mix(in srgb, var(--accent) 55%, #000) 100%);
+    transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--tilt));
+    transform-style: preserve-3d;
+    transition: transform .28s cubic-bezier(.2,.8,.3,1), box-shadow .28s;
+    box-shadow: 0 18px 40px rgba(3, 0, 14, .55);
+    scroll-margin-top: 90px;
+  }
+  .card:hover {
+    box-shadow: 0 34px 70px rgba(3, 0, 14, .7), 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .card.next {
+    background: linear-gradient(160deg, #ffe4a3, color-mix(in srgb, var(--accent) 45%, transparent) 45%, color-mix(in srgb, var(--accent) 60%, #000));
+    box-shadow: 0 24px 54px rgba(255, 179, 71, .28), 0 0 0 1px rgba(255, 217, 125, .4);
+  }
+  .card.today {
+    background: linear-gradient(160deg, #ff8fbe, #ffd97d 45%, #8b5cf6);
+    box-shadow: 0 26px 60px rgba(255, 95, 162, .4);
+  }
+
+  .card-inner {
+    position: relative;
+    height: 100%;
+    border-radius: 21px;
+    padding: 17px 16px 14px;
+    background:
+      radial-gradient(300px 180px at 80% -20%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
+      linear-gradient(165deg, rgba(19, 10, 38, .97), rgba(12, 6, 27, .98));
     overflow: hidden;
   }
-  .msg::before {
-    content: "";
+
+  .glare {
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
-    background: var(--accent, var(--pink));
-  }
-  .msg::after {
-    content: "";
-    position: absolute;
-    width: 170px; height: 170px;
-    right: -70px; top: -80px;
-    border-radius: 50%;
-    background: var(--accent, var(--pink));
-    opacity: .15;
-    filter: blur(32px);
-    transition: opacity .3s, transform .4s;
+    inset: 0;
+    background: radial-gradient(240px circle at var(--mx) var(--my), rgba(255,255,255,.16), transparent 62%);
+    opacity: 0;
+    transition: opacity .3s ease;
     pointer-events: none;
   }
-  @keyframes rise {
-    from { opacity: 0; translate: 0 26px; }
-    to   { opacity: 1; translate: 0 0; }
-  }
-  .msg:hover {
-    transform: rotate(0deg) translateY(-7px);
-    border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-    box-shadow: 0 26px 48px rgba(4, 0, 18, .5);
-  }
-  .msg:hover::after { opacity: .28; transform: scale(1.2); }
+  .card:hover .glare { opacity: 1; }
 
-  .msg.flash { animation: flashCard 1.4s ease both; }
-  @keyframes flashCard {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255,209,102,0); }
-    30% { box-shadow: 0 0 0 3px rgba(255,209,102,.65), 0 22px 50px rgba(255,209,102,.25); }
-  }
-
-  .msg.next {
-    border-color: rgba(255, 209, 102, .5);
-    box-shadow: 0 0 0 1px rgba(255, 209, 102, .22), 0 20px 44px rgba(255, 209, 102, .1);
-  }
-  .msg.today {
-    border-color: rgba(255, 95, 162, .7);
-    box-shadow: 0 0 0 1px rgba(255, 95, 162, .3), 0 24px 52px rgba(255, 95, 162, .2);
-  }
-  .msg.today::before { height: 4px; background: linear-gradient(90deg, #ff5fa2, #ffd166, #5eead4); }
-
-  .sticker {
+  .rarity {
     position: absolute;
-    top: 10px;
-    right: 10px;
+    top: 12px;
+    right: 12px;
     z-index: 3;
-    font-size: 10.5px;
+    font-size: 9px;
     font-weight: 900;
-    letter-spacing: .09em;
+    letter-spacing: .16em;
     text-transform: uppercase;
-    padding: 5px 10px;
+    padding: 4px 9px;
     border-radius: 999px;
-    color: #2b1500;
-    background: linear-gradient(135deg, #ffd166, #ff9f43);
-    box-shadow: 0 6px 14px rgba(0,0,0,.3);
+    color: #150a2b;
+    background: linear-gradient(135deg, #d9d4e6, #a9a2bd);
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
   }
-  .msg.today .sticker { background: linear-gradient(135deg, #ff5fa2, #ffd166); }
+  .rarity.epic { background: linear-gradient(135deg, #c4b5fd, #8b5cf6); color: #14062c; }
+  .rarity.mythic { background: linear-gradient(135deg, #fbcfe8, #e879f9); color: #2a0a2c; }
+  .rarity.stellar { background: linear-gradient(135deg, #cffafe, #22d3ee); color: #062b33; }
+  .rarity.legend { background: linear-gradient(135deg, #fff2c9, #ffd97d 55%, #ff9f43); color: #2b1500; }
+  .rarity.today { background: linear-gradient(135deg, #ffe9f4, #ff5fa2); color: #2a0016; animation: pulseGlow 1.6s ease-in-out infinite; }
 
-  .msg-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  .card-top {
     position: relative;
     z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 11px;
     padding-right: 62px;
   }
-  .avatar {
+  .ava {
     width: 46px; height: 46px;
-    border-radius: 15px;
+    flex-shrink: 0;
+    border-radius: 14px;
     display: grid;
     place-items: center;
-    font-family: "Fredoka", sans-serif;
-    font-size: 22px;
-    font-weight: 700;
+    font-family: var(--display);
+    font-size: 21px;
     color: #170b33;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #fff));
-    box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 38%, transparent);
-    flex-shrink: 0;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #fff));
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.6);
     transition: transform .3s ease;
   }
-  .msg:hover .avatar { transform: rotate(-7deg) scale(1.06); }
-  .who { min-width: 0; }
-  .who h3 {
-    font-family: "Fredoka", sans-serif;
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .card:hover .ava { transform: rotate(-7deg) scale(1.07); }
+  .card-id { min-width: 0; }
+  .card-id h3 {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    line-height: 1.05;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .who p {
+  .card-id p {
+    margin-top: 3px;
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
-    margin-top: 1px;
     text-transform: capitalize;
   }
 
-  /* burbuja con coletilla */
-  .bubble {
+  .caption {
     position: relative;
     z-index: 2;
-    margin: 14px 0 0 0;
-    padding: 13px 14px 11px;
-    border-radius: 16px 16px 16px 6px;
-    background: color-mix(in srgb, var(--accent) 14%, rgba(12, 6, 28, .55));
-    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  }
-  .bubble::after {
-    content: "";
-    position: absolute;
-    left: -1px;
-    bottom: -7px;
-    width: 13px; height: 13px;
-    background: inherit;
-    border-left: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-    transform: rotate(6deg);
-  }
-  .meme {
-    font-family: var(--impact);
-    font-size: 15.5px;
-    line-height: 1.3;
-    letter-spacing: .4px;
+    margin: 13px 0 0;
+    padding: 11px 12px;
+    border-radius: 13px 13px 13px 4px;
+    background: color-mix(in srgb, var(--accent) 13%, rgba(10, 5, 24, .6));
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.32;
+    letter-spacing: .035em;
     text-transform: uppercase;
     color: #fff;
-    text-shadow:
-      -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000,
-      0 2px 8px rgba(0,0,0,.6);
-    word-break: break-word;
+    text-shadow: 0 2px 10px rgba(0,0,0,.55);
   }
-  .bubble-foot {
+
+  .stats {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .statbox {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 9px;
-    font-size: 11.5px;
-    font-weight: 900;
-    color: var(--muted);
-    letter-spacing: .05em;
+    gap: 1px;
+    padding: 7px 4px;
+    border-radius: 11px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.08);
   }
-  .bubble-foot .zod { color: var(--gold); }
-  .days {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-family: "Fredoka", sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #1c0f38;
-    background: linear-gradient(135deg, #ffd166, #ffb347);
-    border-radius: 999px;
-    padding: 4px 10px;
+  .statbox b {
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .03em;
+    color: #fff;
+    line-height: 1.1;
     white-space: nowrap;
   }
-  .days.today { background: linear-gradient(135deg, #ff5fa2, #ffd166); animation: pulse 1.4s ease-in-out infinite; }
-  .days.soon { background: linear-gradient(135deg, #5eead4, #34d399); }
+  .statbox b.hot { color: var(--gold); }
+  .statbox small {
+    font-size: 8.5px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
 
-  /* reacciones */
   .reactions {
     position: relative;
     z-index: 2;
     display: flex;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
-    margin-top: 12px;
+    margin-top: 11px;
   }
   .rx {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-family: "Nunito", sans-serif;
-    font-size: 12px;
+    gap: 4px;
+    font-family: var(--body);
+    font-size: 11.5px;
     font-weight: 900;
     color: var(--muted);
     background: rgba(255,255,255,.05);
     border: 1px solid rgba(255,255,255,.1);
     border-radius: 999px;
-    padding: 4px 9px;
+    padding: 4px 8px;
     cursor: pointer;
-    transition: background .16s ease, border-color .16s ease, transform .16s ease, color .16s ease;
+    transition: background .16s ease, color .16s ease, transform .16s ease;
   }
-  .rx:hover { background: rgba(255,255,255,.12); color: #fff; transform: translateY(-1px); }
+  .rx:hover { background: rgba(255,255,255,.13); color: #fff; transform: translateY(-1px); }
   .rx.mine {
     color: #1a0e34;
-    background: color-mix(in srgb, var(--accent) 70%, #fff);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 80%, #fff), color-mix(in srgb, var(--accent) 55%, #fff));
     border-color: transparent;
   }
-  .rx.pop { animation: rxPop .38s cubic-bezier(.2,.9,.3,1.6); }
+  .rx.pop { animation: rxPop .4s cubic-bezier(.2,.9,.3,1.6); }
   @keyframes rxPop {
     0% { transform: scale(1); }
-    45% { transform: scale(1.28) rotate(-4deg); }
+    45% { transform: scale(1.3) rotate(-4deg); }
     100% { transform: scale(1); }
   }
 
-  /* acciones de la tarjeta */
-  .msg-actions {
+  .actions {
     position: relative;
     z-index: 2;
     display: flex;
-    gap: 7px;
-    margin-top: 12px;
+    gap: 6px;
+    margin-top: 11px;
   }
   .ghost {
     flex: 1;
-    font-family: "Nunito", sans-serif;
-    font-size: 12.5px;
+    font-family: var(--body);
+    font-size: 11.5px;
     font-weight: 900;
     color: var(--muted);
-    background: rgba(255,255,255,.05);
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 12px;
-    padding: 9px 6px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 11px;
+    padding: 8px 6px;
     cursor: pointer;
     transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
   }
@@ -729,178 +797,247 @@
   }
   .ghost:active { transform: scale(.97); }
 
-  /* ---------- panel de frases ---------- */
-  .phrases {
-    background: linear-gradient(170deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
-    border: 1px solid var(--stroke);
-    border-radius: 26px;
-    padding: 22px 20px 18px;
-    backdrop-filter: blur(16px);
-    box-shadow: var(--shadow);
+  .card.flash { animation: flashCard 1.5s ease both; }
+  @keyframes flashCard {
+    0%, 100% { box-shadow: 0 18px 40px rgba(3,0,14,.55); }
+    30% { box-shadow: 0 0 0 3px rgba(255,217,125,.75), 0 26px 60px rgba(255,217,125,.35); }
   }
-  .phrases-sub {
-    margin: -10px 0 16px;
-    font-size: 13px;
-    font-weight: 700;
+
+  /* ================= móvil con el chat ================= */
+  .phone {
+    max-width: 470px;
+    margin: 0 auto;
+    padding: 12px;
+    border-radius: 40px;
+    background: linear-gradient(165deg, #2b1a52, #120827 55%, #1d1038);
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 50px 100px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.18), 0 0 0 1px rgba(0,0,0,.5);
+  }
+  .phone-notch {
+    width: 86px; height: 5px;
+    border-radius: 99px;
+    background: rgba(255,255,255,.2);
+    margin: 2px auto 10px;
+  }
+  .phone-screen {
+    border-radius: 30px;
+    padding: 13px 12px 14px;
+    background:
+      radial-gradient(400px 200px at 50% 0%, rgba(139,92,246,.2), transparent 70%),
+      linear-gradient(180deg, #150a2b, #1b0f36);
+    border: 1px solid rgba(255,255,255,.06);
+  }
+  .phone-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 2px 11px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    margin-bottom: 12px;
+  }
+  .phone-ava {
+    width: 32px; height: 32px;
+    border-radius: 11px;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    background: conic-gradient(from 210deg, #ffd166, #ff5fa2, #8b5cf6, #5eead4, #ffd166);
+  }
+  .phone-head div { min-width: 0; }
+  .phone-head strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+  }
+  .phone-head span {
+    font-size: 10.5px;
+    font-weight: 800;
     color: var(--muted);
   }
-  .chat {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+  .phone-head .more {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 15px;
+    letter-spacing: 2px;
   }
+
+  .chat { display: flex; flex-direction: column; gap: 10px; }
   .chat-msg {
     display: flex;
     align-items: flex-end;
-    gap: 9px;
-    max-width: 88%;
-    animation: popIn .45s cubic-bezier(.2,.8,.3,1) both;
+    gap: 8px;
+    max-width: 92%;
+    animation: popIn .5s cubic-bezier(.2,.8,.3,1) both;
   }
   @keyframes popIn {
-    from { opacity: 0; translate: 0 12px; scale: .97; }
+    from { opacity: 0; translate: 0 14px; scale: .96; }
     to   { opacity: 1; translate: 0 0; scale: 1; }
   }
   .chat-msg.right { margin-left: auto; flex-direction: row-reverse; }
   .chat-ava {
-    width: 30px; height: 30px;
+    width: 27px; height: 27px;
     flex-shrink: 0;
-    border-radius: 10px;
+    border-radius: 9px;
     display: grid;
     place-items: center;
-    font-size: 14px;
+    font-size: 12.5px;
     font-weight: 900;
     color: #170b33;
-    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #fff));
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 50%, #fff));
   }
   .chat-bubble {
     position: relative;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 15px 15px 15px 5px;
-    padding: 10px 13px 8px;
-    font-size: 13.5px;
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px 14px 14px 4px;
+    padding: 9px 12px 6px;
+    font-size: 12.5px;
     font-weight: 700;
-    line-height: 1.4;
+    line-height: 1.42;
     cursor: pointer;
     transition: background .16s ease, transform .16s ease;
   }
   .chat-msg.right .chat-bubble {
-    border-radius: 15px 15px 5px 15px;
+    border-radius: 14px 14px 4px 14px;
     background: color-mix(in srgb, var(--accent) 26%, rgba(12, 6, 28, .5));
-    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 42%, transparent);
   }
-  .chat-bubble:hover { background: rgba(255,255,255,.14); transform: translateY(-1px); }
-  .chat-msg.right .chat-bubble:hover { background: color-mix(in srgb, var(--accent) 34%, rgba(12, 6, 28, .5)); }
+  .chat-bubble:hover { background: rgba(255,255,255,.13); transform: translateY(-1px); }
+  .chat-msg.right .chat-bubble:hover { background: color-mix(in srgb, var(--accent) 34%, rgba(12,6,28,.5)); }
   .chat-name {
     display: block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 900;
-    letter-spacing: .04em;
+    letter-spacing: .09em;
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 2px;
   }
   .chat-time {
     display: block;
-    margin-top: 4px;
-    font-size: 10.5px;
+    margin-top: 3px;
+    font-size: 9.5px;
     font-weight: 800;
     color: var(--muted);
     text-align: right;
   }
-  .chat-foot {
+  .typing {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 4px 0 0 35px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+  }
+  .typing .dots { display: inline-flex; gap: 3px; }
+  .typing .dots i {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--muted);
+    animation: typing 1.2s ease-in-out infinite;
+  }
+  .typing .dots i:nth-child(2) { animation-delay: .18s; }
+  .typing .dots i:nth-child(3) { animation-delay: .36s; }
+  @keyframes typing {
+    0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+  .phone-foot {
     display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 16px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255,255,255,.08);
+    gap: 7px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.07);
   }
 
-  /* ---------- pie ---------- */
+  /* ================= pie ================= */
   footer {
-    margin-top: 46px;
+    margin-top: 54px;
     text-align: center;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.6;
+    line-height: 1.65;
   }
-  footer .hearts { font-size: 21px; display: block; margin-bottom: 6px; animation: beat 1.6s ease-in-out infinite; }
-  footer .signature { margin-top: 8px; font-size: 12px; opacity: .72; font-weight: 600; }
+  footer .hearts { font-size: 20px; display: block; margin-bottom: 6px; animation: beat 1.6s ease-in-out infinite; }
+  footer .signature { margin-top: 8px; font-size: 11.5px; opacity: .7; font-weight: 600; }
   @keyframes beat {
     0%, 100% { transform: scale(1); }
     30% { transform: scale(1.22); }
     60% { transform: scale(1); }
   }
 
-  /* ---------- toast ---------- */
+  /* ================= toast + spam ================= */
   .toast {
     position: fixed;
     left: 50%;
     bottom: 24px;
-    transform: translate(-50%, 160%);
-    z-index: 60;
-    font-family: "Fredoka", sans-serif;
-    font-size: 14.5px;
-    font-weight: 600;
-    color: #24123f;
-    background: linear-gradient(135deg, #ffd166, #ffb347);
+    transform: translate(-50%, 170%);
+    z-index: 70;
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 900;
+    color: #2b1500;
+    background: linear-gradient(135deg, #ffe9b8, #ffd166 50%, #ffb347);
     border-radius: 999px;
     padding: 11px 22px;
-    box-shadow: 0 18px 40px rgba(0,0,0,.42);
-    transition: transform .35s cubic-bezier(.2,.8,.3,1.2);
+    box-shadow: 0 20px 46px rgba(0,0,0,.5);
+    transition: transform .38s cubic-bezier(.2,.8,.3,1.2);
     pointer-events: none;
     max-width: calc(100vw - 36px);
     text-align: center;
   }
   .toast.show { transform: translate(-50%, 0); }
 
-  /* ---------- spam de felicitaciones ---------- */
-  .spam-layer { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden; }
+  .spam-layer { position: fixed; inset: 0; z-index: 65; pointer-events: none; overflow: hidden; }
   .spam-bubble {
     position: absolute;
     bottom: -60px;
-    font-family: var(--impact);
+    font-family: var(--display);
     font-size: 15px;
-    letter-spacing: .5px;
+    letter-spacing: .05em;
     text-transform: uppercase;
-    color: #1a0e34;
-    background: linear-gradient(135deg, #ffd166, #ff9f43);
+    color: #2b1500;
+    background: linear-gradient(135deg, #ffe9b8, #ffd166 55%, #ff9f43);
     border-radius: 14px 14px 14px 4px;
     padding: 8px 13px;
-    box-shadow: 0 12px 26px rgba(0,0,0,.4);
+    box-shadow: 0 14px 30px rgba(0,0,0,.45);
     white-space: nowrap;
-    animation: spamUp 3.4s ease-out forwards;
+    animation: spamUp 3.6s ease-out forwards;
   }
   @keyframes spamUp {
     0%   { transform: translateY(0) rotate(var(--r, -3deg)) scale(.7); opacity: 0; }
     12%  { opacity: 1; transform: translateY(-14vh) rotate(var(--r, -3deg)) scale(1); }
-    100% { transform: translateY(-106vh) rotate(calc(var(--r, -3deg) * 2)) scale(.95); opacity: 0; }
+    100% { transform: translateY(-108vh) rotate(calc(var(--r, -3deg) * 2)) scale(.95); opacity: 0; }
   }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 780px) {
+  /* ================= responsive ================= */
+  @media (max-width: 820px) {
     .hero-inner { grid-template-columns: 1fr; text-align: center; }
     .hero-visual { order: -1; }
-    .countdown, .hero-tag { justify-content: center; }
-    .hero-tag { margin-inline: auto; }
-    .wrap { padding-top: 20px; }
-    .chat-head { padding: 12px 14px; gap: 12px; }
-    .group-avatar { width: 50px; height: 50px; font-size: 26px; }
-    .chat-msg { max-width: 96%; }
+    .countdown, .hero-kicker { justify-content: center; }
+    .hero-kicker { margin-inline: auto; }
+    .wrap { padding-top: 18px; }
+    .rays { width: 260px; height: 260px; top: -16px; }
   }
 
   @media (max-width: 620px) {
-    .section-title small { display: none; }
+    .topbar { padding: 11px 12px; gap: 11px; }
+    .group-ava { width: 48px; height: 48px; font-size: 24px; }
+    .toolbar .tool { font-size: 12px; padding: 9px 14px; }
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    .card { transform: none !important; }
+    .chat-msg { max-width: 97%; }
   }
 
-  @media (max-width: 440px) {
-    .msg-actions { flex-direction: column; }
-    .toolbar { gap: 7px; }
-    .tool { font-size: 12.5px; padding: 9px 14px; }
-    .meme { font-size: 14.5px; }
-    .grid { grid-template-columns: 1fr; }
+  @media (max-width: 420px) {
+    .actions { flex-direction: column; }
+    .statbox b { font-size: 13.5px; }
+    .section-title { font-size: 22px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -910,72 +1047,97 @@
       transition-duration: .01ms !important;
       scroll-behavior: auto !important;
     }
+    .reveal { opacity: 1 !important; translate: none !important; }
+    .card { transform: none !important; }
   }
 </style>
 </head>
 <body>
 
-<div class="doodles" id="doodles" aria-hidden="true"></div>
+<canvas id="stars" aria-hidden="true"></canvas>
 <div class="aurora" aria-hidden="true">
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
 </div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
 <div class="balloons" id="balloons" aria-hidden="true"></div>
 <div class="spam-layer" id="spamLayer" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <div class="wrap">
 
-  <header class="chat-head">
-    <div class="group-avatar" aria-hidden="true">🎂<span class="count" id="groupCount">10</span></div>
+  <header class="topbar reveal">
+    <div class="group-ava" aria-hidden="true"><span>🎂</span><span class="count" id="groupCount">10</span></div>
     <div class="group-meta">
       <h1>Cumples de la pandilla</h1>
-      <p><span class="live-dot"></span> <span id="groupLine">10 participantes · 3 en línea</span> · <span>próximo en <b id="statDays">…</b></span></p>
+      <p><span class="live-dot"></span> <span id="groupLine">10 participantes · 3 en línea</span> · <span>el siguiente, en <b id="statDays">…</b></span></p>
     </div>
   </header>
 
-  <div class="toolbar">
-    <button class="tool primary" id="icsAll" type="button">📅 Calendario de todos</button>
+  <div class="toolbar reveal" style="--d:.05s">
+    <button class="tool gold" id="icsAll" type="button">📅 Calendario de todos</button>
     <button class="tool" id="share" type="button">🔗 Compartir</button>
-    <button class="tool meme-btn" id="spamBtn" type="button">🗯️ Spam de felicitaciones</button>
+    <button class="tool violet" id="spamBtn" type="button">🗯️ Spam de felicitaciones</button>
   </div>
 
-  <section class="hero" id="hero" aria-labelledby="heroName">
-    <div class="hero-inner">
-      <div class="hero-info">
-        <div class="hero-tag" id="heroTag"><span class="dot"></span> Próximo en soplar velas</div>
-        <div class="hero-name" id="heroName">…</div>
-        <div class="hero-date" id="heroDate">…</div>
-        <div class="countdown" id="countdown">
-          <div class="cd-cell"><div class="cd-num" id="cdDays">–</div><div class="cd-lbl">Días</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cdHours">–</div><div class="cd-lbl">Horas</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cdMins">–</div><div class="cd-lbl">Min</div></div>
-          <div class="cd-cell"><div class="cd-num" id="cdSecs">–</div><div class="cd-lbl">Seg</div></div>
+  <div class="hero-shell reveal" style="--d:.1s">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <section class="hero" id="hero" aria-labelledby="heroName">
+      <div class="hero-inner">
+        <div class="hero-info">
+          <div class="hero-kicker" id="heroTag">✦ El próximo en la leyenda</div>
+          <div class="hero-name" id="heroName">…</div>
+          <div class="hero-date" id="heroDate">…</div>
+          <div class="countdown">
+            <div class="cd-cell"><div class="cd-num" id="cdDays">–</div><div class="cd-lbl">Días</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cdHours">–</div><div class="cd-lbl">Horas</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cdMins">–</div><div class="cd-lbl">Min</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cdSecs">–</div><div class="cd-lbl">Seg</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="rays" aria-hidden="true"></div>
+          <div class="cake" id="heroCake">🎂</div>
+          <button class="btn" id="celebrate" type="button">🎉 Celebrar</button>
+          <p class="hero-quote" id="heroQuote">«Que nunca falten tartas ni excusas para juntarse»</p>
         </div>
       </div>
-      <div class="hero-visual">
-        <div class="cake" id="heroCake">🎂</div>
-        <button class="btn" id="celebrate" type="button">🎉 ¡Celebrar!</button>
-        <p class="hero-quote" id="heroQuote">«Que nunca falten tartas ni excusas para juntarse»</p>
-      </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <div class="upnext" id="upnext" aria-label="Siguientes cumpleaños">
     <span class="upnext-label">⏭️ Después</span>
   </div>
 
-  <h2 class="section-title">🗓️ Los cumples del grupo <small>con su caption correspondiente</small></h2>
+  <div class="section-head reveal">
+    <span class="section-title">Cartas de <em>leyenda</em></span>
+    <span class="orn" aria-hidden="true"></span>
+  </div>
   <section class="grid" id="grid"></section>
 
-  <section class="phrases" aria-labelledby="phrasesTitle">
-    <h2 class="section-title" id="phrasesTitle">🗣️ Frases del grupo</h2>
-    <p class="phrases-sub">Lo que se dice en el chat cuando se acerca un cumple. Toca una frase para copiarla.</p>
-    <div class="chat" id="chatPhrases"></div>
-    <div class="chat-foot">
-      <button class="tool" id="shufflePhrases" type="button">🔁 Otra ronda</button>
-      <button class="tool" id="copyLast" type="button">📋 Copiar la última</button>
+  <div class="section-head reveal">
+    <span class="section-title">Frases del <em>grupo</em></span>
+    <span class="orn" aria-hidden="true"></span>
+  </div>
+  <section class="phone reveal" aria-labelledby="phrasesTitle">
+    <div class="phone-notch" aria-hidden="true"></div>
+    <div class="phone-screen">
+      <div class="phone-head">
+        <div class="phone-ava" aria-hidden="true">🎂</div>
+        <div>
+          <strong id="phrasesTitle">Cumples · la pandilla</strong>
+          <span>10 participantes · escribiendo…</span>
+        </div>
+        <span class="more" aria-hidden="true">⋯</span>
+      </div>
+      <div class="chat" id="chatPhrases"></div>
+      <div class="typing" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span> alguien está escribiendo…</div>
+      <div class="phone-foot">
+        <button class="tool" id="shufflePhrases" type="button">🔁 Otra ronda</button>
+        <button class="tool" id="copyLast" type="button">📋 Copiar la última</button>
+      </div>
     </div>
   </section>
 
@@ -990,7 +1152,9 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  /* ================= datos ================= */
+  /* ============================================================
+     DATOS
+  ============================================================ */
   const PEOPLE = [
     { name: "Carmen", month: 3,  day: 9,  accent: "#ff5fa2", emoji: "🌸",
       caption: "POV: dice «no hacía falta» mientras reparte el tercer trozo" },
@@ -1014,7 +1178,6 @@
       caption: "Aparece, sopla las velas y desaparece como un ninja" },
   ];
 
-  /* frases del grupo (se pueden cambiar por las de verdad) */
   const PHRASES = [
     "¿Y al final quién lleva la tarta?",
     "Yo ese día no puedo, ¿lo movemos al sábado?",
@@ -1052,6 +1215,13 @@
     { from: [12,22], to: [1,19],  name: "Capricornio",sym: "♑" },
   ];
 
+  const mq = (q) => (typeof matchMedia === "function" ? matchMedia(q).matches : false);
+  const REDUCED = mq("(prefers-reduced-motion: reduce)");
+  const FINE_POINTER = mq("(hover: hover) and (pointer: fine)");
+
+  /* ============================================================
+     UTILIDADES
+  ============================================================ */
   function getZodiac(m, d) {
     for (const z of ZODIAC) {
       const [fm, fd] = z.from, [tm, td] = z.to;
@@ -1062,6 +1232,15 @@
       }
     }
     return ZODIAC[0];
+  }
+
+  function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
   }
 
   function startOfToday() {
@@ -1088,19 +1267,20 @@
     return `${d} de ${MONTHS_ES[m - 1]} · ${WEEKDAYS_ES[dt.getDay()]}`;
   }
 
-  function shortStamp(m, d) {
-    return `${d} ${MONTHS_ES[m - 1].slice(0, 3)} · 09:00`;
-  }
-
   function slug(name) {
     return name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
   }
 
-  /* ================= datos derivados ================= */
+  function pad(n) { return String(n).padStart(2, "0"); }
+
+  /* ============================================================
+     DATOS DERIVADOS
+  ============================================================ */
   PEOPLE.forEach(p => {
     p.days = daysUntil(p.month, p.day);
     p.zodiac = getZodiac(p.month, p.day);
     p.when = nextDate(p.month, p.day);
+    p.power = (7 + (hash(p.name) % 30) / 10).toFixed(1);
   });
   const sorted = [...PEOPLE].sort((a, b) => a.days - b.days);
   const nextUp = sorted[0];
@@ -1110,25 +1290,34 @@
 
   if (todayPeople.length) document.body.classList.add("is-birthday");
 
-  /* ================= cabecera ================= */
+  function rarityFor(p, index) {
+    if (p.days === 0) return { label: "¡hoy!", cls: "today" };
+    if (index === 0) return { label: "legendario", cls: "legend" };
+    if (index <= 2) return { label: "épico", cls: "epic" };
+    if (index <= 5) return { label: "mítico", cls: "mythic" };
+    return { label: "estelar", cls: "stellar" };
+  }
+
+  /* ============================================================
+     CABECERA + HÉROE
+  ============================================================ */
   document.getElementById("groupCount").textContent = PEOPLE.length;
   document.getElementById("statDays").textContent =
     isToday ? "¡hoy! 🎉" : (isTomorrow ? "mañana 🎈" : nextUp.days + " días");
   document.getElementById("groupLine").textContent =
-    `${PEOPLE.length} participantes · ${todayPeople.length ? "todos pendientes de la tarta" : "3 en línea"}`;
+    todayPeople.length ? `${PEOPLE.length} participantes · hoy hay tarta` : `${PEOPLE.length} participantes · 3 en línea`;
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  /* ================= héroe ================= */
   document.getElementById("heroName").innerHTML =
-    `${nextUp.emoji} ${nextUp.name} <span class="wave">${isToday ? "🥳" : "👋"}</span>`;
+    `${nextUp.name} <span class="wave">${isToday ? "🥳" : "👋"}</span>`;
   document.getElementById("heroDate").innerHTML =
-    `${longDate(nextUp.month, nextUp.day)} <span class="zod">${nextUp.zodiac.sym} ${nextUp.zodiac.name}</span>`;
+    `${nextUp.emoji} ${longDate(nextUp.month, nextUp.day)} <span class="zod">${nextUp.zodiac.sym} ${nextUp.zodiac.name}</span>`;
   document.getElementById("heroCake").textContent = isToday ? "🥳" : "🎂";
 
   if (isToday) {
     const tag = document.getElementById("heroTag");
     tag.classList.add("party");
-    tag.innerHTML = `<span class="dot"></span> ¡Es hoy! · a soplar velas`;
+    tag.innerHTML = "✦ ¡Es hoy! · a soplar velas ✦";
     document.getElementById("heroQuote").textContent =
       `«Hoy toca tarta, abrazos y una canción desafinada para ${nextUp.name}»`;
   } else if (isTomorrow) {
@@ -1139,6 +1328,26 @@
       `«Queda nada para ${nextUp.name}. Alguien que compre velas, por favor»`;
   }
 
+  /* chispas alrededor de la tarta */
+  (function sparkles() {
+    const host = document.querySelector(".hero-visual");
+    if (!host || REDUCED) return;
+    const spots = [[8, 12], [86, 20], [16, 74], [92, 70], [48, 4], [70, 88]];
+    spots.forEach((s, i) => {
+      const sp = document.createElement("span");
+      sp.className = "spark";
+      sp.textContent = i % 2 ? "✦" : "✧";
+      sp.style.left = s[0] + "%";
+      sp.style.top = s[1] + "%";
+      sp.style.color = i % 2 ? "#ffd97d" : "#fff";
+      sp.style.animationDelay = (i * 0.35).toFixed(2) + "s";
+      host.appendChild(sp);
+    });
+  })();
+
+  /* ============================================================
+     CUENTA ATRÁS
+  ============================================================ */
   function tick() {
     const now = new Date();
     const target = new Date(nextUp.when.getFullYear(), nextUp.when.getMonth(), nextUp.when.getDate(), 0, 0, 0);
@@ -1150,28 +1359,28 @@
     const secs = Math.floor(diff / 1000);
 
     document.getElementById("cdDays").textContent = days;
-    document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
-    document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
-    document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    document.getElementById("cdHours").textContent = pad(hours);
+    document.getElementById("cdMins").textContent = pad(mins);
+    document.getElementById("cdSecs").textContent = pad(secs);
   }
   tick();
   setInterval(tick, 1000);
 
-  /* recarga al cambiar de día para que la cuenta atrás no se quede vieja */
   const currentDayKey = new Date().toDateString();
   setInterval(() => {
     if (new Date().toDateString() !== currentDayKey) location.reload();
   }, 60000);
 
-  /* ================= siguientes ================= */
+  /* ============================================================
+     SIGUIENTES
+  ============================================================ */
   const upnextHost = document.getElementById("upnext");
   sorted.slice(1, 4).forEach(p => {
     const chip = document.createElement("button");
     chip.type = "button";
     chip.className = "chip";
     chip.style.setProperty("--accent", p.accent);
-    const label = p.days === 1 ? "mañana" : p.days + " días";
-    chip.innerHTML = `<span class="pin">${p.name.charAt(0)}</span> ${p.emoji} ${p.name} · <b>${label}</b>`;
+    chip.innerHTML = `<span class="pin">${p.name.charAt(0)}</span> ${p.emoji} ${p.name} · <b>${p.days === 1 ? "mañana" : p.days + " días"}</b>`;
     chip.addEventListener("click", () => {
       const card = document.getElementById("card-" + slug(p.name));
       if (card) {
@@ -1184,79 +1393,72 @@
     upnextHost.appendChild(chip);
   });
 
-  /* ================= reacciones guardadas ================= */
+  /* ============================================================
+     REACCIONES
+  ============================================================ */
   const RX_KEY = "cumples-reacciones-v1";
   const RX_SET = ["🎉", "😂", "❤️", "🍰"];
   let rxStore = {};
   try { rxStore = JSON.parse(localStorage.getItem(RX_KEY) || "{}") || {}; } catch (err) { rxStore = {}; }
 
-  function hash(str) {
-    let h = 2166136261;
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return Math.abs(h);
-  }
-
   function saveRx() {
-    try { localStorage.setItem(RX_KEY, JSON.stringify(rxStore)); } catch (err) { /* modo privado: se queda en memoria */ }
+    try { localStorage.setItem(RX_KEY, JSON.stringify(rxStore)); } catch (err) { /* modo privado */ }
   }
 
-  /* ================= tarjetas ================= */
+  /* ============================================================
+     TARJETAS
+  ============================================================ */
   const grid = document.getElementById("grid");
+
   sorted.forEach((p, i) => {
     const id = slug(p.name);
+    const rarity = rarityFor(p, i);
+
     const card = document.createElement("article");
-    card.className = "msg" + (p.days === 0 ? " today" : (i === 0 ? " next" : ""));
+    card.className = "card reveal" + (p.days === 0 ? " today" : (i === 0 ? " next" : ""));
     card.id = "card-" + id;
     card.style.setProperty("--accent", p.accent);
-    card.style.setProperty("--tilt", (i % 2 === 0 ? "-0.55deg" : "0.55deg"));
-    card.style.animationDelay = (0.06 * i + 0.08) + "s";
-
-    let badge, sticker = "";
-    if (p.days === 0) { badge = `<span class="days today">¡Hoy! 🎉</span>`; sticker = "¡es hoy!"; }
-    else if (p.days === 1) { badge = `<span class="days soon">¡Mañana! 🎈</span>`; sticker = "mañana"; }
-    else if (p.days <= 7) { badge = `<span class="days soon">⏳ ${p.days} días</span>`; sticker = "casi"; }
-    else badge = `<span class="days">⏳ ${p.days} días</span>`;
-    if (!sticker && i === 0) sticker = "próximo";
+    card.style.setProperty("--tilt", (i % 2 === 0 ? "-0.5deg" : "0.5deg"));
+    card.style.setProperty("--d", (0.04 * (i % 4)) + "s");
 
     const rxHtml = RX_SET.map(e => {
-      const key = id + "|" + e;
-      const mine = (rxStore[key] || 0);
+      const mine = rxStore[id + "|" + e] || 0;
       const base = 2 + (hash(p.name + e) % 11);
       return `<button class="rx${mine ? " mine" : ""}" type="button" data-emoji="${e}" data-base="${base}"
                 aria-label="Reaccionar con ${e} al cumple de ${p.name}">${e} <span>${base + mine}</span></button>`;
     }).join("");
 
+    const daysLabel = p.days === 0 ? "¡hoy!" : (p.days === 1 ? "mañana" : String(p.days));
+
     card.innerHTML = `
-      ${sticker ? `<span class="sticker">${sticker}</span>` : ""}
-      <div class="msg-head">
-        <div class="avatar" aria-hidden="true">${p.name.charAt(0)}</div>
-        <div class="who">
-          <h3>${p.emoji} ${p.name}</h3>
-          <p>${longDate(p.month, p.day)}</p>
+      <div class="card-inner">
+        <div class="glare" aria-hidden="true"></div>
+        <span class="rarity ${rarity.cls}">${rarity.label}</span>
+        <div class="card-top">
+          <div class="ava" aria-hidden="true">${p.name.charAt(0)}</div>
+          <div class="card-id">
+            <h3>${p.name}</h3>
+            <p>${p.emoji} ${longDate(p.month, p.day)}</p>
+          </div>
         </div>
-      </div>
-      <div class="bubble">
-        <p class="meme">${p.caption}</p>
-        <div class="bubble-foot">
-          ${badge}
-          <span class="zod">${p.zodiac.sym} ${p.zodiac.name}</span>
+        <p class="caption">${p.caption}</p>
+        <div class="stats">
+          <div class="statbox"><b class="${p.days <= 7 ? "hot" : ""}">${daysLabel}</b><small>${p.days === 0 ? "es hoy" : "días"}</small></div>
+          <div class="statbox"><b>${p.zodiac.sym}</b><small>${p.zodiac.name}</small></div>
+          <div class="statbox"><b>${p.power}</b><small>poder</small></div>
         </div>
-      </div>
-      <div class="reactions">${rxHtml}</div>
-      <div class="msg-actions">
-        <button class="ghost" type="button" data-action="celebrate" aria-label="Felicitar a ${p.name}">🎉 Felicitar</button>
-        <button class="ghost" type="button" data-action="ics" aria-label="Añadir el cumple de ${p.name} al calendario">📅 Guardar</button>
+        <div class="reactions">${rxHtml}</div>
+        <div class="actions">
+          <button class="ghost" type="button" data-action="celebrate">🎉 Felicitar</button>
+          <button class="ghost" type="button" data-action="ics">📅 Guardar</button>
+        </div>
       </div>`;
 
     /* reacciones */
     card.querySelectorAll(".rx").forEach(btn => {
       btn.addEventListener("click", (ev) => {
         ev.stopPropagation();
-        const emoji = btn.dataset.emoji;
-        const key = id + "|" + emoji;
+        const key = id + "|" + btn.dataset.emoji;
         rxStore[key] = (rxStore[key] || 0) + 1;
         saveRx();
         btn.querySelector("span").textContent = Number(btn.dataset.base) + rxStore[key];
@@ -1269,7 +1471,7 @@
       });
     });
 
-    /* acciones */
+    /* acciones + confeti al tocar la tarjeta */
     card.addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-action]");
       const rect = card.getBoundingClientRect();
@@ -1283,16 +1485,33 @@
         burst(x, y, 70);
         showToast(isToday ? `🎉 ¡Felicidades, ${p.name}!` : `🎈 Aviso enviado a ${p.name} (mentalmente)`);
       } else if (!btn) {
-        burst(x, y, 36, 7);
+        burst(x, y, 34, 7);
       }
     });
+
+    /* inclinación 3D + brillo siguiendo el ratón */
+    if (FINE_POINTER && !REDUCED) {
+      card.addEventListener("pointermove", (ev) => {
+        const r = card.getBoundingClientRect();
+        const px = (ev.clientX - r.left) / r.width;
+        const py = (ev.clientY - r.top) / r.height;
+        card.style.setProperty("--ry", ((px - 0.5) * 12).toFixed(2) + "deg");
+        card.style.setProperty("--rx", ((0.5 - py) * 10).toFixed(2) + "deg");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--rx", "0deg");
+      });
+    }
 
     grid.appendChild(card);
   });
 
-  /* ================= calendario (.ics) ================= */
-  function pad(n) { return String(n).padStart(2, "0"); }
-
+  /* ============================================================
+     CALENDARIO (.ics)
+  ============================================================ */
   function icsStamp() {
     const d = new Date();
     return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + "T" +
@@ -1347,23 +1566,18 @@
     showToast(`📅 ${what} listo para tu calendario`);
   }
 
-  /* ================= acciones generales ================= */
+  /* ============================================================
+     ACCIONES GENERALES
+  ============================================================ */
   document.getElementById("icsAll").addEventListener("click", () => {
     downloadIcs(sorted, "cumples-pandilla.ics");
     burst(innerWidth / 2, innerHeight * 0.25, 60, 8);
   });
 
   document.getElementById("share").addEventListener("click", async () => {
-    const data = {
-      title: "🎉 Cumples de la pandilla",
-      text: "Mira cuánto falta para el próximo cumple 🎂",
-      url: location.href,
-    };
+    const data = { title: "🎉 Cumples de la pandilla", text: "Mira cuánto falta para el próximo cumple 🎂", url: location.href };
     try {
-      if (navigator.share) {
-        await navigator.share(data);
-        return;
-      }
+      if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(location.href);
       showToast("🔗 Enlace copiado");
     } catch (err) {
@@ -1373,14 +1587,8 @@
 
   /* spam de felicitaciones */
   const SPAM_TEXTS = [
-    "FELIZ CUMPLE 🎉",
-    "🎂🎂🎂🎂",
-    "el mejor del grupo ❤️",
-    "¡tarta YA! 🍰",
-    "+1 al grupo 🎈",
-    "vamos a celebrarlo 🥳",
-    "¡otra vuelta! 🕺",
-    "mencionadme cuando haya comida 🍕",
+    "FELIZ CUMPLE 🎉", "🎂🎂🎂🎂", "el mejor del grupo ❤️", "¡tarta YA! 🍰",
+    "+1 al grupo 🎈", "vamos a celebrarlo 🥳", "¡otra vuelta! 🕺", "mencionadme cuando haya comida 🍕",
   ];
   const spamLayer = document.getElementById("spamLayer");
 
@@ -1389,12 +1597,12 @@
       const b = document.createElement("span");
       b.className = "spam-bubble";
       b.textContent = SPAM_TEXTS[(Math.random() * SPAM_TEXTS.length) | 0];
-      b.style.left = (4 + Math.random() * 82) + "%";
+      b.style.left = (4 + Math.random() * 80) + "%";
       b.style.setProperty("--r", ((Math.random() - 0.5) * 12).toFixed(1) + "deg");
       b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
       b.style.fontSize = (13 + Math.random() * 6).toFixed(1) + "px";
       spamLayer.appendChild(b);
-      setTimeout(() => b.remove(), 4300);
+      setTimeout(() => b.remove(), 4600);
     }
   }
 
@@ -1404,43 +1612,43 @@
     showToast("🗯️ Spam enviado. Ahora toca felicitar de verdad");
   });
 
-  /* ================= frases del grupo ================= */
+  /* ============================================================
+     FRASES DEL GRUPO (chat)
+  ============================================================ */
   const chatHost = document.getElementById("chatPhrases");
   let lastPhraseText = "";
 
   function pickPhrases(n) {
     const pool = [...PHRASES];
     const out = [];
-    while (out.length < n && pool.length) {
-      out.push(pool.splice((Math.random() * pool.length) | 0, 1)[0]);
-    }
+    while (out.length < n && pool.length) out.push(pool.splice((Math.random() * pool.length) | 0, 1)[0]);
     return out;
   }
 
   function renderPhrases() {
     chatHost.innerHTML = "";
-    const chosen = pickPhrases(5);
-    chosen.forEach((text, i) => {
+    pickPhrases(5).forEach((text, i) => {
       const who = PEOPLE[(hash(text) + i) % PEOPLE.length];
       const row = document.createElement("div");
       row.className = "chat-msg" + (i % 2 ? " right" : "");
       row.style.setProperty("--accent", who.accent);
       row.style.animationDelay = (i * 0.07) + "s";
-      const time = `${9 + i}:${String((hash(text) % 50) + 10).slice(0, 2)}`;
+      const hh = 9 + i;
+      const mm = String((hash(text) % 50) + 10).slice(0, 2);
       row.innerHTML = `
         <div class="chat-ava" aria-hidden="true">${who.name.charAt(0)}</div>
         <div class="chat-bubble" role="button" tabindex="0">
           <span class="chat-name">${who.name}</span>
           ${text}
-          <span class="chat-time">${time}</span>
+          <span class="chat-time">${hh}:${mm}</span>
         </div>`;
       const bubble = row.querySelector(".chat-bubble");
       const copy = () => copyPhrase(text);
       bubble.addEventListener("click", copy);
       bubble.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(); } });
       chatHost.appendChild(row);
+      lastPhraseText = text;
     });
-    lastPhraseText = chosen[chosen.length - 1] || "";
   }
 
   async function copyPhrase(text) {
@@ -1462,7 +1670,9 @@
   });
   renderPhrases();
 
-  /* ================= toast ================= */
+  /* ============================================================
+     TOAST
+  ============================================================ */
   let toastTimer;
   function showToast(message) {
     const toast = document.getElementById("toast");
@@ -1472,21 +1682,9 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
   }
 
-  /* ================= papel pintado de chat ================= */
-  const DOODLE_EMOJI = ["🎂", "🎈", "🎉", "🍰", "🕯️", "🥳", "🎁", "❤️", "🍕", "🫶"];
-  const doodlesHost = document.getElementById("doodles");
-  for (let i = 0; i < 26; i++) {
-    const d = document.createElement("span");
-    d.className = "doodle";
-    d.textContent = DOODLE_EMOJI[i % DOODLE_EMOJI.length];
-    d.style.left = (Math.random() * 96) + "%";
-    d.style.top = (Math.random() * 96) + "%";
-    d.style.fontSize = (26 + Math.random() * 46) + "px";
-    d.style.transform = `rotate(${(Math.random() * 60 - 30).toFixed(0)}deg)`;
-    doodlesHost.appendChild(d);
-  }
-
-  /* ================= globos ================= */
+  /* ============================================================
+     GLOROS Y CONFETI
+  ============================================================ */
   const balloonsHost = document.getElementById("balloons");
   const BALLOON_EMOJI = ["🎈", "🎈", "🎈", "🩷", "💙", "💛", "💜"];
   for (let i = 0; i < 9; i++) {
@@ -1494,17 +1692,16 @@
     b.className = "balloon";
     b.textContent = BALLOON_EMOJI[i % BALLOON_EMOJI.length];
     b.style.left = (4 + Math.random() * 92) + "%";
-    b.style.fontSize = (32 + Math.random() * 24) + "px";
-    b.style.animationDuration = (14 + Math.random() * 12) + "s";
+    b.style.fontSize = (30 + Math.random() * 24) + "px";
+    b.style.animationDuration = (16 + Math.random() * 12) + "s";
     b.style.animationDelay = (-Math.random() * 20) + "s";
     balloonsHost.appendChild(b);
   }
 
-  /* ================= confeti ================= */
   const canvas = document.getElementById("confetti");
   const ctx = canvas.getContext("2d");
   let pieces = [];
-  const COLORS = ["#ffd166", "#ff5fa2", "#8b5cf6", "#5eead4", "#34d399", "#f87171", "#ffffff"];
+  const COLORS = ["#ffd97d", "#ff5fa2", "#8b5cf6", "#5eead4", "#34d399", "#f87171", "#ffffff"];
 
   function resize() {
     canvas.width = innerWidth * devicePixelRatio;
@@ -1583,7 +1780,99 @@
   }
   loop();
 
-  /* celebración manual */
+  /* ============================================================
+     CIELO ESTRELLADO
+  ============================================================ */
+  (function starfield() {
+    const sc = document.getElementById("stars");
+    const sctx = sc.getContext("2d");
+    const stars = [];
+    const COUNT = innerWidth < 700 ? 55 : 110;
+
+    function sizeStars() {
+      sc.width = innerWidth * devicePixelRatio;
+      sc.height = innerHeight * devicePixelRatio;
+      sc.style.width = innerWidth + "px";
+      sc.style.height = innerHeight + "px";
+      sctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    }
+    sizeStars();
+    addEventListener("resize", () => { sizeStars(); });
+
+    for (let i = 0; i < COUNT; i++) {
+      stars.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: Math.random() * 1.5 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.4 + Math.random() * 1.1,
+        hue: Math.random() < 0.25 ? "255, 217, 125" : "255, 255, 255",
+      });
+    }
+
+    if (REDUCED) {
+      sctx.clearRect(0, 0, innerWidth, innerHeight);
+      stars.forEach(s => {
+        sctx.beginPath();
+        sctx.fillStyle = `rgba(${s.hue}, .5)`;
+        sctx.arc(s.x * innerWidth, s.y * innerHeight, s.r, 0, Math.PI * 2);
+        sctx.fill();
+      });
+      return;
+    }
+
+    let t = 0;
+    (function draw() {
+      t += 0.016;
+      sctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const s of stars) {
+        const tw = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+        sctx.beginPath();
+        sctx.fillStyle = `rgba(${s.hue}, ${(tw * 0.85).toFixed(3)})`;
+        sctx.arc(s.x * innerWidth, s.y * innerHeight, s.r * (0.7 + tw * 0.6), 0, Math.PI * 2);
+        sctx.fill();
+      }
+      requestAnimationFrame(draw);
+    })();
+  })();
+
+  /* ============================================================
+     FOCO QUE SIGUE AL RATÓN
+  ============================================================ */
+  if (FINE_POINTER && !REDUCED) {
+    const spot = document.getElementById("spotlight");
+    let raf = null;
+    addEventListener("pointermove", (e) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        spot.style.setProperty("--sx", e.clientX + "px");
+        spot.style.setProperty("--sy", e.clientY + "px");
+        raf = null;
+      });
+    });
+  }
+
+  /* ============================================================
+     REVELADO AL HACER SCROLL
+  ============================================================ */
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !REDUCED) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add("in"));
+  }
+
+  /* ============================================================
+     CELEBRACIÓN
+  ============================================================ */
   document.getElementById("celebrate").addEventListener("click", (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + r.height / 2, 110, 10);
@@ -1593,15 +1882,14 @@
     showToast(isToday ? `🎉 ¡Felicidades, ${nextUp.name}!` : `🎈 Contando los días para ${nextUp.name}…`);
   });
 
-  /* lluvia suave al cargar (el confeti de bienvenida) */
   setTimeout(() => {
     rain(60);
-    burst(innerWidth / 2, innerHeight * 0.3, 90, 9);
+    burst(innerWidth / 2, innerHeight * 0.3, 80, 9);
     if (todayPeople.length) {
       burst(innerWidth * 0.3, innerHeight * 0.4, 70, 9);
       burst(innerWidth * 0.7, innerHeight * 0.4, 70, 9);
     }
-  }, 500);
+  }, 600);
 </script>
 </body>
 </html>
