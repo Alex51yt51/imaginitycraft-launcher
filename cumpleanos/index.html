@@ -799,9 +799,396 @@
     100% { transform: translateY(-104vh) rotate(calc(var(--r) * -1)); opacity: 0; }
   }
 
+  /* ---------- índice "en este número" ---------- */
+  .contents { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 24px; }
+  .contents b { font: 900 12px var(--body); letter-spacing: .16em; text-transform: uppercase; margin-right: 4px; }
+  .contents a {
+    font: 800 13.5px/1 var(--body);
+    color: var(--ink);
+    text-decoration: none;
+    padding: 8px 12px;
+    border: 2.5px solid var(--ink);
+    border-radius: 999px;
+    background: #fff;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .contents a:hover { background: var(--yellow); transform: translateY(-2px) rotate(-2deg); }
+  .contents a small { font: 700 17px/1 var(--hand); color: var(--ink-soft); margin-left: 3px; }
+  .sec-head { scroll-margin-top: 16px; }
+
+  /* ---------- test: ¿quién de la pandilla eres? ---------- */
+  .quiz {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+    gap: 32px;
+    align-items: center;
+    padding: clamp(22px, 4vw, 40px);
+    background:
+      radial-gradient(rgba(27,16,53,.14) 1.5px, transparent 2px) 0 0 / 14px 14px,
+      var(--yellow);
+    border: var(--line);
+    border-radius: 30px;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .quiz-side h3 { font: 800 clamp(28px, 4vw, 42px)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+  .quiz-side p { margin-top: 12px; font-weight: 800; font-size: 16px; line-height: 1.45; }
+  .quiz-faces { display: flex; flex-wrap: wrap; margin-top: 16px; padding-left: 8px; }
+  .quiz-faces img { width: 42px; height: 42px; margin-left: -8px; border-radius: 50%; border: 2.5px solid var(--ink); object-fit: cover; background: #fff; }
+  .quiz-card { background: #fff; border: var(--line); border-radius: 24px; padding: 22px; box-shadow: var(--shadow); min-height: 330px; }
+  .quiz-prog { display: flex; gap: 6px; margin-bottom: 16px; }
+  .quiz-prog i { flex: 1; height: 9px; border: 2px solid var(--ink); border-radius: 99px; background: var(--paper); }
+  .quiz-prog i.on { background: var(--pink); }
+  .quiz-step { font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+  .quiz-q { margin-top: 6px; font: 800 clamp(21px, 2.6vw, 27px)/1.15 var(--display); }
+  .quiz-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+  .quiz-answers button {
+    text-align: left;
+    font: 800 15px/1.3 var(--body);
+    padding: 14px;
+    border: var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+  }
+  .quiz-answers button:hover, .quiz-answers button:focus-visible { background: #ffb3d6; transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); outline: none; }
+  .quiz-result { text-align: center; animation: pop .5s cubic-bezier(.2,.8,.3,1.6); }
+  .quiz-result img { width: 132px; height: 132px; margin: 4px auto 0; border: var(--line); border-radius: 28px; object-fit: cover; transform: rotate(-4deg); box-shadow: 4px 4px 0 var(--ink); background: var(--accent); }
+  .quiz-result h4 { margin-top: 14px; font: 800 clamp(30px, 4vw, 42px)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+  .quiz-result p { margin: 10px auto 0; max-width: 44ch; font-weight: 700; line-height: 1.45; }
+  .quiz-result .hand { font: 700 24px/1.1 var(--hand); color: var(--ink-soft); }
+  .quiz-btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+  /* ---------- horóscopo ---------- */
+  .horo {
+    position: relative;
+    padding: clamp(22px, 4vw, 40px);
+    background: var(--ink);
+    color: #fff;
+    border: var(--line);
+    border-radius: 30px;
+    box-shadow: 10px 10px 0 var(--violet);
+    overflow: hidden;
+  }
+  .horo::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(#fff 1.2px, transparent 1.8px) 0 0 / 46px 46px,
+      radial-gradient(#ffd23f 1px, transparent 1.6px) 23px 23px / 46px 46px;
+    opacity: .3;
+    pointer-events: none;
+  }
+  .horo > * { position: relative; }
+  .horo-date { font: 900 12px var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); }
+  .horo-pick { display: flex; gap: 12px; overflow-x: auto; margin-top: 14px; padding: 6px 4px 8px; scrollbar-width: none; }
+  .horo-pick::-webkit-scrollbar { display: none; }
+  .horo-pick button { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; background: none; border: 0; color: #fff; cursor: pointer; font: 800 12px var(--body); }
+  .horo-pick img { width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; object-fit: cover; background: var(--accent); transition: transform .15s ease, box-shadow .15s ease; }
+  .horo-pick button[aria-pressed="true"] img { border-color: var(--yellow); transform: scale(1.12); box-shadow: 0 0 0 3px var(--yellow); }
+  .horo-pick button:focus-visible { outline: 2px dashed var(--yellow); outline-offset: 2px; border-radius: 8px; }
+  .horo-card { margin-top: 20px; display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+  .horo-sign {
+    width: 124px; height: 124px;
+    display: grid;
+    place-items: center;
+    font: 700 66px/1 "Segoe UI Symbol", "Noto Sans Symbols", "DejaVu Sans", sans-serif;
+    color: var(--ink);
+    background: var(--yellow);
+    border: var(--line);
+    border-radius: 50%;
+    box-shadow: 0 0 0 8px rgba(255, 210, 63, .22), 0 0 40px rgba(255, 210, 63, .45);
+    animation: float 4s ease-in-out infinite;
+  }
+  @keyframes float { 50% { transform: translateY(-8px) rotate(6deg); } }
+  .horo-card h3 { font: 800 clamp(28px, 4vw, 40px)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+  .horo-card h3 small { display: block; margin-top: 6px; font: 900 12px var(--body); letter-spacing: .14em; color: var(--yellow); }
+  .horo-pred { margin-top: 12px; font: 700 clamp(24px, 3vw, 31px)/1.12 var(--hand); }
+  .horo-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .horo-meta span { font: 800 13.5px/1.25 var(--body); padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25); }
+  .horo-meta b { color: var(--yellow); }
+
+  /* ---------- excusómetro ---------- */
+  .excuse {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 32px;
+    align-items: center;
+    padding: clamp(22px, 4vw, 40px);
+    background:
+      radial-gradient(rgba(27,16,53,.12) 1.5px, transparent 2px) 0 0 / 14px 14px,
+      #eadcff;
+    border: var(--line);
+    border-radius: 30px;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .excuse-side h3 { font: 800 clamp(28px, 4vw, 40px)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+  .excuse-side p { margin-top: 12px; font-weight: 800; line-height: 1.45; }
+  .excuse-side .sticker { margin-top: 14px; transform: rotate(-3deg); }
+  .excuse-bubble {
+    position: relative;
+    min-height: 150px;
+    padding: 24px 26px;
+    background: #fff;
+    border: var(--line);
+    border-radius: 26px 26px 26px 6px;
+    box-shadow: var(--shadow);
+    font: 800 clamp(20px, 2.6vw, 27px)/1.3 var(--display);
+    letter-spacing: -.01em;
+  }
+  .excuse-bubble.pop { animation: pop .45s cubic-bezier(.2,.8,.3,1.6); }
+  .excuse-who { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-weight: 900; }
+  .excuse-who img { width: 46px; height: 46px; border-radius: 50%; border: var(--line); object-fit: cover; background: #e58cf5; }
+  .meter { margin-top: 16px; }
+  .meter-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .meter .bar { height: 18px; margin-top: 6px; background: #fff; }
+  .meter .bar i { width: var(--v); background: var(--pink); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .excuse-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+  /* ---------- chat en directo ---------- */
+  .wa-chat { height: 420px; min-height: 0; overflow-y: auto; scroll-behavior: smooth; scrollbar-width: thin; }
+  .wa-topic { align-self: center; max-width: 92%; text-align: center; font-size: 12px; font-weight: 800; background: #fff3c4; color: #54656f; border-radius: 8px; padding: 5px 10px; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+  .bubble.dots { display: flex; gap: 4px; padding: 12px 14px; cursor: default; }
+  .bubble.dots i { width: 7px; height: 7px; border-radius: 50%; background: #8696a0; animation: dot 1s infinite ease-in-out; }
+  .bubble.dots i:nth-child(2) { animation-delay: .15s; }
+  .bubble.dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+  .voice { display: flex; align-items: center; gap: 8px; min-width: 180px; }
+  .voice .play { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: #00a884; color: #fff; font-size: 12px; }
+  .voice .wave { flex: 1; height: 22px; background: repeating-linear-gradient(90deg, #8696a0 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(transparent 0 20%, #000 20% 80%, transparent 80%); mask: radial-gradient(ellipse 60% 50% at 30% 50%, #000 60%, transparent 61%), radial-gradient(ellipse 50% 40% at 75% 50%, #000 60%, transparent 61%); }
+  .voice small { font-size: 11px; color: #667781; font-weight: 800; }
+  .wa-tools { display: flex; justify-content: center; padding: 6px 10px 0; background: #f0f2f5; border-top: 1px solid #e1e1e1; }
+  .wa-tools .btn { font-size: 12.5px; padding: 7px 12px; box-shadow: 2px 2px 0 var(--ink); }
+  .wa-input { display: flex; gap: 8px; padding: 8px 10px 10px; background: #f0f2f5; }
+  .wa-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 2px solid #d1d7db;
+    border-radius: 999px;
+    background: #fff;
+    font: 700 14.5px var(--body);
+    color: #111b21;
+  }
+  .wa-input input:focus { outline: none; border-color: #00a884; }
+  .wa-input button {
+    flex: none;
+    width: 44px; height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #00a884;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+  }
+  .wa-input button:focus-visible { outline: 3px dashed var(--pink); outline-offset: 2px; }
+
+  /* ---------- diccionario de la pandilla ---------- */
+  .dict h3 { font: 800 clamp(26px, 3.6vw, 36px)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+  .dict > p { margin-top: 8px; font-weight: 800; color: var(--ink-soft); }
+  .dict ul { list-style: none; margin-top: 16px; display: grid; gap: 10px; }
+  .dict li {
+    display: grid;
+    gap: 4px;
+    padding: 11px 14px;
+    background: #fff;
+    border: 2.5px solid var(--ink);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .dict li:nth-child(odd) { transform: rotate(-.6deg); }
+  .dict li:nth-child(even) { transform: rotate(.6deg); }
+  .dict q { font: 800 16px/1.2 var(--display); quotes: "«" "»"; }
+  .dict q small { font: 800 12px var(--body); color: var(--ink-soft); margin-left: 4px; }
+  .censor {
+    justify-self: start;
+    font: 700 21px/1.1 var(--hand);
+    text-align: left;
+    color: var(--ink);
+    background: var(--ink);
+    border: 0;
+    border-radius: 4px;
+    padding: 2px 8px;
+    cursor: pointer;
+    transition: background .25s ease, color .25s ease;
+  }
+  .censor::before { content: "→ "; }
+  .censor.shown { background: var(--yellow); }
+  .censor:not(.shown):hover { background: #3a2a66; }
+  .censor:focus-visible { outline: 3px dashed var(--pink); outline-offset: 2px; }
+
+  /* ---------- modo fiesta ---------- */
+  body.party { animation: partyBg 2.4s linear infinite; }
+  @keyframes partyBg {
+    0%, 100% { background-color: #fff5e6; }
+    25% { background-color: #ffd9ec; }
+    50% { background-color: #d6f6ff; }
+    75% { background-color: #fff1a8; }
+  }
+  body.party .cromo-inner, body.party .postit, body.party .sticker, body.party .polaroid, body.party .avatars .mini, body.party .count-cell, body.party .dict li {
+    animation: wiggle .45s ease-in-out infinite alternate;
+  }
+  body.party .logo h1 { animation: wiggle .3s ease-in-out infinite alternate; }
+  @keyframes wiggle { from { transform: rotate(-3deg) translateY(0); } to { transform: rotate(3deg) translateY(-3px); } }
+  .disco {
+    position: fixed;
+    top: -6px; left: 50%;
+    z-index: 75;
+    font-size: 64px;
+    line-height: 1;
+    transform-origin: 50% 0;
+    animation: swing 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,.9));
+  }
+  .disco::before { content: ""; position: absolute; left: 50%; top: -400px; width: 2px; height: 400px; background: var(--ink); }
+  @keyframes swing { from { transform: translateX(-50%) rotate(-14deg); } to { transform: translateX(-50%) rotate(14deg); } }
+
+  /* ---------- el muro de los memes ---------- */
+  .meme-wall {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 36px 26px;
+    align-items: start;
+    padding: 42px clamp(18px, 3vw, 34px) 34px;
+    background:
+      radial-gradient(rgba(110, 62, 15, .28) 1.5px, transparent 2px) 0 0 / 11px 11px,
+      radial-gradient(rgba(110, 62, 15, .18) 1px, transparent 1.6px) 5px 6px / 11px 11px,
+      #e8b574;
+    border: var(--line);
+    border-radius: 30px;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .meme {
+    position: relative;
+    margin: 0;
+    padding: 10px 10px 12px;
+    background: #fff;
+    border: var(--line);
+    border-radius: 8px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(var(--r));
+    transition: transform .25s cubic-bezier(.2,.8,.3,1.5);
+  }
+  .meme:hover { transform: rotate(0deg) scale(1.03); z-index: 2; }
+  .pin {
+    position: absolute;
+    top: -13px; left: 50%;
+    z-index: 2;
+    width: 26px; height: 26px;
+    margin-left: -13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,.7) 0 18%, transparent 20%), var(--pin);
+    border: var(--line);
+    box-shadow: 2px 3px 0 var(--ink);
+  }
+  .trophy { position: absolute; top: -18px; right: -14px; z-index: 3; transform: rotate(9deg); font-size: 11.5px; }
+  .meme-open { display: block; width: 100%; padding: 0; border: 2px solid var(--ink); border-radius: 4px; background: #fff; cursor: zoom-in; overflow: hidden; }
+  .meme-open img { width: 100%; height: auto; }
+  .meme figcaption { margin-top: 8px; font: 700 23px/1.05 var(--hand); }
+  .meme-rx { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .meme-rx button {
+    font: 800 13px/1 var(--body);
+    padding: 7px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .meme-rx button:hover { transform: translateY(-2px); }
+  .meme-rx button.mine { background: var(--yellow); }
+  .meme-rx button.pop { animation: pop .4s cubic-bezier(.2,.8,.3,1.8); }
+  .meme-more { margin-top: 18px; text-align: center; font: 700 24px/1.1 var(--hand); color: var(--ink-soft); }
+
+  .meme-lab {
+    margin-top: 34px;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: center;
+    padding: clamp(22px, 4vw, 40px);
+    background: #fff;
+    border: var(--line);
+    border-radius: 30px;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .lab-preview canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border: var(--line);
+    border-radius: 18px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    transform: rotate(-1.5deg);
+  }
+  .lab-controls h3, .dict h3 { font: 800 clamp(26px, 3.6vw, 38px)/1 var(--display); text-transform: uppercase; letter-spacing: -.02em; }
+  .lab-controls h3 mark, .dict h3 mark { color: inherit; background: linear-gradient(transparent 55%, var(--yellow) 55%, var(--yellow) 90%, transparent 90%); }
+  .lab-controls > p { margin-top: 8px; font-weight: 800; color: var(--ink-soft); }
+  .lab-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .lab-pick button {
+    width: 44px; height: 44px;
+    padding: 0;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--accent);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .lab-pick button[aria-checked="true"] { transform: scale(1.1); box-shadow: 0 0 0 3px var(--yellow), 0 0 0 5.5px var(--ink); }
+  .lab-pick button:focus-visible { outline: 3px dashed var(--pink); outline-offset: 4px; }
+  .lab-pick img { width: 100%; height: 100%; object-fit: cover; }
+  .lab-field { display: grid; gap: 6px; margin-top: 14px; }
+  .lab-field span { font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+  .lab-field input {
+    padding: 12px 14px;
+    border: var(--line);
+    border-radius: 14px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 800 16px var(--body);
+  }
+  .lab-field input:focus { outline: none; box-shadow: 4px 4px 0 var(--pink); }
+  .lab-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+  .lightbox {
+    width: min(560px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    overflow: visible;
+  }
+  .lightbox::backdrop { background: rgba(27, 16, 53, .72); backdrop-filter: blur(3px); }
+  .lightbox[open] { animation: sheetIn .35s cubic-bezier(.2,.8,.3,1.25); }
+  .lb-panel {
+    position: relative;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 16px;
+    background: #fff;
+    border: var(--line);
+    border-radius: 24px;
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+  .lb-panel img { width: 100%; height: auto; max-height: 60dvh; object-fit: contain; border: 2px solid var(--ink); border-radius: 10px; background: #fff; }
+  .lb-cap { margin-top: 10px; font: 700 27px/1.1 var(--hand); }
+  .lb-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 14px; }
+  .lightbox .sheet-x { top: 24px; right: 24px; z-index: 2; }
+
+  .me-ava { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; background: var(--yellow); font: 900 9px var(--body); color: var(--ink); }
+
   /* ---------- responsive ---------- */
   @media (max-width: 900px) {
-    .cover, .roulette, .year, .chat-zone { grid-template-columns: 1fr; }
+    .cover, .roulette, .year, .chat-zone, .quiz, .excuse, .meme-lab { grid-template-columns: 1fr; }
+    .lab-preview { width: min(100%, 420px); justify-self: center; }
     .cover-photo { order: -1; width: min(70%, 300px); margin: 18px 0 34px; }
     .scribble { right: -6px; bottom: -40px; font-size: 24px; }
     .rl-wrap { width: min(100%, 380px); }
@@ -828,6 +1215,25 @@
     }
     .cromos::-webkit-scrollbar { display: none; }
     .cromo { flex: 0 0 82%; scroll-snap-align: center; }
+    .meme-wall {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 34px 18px 26px;
+      box-shadow: 6px 6px 0 var(--ink);
+      scrollbar-width: none;
+    }
+    .meme-wall::-webkit-scrollbar { display: none; }
+    .meme { flex: 0 0 80%; scroll-snap-align: center; }
+    .meme:hover { transform: rotate(var(--r)); }
+    .meme-lab, .quiz, .excuse, .horo { box-shadow: 6px 6px 0 var(--ink); }
+    .horo { box-shadow: 6px 6px 0 var(--violet); }
+    .quiz-answers { grid-template-columns: 1fr; }
+    .horo-card { grid-template-columns: 1fr; gap: 16px; }
+    .horo-sign { width: 92px; height: 92px; font-size: 48px; }
+    .wa-chat { height: 380px; }
+    .contents a { font-size: 12.5px; padding: 7px 10px; }
     .price b { font-size: 16px; }
     .cover { box-shadow: 6px 6px 0 var(--ink); border-radius: 24px; gap: 18px; }
     .cover-photo { width: min(62%, 240px); margin: 22px 0 30px 22px; justify-self: start; }
@@ -873,6 +1279,7 @@
         <button class="btn sm yellow" id="icsAll" type="button" aria-label="Descargar el calendario con todos los cumpleaños">📅 Calendario</button>
         <button class="btn sm" id="share" type="button">🔗 Compartir</button>
         <button class="btn sm pink" id="spamBtn" type="button" aria-label="Lanzar spam de felicitaciones">🗯️ Spam</button>
+        <button class="btn sm ink" id="partyBtn" type="button" aria-pressed="false">🪩 Modo fiesta</button>
       </div>
     </div>
   </header>
@@ -881,6 +1288,18 @@
     <span class="ticker-tag"><span><i>●</i> ÚLTIMA HORA</span></span>
     <div class="ticker-move"><div class="ticker-track" id="tickerTrack"></div></div>
   </div>
+
+  <nav class="contents" aria-label="En este número">
+    <b>En este número</b>
+    <a href="#sec-cromos">Cromos <small>p. 2</small></a>
+    <a href="#sec-memes">Memes <small>p. 3</small></a>
+    <a href="#sec-ruleta">La ruleta <small>p. 4</small></a>
+    <a href="#sec-test">El test <small>p. 5</small></a>
+    <a href="#sec-horo">Horóscopo <small>p. 6</small></a>
+    <a href="#sec-rueda">El año <small>p. 7</small></a>
+    <a href="#sec-excusas">Excusómetro <small>p. 8</small></a>
+    <a href="#sec-chat">El chat <small>p. 9</small></a>
+  </nav>
 
   <section class="cover reveal" id="cover" aria-labelledby="coverTitle">
     <div class="cover-text">
@@ -918,13 +1337,37 @@
     </div>
   </section>
 
-  <div class="sec-head reveal">
+  <div class="sec-head reveal" id="sec-cromos">
     <h2>Los <mark>cromos</mark></h2>
     <span class="note"><span class="desk">tócalos para darles la vuelta ↻</span><span class="mob">desliza → y toca para darles la vuelta</span></span>
   </div>
   <section class="cromos" id="cromos" aria-label="Cromos de la pandilla"></section>
 
-  <div class="sec-head reveal">
+  <div class="sec-head reveal" id="sec-memes">
+    <h2>El muro de los <mark class="pink">memes</mark></h2>
+    <span class="note">material clasificado del grupo 🤫</span>
+  </div>
+  <section class="memes" aria-label="Memes del grupo">
+    <div class="meme-wall reveal" id="memeWall"></div>
+    <p class="meme-more">¿Tienes más memes? Pásalos y se cuelgan en el muro 📌</p>
+    <div class="meme-lab reveal">
+      <div class="lab-preview"><canvas id="labCanvas" width="600" height="600" role="img" aria-label="Vista previa de tu meme"></canvas></div>
+      <div class="lab-controls">
+        <h3>Fábrica de <mark>memes</mark></h3>
+        <p>Elige a tu víctima, escribe y descarga. La responsabilidad es tuya.</p>
+        <div class="lab-pick" id="labPick" role="radiogroup" aria-label="¿De quién es el meme?"></div>
+        <label class="lab-field"><span>Texto de arriba</span><input id="labTop" type="text" maxlength="80" autocomplete="off" /></label>
+        <label class="lab-field"><span>Texto de abajo</span><input id="labBottom" type="text" maxlength="80" autocomplete="off" /></label>
+        <div class="lab-btns">
+          <button class="btn sm" id="labIdea" type="button">🎲 Dame una idea</button>
+          <button class="btn sm yellow" id="labShare" type="button">📤 Compartir</button>
+          <button class="btn sm" id="labDownload" type="button">⬇️ Descargar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head reveal" id="sec-ruleta">
     <h2>¿A quién le <mark class="pink">toca</mark>?</h2>
     <span class="note">la ruleta no miente (casi nunca)</span>
   </div>
@@ -940,7 +1383,30 @@
     </div>
   </section>
 
-  <div class="sec-head reveal">
+  <div class="sec-head reveal" id="sec-test">
+    <h2>El <mark>test</mark></h2>
+    <span class="note">rigor científico: cero</span>
+  </div>
+  <section class="quiz reveal" aria-label="Test: ¿quién de la pandilla eres?">
+    <div class="quiz-side">
+      <h3>¿Quién de la pandilla eres?</h3>
+      <p>Seis preguntas. Un resultado. Cero posibilidades de reclamar.</p>
+      <div class="quiz-faces" id="quizFaces" aria-hidden="true"></div>
+    </div>
+    <div class="quiz-card" id="quizCard" aria-live="polite"></div>
+  </section>
+
+  <div class="sec-head reveal" id="sec-horo">
+    <h2>Horóscopo <mark class="cyan">pandillero</mark></h2>
+    <span class="note">cambia cada día (los astros también)</span>
+  </div>
+  <section class="horo reveal" aria-label="Horóscopo de la pandilla">
+    <span class="horo-date" id="horoDate"></span>
+    <div class="horo-pick" id="horoPick" aria-label="Elige a quién leerle el horóscopo"></div>
+    <div class="horo-card" id="horoCard" aria-live="polite"></div>
+  </section>
+
+  <div class="sec-head reveal" id="sec-rueda">
     <h2>El año en una <mark class="cyan">rueda</mark></h2>
     <span class="note">pasa por encima de cada uno</span>
   </div>
@@ -949,14 +1415,41 @@
     <div class="postits reveal" id="postits" style="--d:.1s"></div>
   </section>
 
-  <div class="sec-head reveal">
+  <div class="sec-head reveal" id="sec-excusas">
+    <h2>El <mark class="pink">excusómetro</mark></h2>
+    <span class="note">patrocinado por Gisela</span>
+  </div>
+  <section class="excuse reveal" aria-label="Generador de excusas">
+    <div class="excuse-side">
+      <h3>¿No te apetece ir?</h3>
+      <p>Genera una excusa en un segundo y mándala al grupo. Credibilidad no garantizada.</p>
+      <span class="sticker yellow" id="excuseNum">Excusa nº 1</span>
+    </div>
+    <div>
+      <p class="excuse-bubble" id="excuseText" aria-live="polite"></p>
+      <div class="excuse-who"><img id="excuseImg" alt="" width="160" height="160" /> Aprobada por Gisela</div>
+      <div class="meter">
+        <div class="meter-label"><span>Credibilidad</span><span id="excuseCred">0%</span></div>
+        <div class="bar" id="excuseMeter" style="--v:0%"><i></i></div>
+      </div>
+      <div class="excuse-btns">
+        <button class="btn yellow" id="excuseNew" type="button">🎲 Otra excusa</button>
+        <a class="btn" id="excuseWa" href="#" target="_blank" rel="noopener">💬 Mandarla</a>
+        <button class="btn" id="excuseCopy" type="button">📋 Copiar</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="sec-head reveal" id="sec-chat">
     <h2>El <mark class="green">chat</mark></h2>
-    <span class="note">37 mensajes sin leer, como siempre</span>
+    <span class="note">escríbeles, que contestan</span>
   </div>
   <section class="chat-zone reveal" aria-label="El chat del grupo">
-    <div class="chat-copy">
-      <p>Lo mejor del grupo, sin tener que leer los 47 mensajes de cada día. Toca una frase para copiarla y pegarla en el chat de verdad.</p>
-      <span class="note">↘ fuentes: el propio grupo</span>
+    <div class="dict">
+      <h3>Diccionario de la <mark>pandilla</mark></h3>
+      <p>Lo que se dice en el grupo y lo que significa de verdad. Toca la tachadura.</p>
+      <ul id="dict"></ul>
+      <button class="btn sm" id="dictMore" type="button" style="margin-top:14px">🔀 Más palabras</button>
     </div>
     <div class="phone">
       <div class="wa">
@@ -970,10 +1463,11 @@
           <span class="wa-icons" aria-hidden="true">📹📞⋮</span>
         </div>
         <div class="wa-chat" id="chat"></div>
-        <div class="wa-bottom">
-          <button class="btn sm" id="shuffle" type="button">🔁 Otra ronda</button>
-          <button class="btn sm" id="copyLast" type="button">📋 Copiar</button>
-        </div>
+        <div class="wa-tools"><button class="btn sm" id="nextScene" type="button">🔁 Otra conversación</button></div>
+        <form class="wa-input" id="waForm">
+          <input id="waText" type="text" maxlength="140" autocomplete="off" placeholder="Escribe al grupo… (te contestan)" aria-label="Escribe un mensaje al grupo" />
+          <button type="submit" aria-label="Enviar">➤</button>
+        </form>
       </div>
     </div>
   </section>
@@ -1008,6 +1502,20 @@
         <button class="btn sm" id="sheetCopy" type="button">📋 Copiar</button>
         <button class="btn sm" id="sheetIcs" type="button">📅 Al calendario</button>
       </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="lightbox" id="memeBox" aria-label="Meme ampliado">
+  <div class="lb-panel">
+    <button class="sheet-x" type="button" id="memeClose" aria-label="Cerrar">✕</button>
+    <img id="memeImg" alt="" />
+    <p class="lb-cap" id="memeCap"></p>
+    <div class="meme-rx" id="memeRx"></div>
+    <div class="lb-nav">
+      <button class="btn sm" id="memePrev" type="button">← Anterior</button>
+      <button class="btn sm yellow" id="memeShare" type="button">📤 Compartir</button>
+      <button class="btn sm" id="memeNext" type="button">Siguiente →</button>
     </div>
   </div>
 </dialog>
@@ -1589,51 +2097,629 @@
   })();
 
   /* ============================================================
-     EL CHAT
+     PEQUEÑAS AYUDAS PARA LO NUEVO
+  ============================================================ */
+  const BY_NAME = Object.fromEntries(PEOPLE.map(p => [p.name, p]));
+  const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+  const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const todayStr = (() => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; })();
+  const waLink = (text) => "https://wa.me/?text=" + encodeURIComponent(text);
+  async function copyText(text, ok = "📋 Copiado. Pégalo en el grupo") {
+    try { await navigator.clipboard.writeText(text); showToast(ok); }
+    catch (err) { showToast("Cópialo a mano: «" + text + "»"); }
+  }
+
+  /* ============================================================
+     EL MURO DE LOS MEMES
+  ============================================================ */
+  const MEMES = [
+    { src: "img/memes/30-colas.webp", w: 600, h: 777, cap: "Las 30 colas. Nunca olvidaremos.",
+      alt: "Meme «Mother of God» con el texto: Nosotros viendo las 30 colas hoy" },
+    { src: "img/memes/carmen-23-05.webp", w: 600, h: 627, cap: "Carmen, 23:05. Sin más preguntas.",
+      alt: "Meme «Modern problems require modern solutions» con gorro de Papá Noel y el texto: Carmen recogiendo su ropa a las 23:05" },
+    { src: "img/memes/diana-novio.webp", w: 537, h: 551, cap: "Diana y el amor: «no, gracias».",
+      alt: "Meme «We don't do that here» con el texto: Cuando le dicen a Diana que para tener novio hay que hablar a los hombres" },
+    { src: "img/memes/amigo-invisible.webp", w: 600, h: 600, cap: "Amigo invisible: modo competición.",
+      alt: "Meme «Challenge accepted» con el texto: Algunos viendo quién les tocó de amigo invisible" },
+  ];
+  MEMES.forEach(m => { m.url = `${m.src}?v=${IMG_VERSION}`; });
+
+  (function memes() {
+    const RX = ["😂", "💀", "🔥"];
+    const KEY = "pandilla-memes-rx-v1";
+    let store = {};
+    try { store = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (err) { store = {}; }
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (err) { /* modo privado */ } };
+    const count = (m, e) => 4 + hash(m.src + e) % 39 + (store[m.src + e] || 0);
+    const PINS = ["#ff4fa3", "#ffd23f", "#3ddcf0", "#2fd67b", "#b69cff"];
+    const TILT = [-2.5, 2, -1.5, 2.5, -2, 1.5];
+    const wall = $("memeWall");
+
+    const rxHtml = (m) => RX.map(e =>
+      `<button type="button" class="${store[m.src + e] ? "mine" : ""}" data-e="${e}" aria-label="Reaccionar con ${e}">${e} <b>${count(m, e)}</b></button>`).join("");
+
+    function refresh(m) {
+      document.querySelectorAll(`.meme-rx[data-src="${m.src}"] button`).forEach(b => {
+        b.querySelector("b").textContent = count(m, b.dataset.e);
+        b.classList.toggle("mine", !!store[m.src + b.dataset.e]);
+      });
+    }
+    function wire(box, m) {
+      box.dataset.src = m.src;
+      box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+        const k = m.src + b.dataset.e;
+        store[k] = (store[k] || 0) + 1;
+        save();
+        refresh(m);
+        b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+        const [x, y] = centerOf(b);
+        burst(x, y, 16, 5);
+      }));
+    }
+
+    const top = MEMES.reduce((a, m) => (count(m, "😂") > count(a, "😂") ? m : a), MEMES[0]);
+    MEMES.forEach((m, i) => {
+      const f = document.createElement("figure");
+      f.className = "meme";
+      f.style.setProperty("--r", TILT[i % TILT.length] + "deg");
+      f.style.setProperty("--pin", PINS[i % PINS.length]);
+      f.innerHTML = `<span class="pin" aria-hidden="true"></span>
+        ${m === top ? `<span class="sticker yellow trophy">🏆 Meme del mes</span>` : ""}
+        <button class="meme-open" type="button" aria-label="Ampliar el meme: ${esc(m.cap)}">
+          <img src="${m.url}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" />
+        </button>
+        <figcaption>${m.cap}</figcaption>
+        <div class="meme-rx">${rxHtml(m)}</div>`;
+      f.querySelector(".meme-open").addEventListener("click", () => openMeme(i));
+      wire(f.querySelector(".meme-rx"), m);
+      wall.appendChild(f);
+    });
+
+    /* visor a pantalla grande */
+    const box = $("memeBox");
+    let cur = 0;
+    function openMeme(i) {
+      cur = (i + MEMES.length) % MEMES.length;
+      const m = MEMES[cur];
+      $("memeImg").src = m.url;
+      $("memeImg").alt = m.alt;
+      $("memeCap").textContent = m.cap;
+      const rx = $("memeRx");
+      rx.innerHTML = rxHtml(m);
+      wire(rx, m);
+      if (!box.open) { if (typeof box.showModal === "function") box.showModal(); else box.setAttribute("open", ""); }
+    }
+    const closeBox = () => { if (typeof box.close === "function") box.close(); else box.removeAttribute("open"); };
+    $("memeClose").addEventListener("click", closeBox);
+    box.addEventListener("click", (e) => { if (e.target === box) closeBox(); });
+    $("memePrev").addEventListener("click", () => openMeme(cur - 1));
+    $("memeNext").addEventListener("click", () => openMeme(cur + 1));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") openMeme(cur - 1);
+      if (e.key === "ArrowRight") openMeme(cur + 1);
+    });
+    $("memeShare").addEventListener("click", async () => {
+      const m = MEMES[cur];
+      try {
+        const blob = await (await fetch(m.url)).blob();
+        const file = new File([blob], m.src.split("/").pop(), { type: blob.type || "image/webp" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: m.cap, text: m.cap });
+          return;
+        }
+      } catch (err) { if (err && err.name === "AbortError") return; }
+      const a = document.createElement("a");
+      a.href = m.url;
+      a.download = m.src.split("/").pop();
+      document.body.appendChild(a); a.click(); a.remove();
+      showToast("⬇️ Meme descargado. Ahora, al grupo");
+    });
+  })();
+
+  /* ============================================================
+     FÁBRICA DE MEMES
+  ============================================================ */
+  (function memeLab() {
+    const canvas = $("labCanvas");
+    const ctx = canvas.getContext("2d");
+    const S = canvas.width;
+    const topIn = $("labTop"), botIn = $("labBottom");
+    const IDEAS = [
+      ["Cuando el grupo dice «a las 21:00»", "Y son las 22:30"],
+      ["Nadie:", "{N} a las 3:00: «¿pedimos algo?»"],
+      ["{N} viendo 47 mensajes en el grupo", "«Resumen, porfa»"],
+      ["Cuando Mou dice que no se vota", "Y todos asienten"],
+      ["Cuando preguntan por las fotos", "Nis: «luego las paso»"],
+      ["{N} cuando ve la tarta", "Modo Hugo activado"],
+      ["«Una más y nos vamos»", "Las 6:00 de la mañana:"],
+      ["{N} cuando le toca pagar", "«Te hago bizum… luego»"],
+      ["Cuando {N} dice «ya voy»", "Spoiler: no va"],
+      ["{N} en el amigo invisible", "Challenge accepted"],
+      ["{N} cuando dicen «quedamos hoy»", "«¿Hoy hoy?»"],
+    ];
+    let person = nextUp;
+    let idea = (Math.random() * IDEAS.length) | 0;
+    const cache = {};
+    const loadImg = (src) => cache[src] || (cache[src] = new Promise((res, rej) => {
+      const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src;
+    }));
+    const font = (s) => `800 ${s}px "Bricolage Grotesque", Impact, "Arial Black", sans-serif`;
+
+    function wrap(text, max) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const lines = [];
+      let line = "";
+      for (const w of words) {
+        const t = line ? line + " " + w : w;
+        if (!line || ctx.measureText(t).width <= max) line = t;
+        else { lines.push(line); line = w; }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+    function caption(text, where) {
+      text = text.trim().toUpperCase();
+      if (!text) return;
+      let size = 58, lines;
+      for (;;) {
+        ctx.font = font(size);
+        lines = wrap(text, S - 44);
+        if ((lines.length <= 3 && lines.every(l => ctx.measureText(l).width <= S - 44)) || size <= 24) break;
+        size -= 4;
+      }
+      const lh = size * 1.04;
+      const y0 = where === "top" ? 24 + size * 0.82 : S - 50 - (lines.length - 1) * lh;
+      ctx.textAlign = "center";
+      ctx.lineJoin = "round";
+      lines.forEach((l, i) => {
+        const y = y0 + i * lh;
+        ctx.lineWidth = Math.max(6, size / 5.5);
+        ctx.strokeStyle = "#1b1035";
+        ctx.strokeText(l, S / 2, y);
+        ctx.fillStyle = "#fff";
+        ctx.fillText(l, S / 2, y);
+      });
+    }
+    let pending = false;
+    async function draw() {
+      if (pending) return;
+      pending = true;
+      await new Promise(requestAnimationFrame);
+      pending = false;
+      const img = await loadImg(photo(person));
+      ctx.clearRect(0, 0, S, S);
+      ctx.drawImage(img, 0, 0, S, S);
+      const g = ctx.createLinearGradient(0, 0, 0, S);
+      g.addColorStop(0, "rgba(0,0,0,.42)"); g.addColorStop(.3, "rgba(0,0,0,0)");
+      g.addColorStop(.7, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.5)");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, S, S);
+      caption(topIn.value, "top");
+      caption(botIn.value, "bottom");
+      ctx.font = '700 20px "Caveat", cursive';
+      ctx.textAlign = "right";
+      ctx.fillStyle = "rgba(255,255,255,.9)";
+      ctx.fillText("la pandilla 🎂", S - 14, S - 14);
+    }
+    function useIdea() {
+      const [t, b] = IDEAS[idea % IDEAS.length];
+      topIn.value = t.replace("{N}", person.name);
+      botIn.value = b.replace("{N}", person.name);
+      draw();
+    }
+
+    const pickHost = $("labPick");
+    PEOPLE.forEach(p => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", p === person ? "true" : "false");
+      b.setAttribute("aria-label", p.name);
+      b.title = p.name;
+      b.style.setProperty("--accent", p.accent);
+      b.innerHTML = `<img src="${photo(p, true)}" alt="" width="160" height="160" loading="lazy" />`;
+      b.addEventListener("click", () => {
+        person = p;
+        pickHost.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false"));
+        if (/\b(Carmen|Chey|Gisela|Omy|Diana|Xavi|Hugo|Nis|Maria|Mou)\b/.test(topIn.value + botIn.value)) useIdea();
+        else draw();
+      });
+      pickHost.appendChild(b);
+    });
+    topIn.addEventListener("input", draw);
+    botIn.addEventListener("input", draw);
+    $("labIdea").addEventListener("click", () => { idea++; useIdea(); });
+
+    const toBlob = () => new Promise(r => canvas.toBlob(r, "image/png"));
+    const fileName = () => `meme-${slug(person.name)}.png`;
+    async function download() {
+      const url = URL.createObjectURL(await toBlob());
+      const a = document.createElement("a");
+      a.href = url; a.download = fileName();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("⬇️ Meme descargado. Úsalo con responsabilidad (o no)");
+    }
+    $("labDownload").addEventListener("click", download);
+    $("labShare").addEventListener("click", async () => {
+      try {
+        const file = new File([await toBlob()], fileName(), { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: "Meme de la pandilla" });
+          return;
+        }
+      } catch (err) { if (err && err.name === "AbortError") return; }
+      download();
+    });
+
+    (document.fonts ? document.fonts.load('800 40px "Bricolage Grotesque"') : Promise.resolve()).finally(useIdea);
+  })();
+
+  /* ============================================================
+     TEST: ¿QUIÉN DE LA PANDILLA ERES?
+  ============================================================ */
+  (function quiz() {
+    const QS = [
+      { q: "Te proponen un plan para dentro de una hora. Tú…", a: [
+        ["«¿Habrá comida?»", ["Hugo"]], ["«Uf… mejor otro día»", ["Gisela"]],
+        ["«Ya lo había organizado yo»", ["Carmen", "Mou"]], ["«¡Voy! Y llevo tarta»", ["Chey"]] ] },
+      { q: "En una fiesta te encuentran…", a: [
+        ["En la cocina, cerca de la comida", ["Hugo"]], ["Pegado al altavoz", ["Diana", "Omy"]],
+        ["Haciendo fotos a todo", ["Nis"]], ["Abrazando a alguien", ["Maria"]] ] },
+      { q: "Llega la cuenta del restaurante…", a: [
+        ["Ya has hecho el bizum", ["Xavi"]], ["Decides tú cómo se paga", ["Mou"]],
+        ["«No hacía falta invitarme»", ["Carmen"]], ["«Luego te lo paso»", ["Nis", "Gisela"]] ] },
+      { q: "Tu frase más repetida en el grupo es…", a: [
+        ["«¿Y si quedamos hoy?»", ["Chey"]], ["«Una más y nos vamos»", ["Omy"]],
+        ["«Pon mi canción»", ["Diana"]], ["«Ven aquí, un abrazo»", ["Maria"]] ] },
+      { q: "Son las 3:00 de la mañana. Tú…", a: [
+        ["Sigues de fiesta", ["Omy", "Diana"]], ["Pidiendo algo de comer", ["Hugo"]],
+        ["Llevas horas en la cama", ["Gisela", "Carmen"]], ["Editando las 300 fotos", ["Nis"]] ] },
+      { q: "Alguien propone votar dónde cenar…", a: [
+        ["«Aquí no se vota»", ["Mou"]], ["«Ya he calculado cuánto sale»", ["Xavi"]],
+        ["«¿Y si vamos a otro sitio ahora?»", ["Chey"]], ["«Lo que digáis, os quiero»", ["Maria"]] ] },
+    ];
+    const host = $("quizCard");
+    let step = 0, score = {};
+
+    function renderQ() {
+      const Q = QS[step];
+      host.innerHTML = `
+        <div class="quiz-prog" aria-hidden="true">${QS.map((_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
+        <span class="quiz-step">Pregunta ${step + 1} de ${QS.length}</span>
+        <p class="quiz-q">${Q.q}</p>
+        <div class="quiz-answers">${Q.a.map(([t], i) => `<button type="button" data-i="${i}">${t}</button>`).join("")}</div>`;
+      host.querySelectorAll(".quiz-answers button").forEach(b => b.addEventListener("click", () => {
+        Q.a[+b.dataset.i][1].forEach(n => { score[n] = (score[n] || 0) + 1; });
+        step++;
+        if (step < QS.length) { renderQ(); host.querySelector(".quiz-answers button").focus({ preventScroll: true }); }
+        else result();
+      }));
+    }
+    function result() {
+      const best = Math.max(...Object.values(score));
+      const p = BY_NAME[pick(Object.keys(score).filter(n => score[n] === best))];
+      const share = `He hecho el test de La Pandilla y soy ${p.name}, ${p.role} 😂 ¿Y tú quién eres? ${location.href}`;
+      host.style.setProperty("--accent", p.accent);
+      host.innerHTML = `
+        <div class="quiz-result">
+          <span class="quiz-step">Resultado oficial (e indiscutible)</span>
+          <img src="${photo(p)}" alt="" width="520" height="520" />
+          <h4>¡Eres ${p.name}!</h4>
+          <p>Eres <b>${p.role}</b>. Tu superpoder: ${p.power}.</p>
+          <p class="hand">Tu frase: ${p.quote}</p>
+          <div class="quiz-btns">
+            <a class="btn sm yellow" href="${waLink(share)}" target="_blank" rel="noopener">💬 Presumir en WhatsApp</a>
+            <button class="btn sm" type="button" id="quizAgain">🔁 Repetir</button>
+          </div>
+        </div>`;
+      $("quizAgain").addEventListener("click", () => { step = 0; score = {}; host.style.removeProperty("--accent"); renderQ(); });
+      const [x, y] = centerOf(host);
+      burst(x, y, 100, 10);
+    }
+    renderQ();
+    $("quizFaces").innerHTML = PEOPLE.map(p => `<img src="${photo(p, true)}" alt="" width="160" height="160" loading="lazy" />`).join("");
+  })();
+
+  /* ============================================================
+     HORÓSCOPO PANDILLERO (cambia cada día)
+  ============================================================ */
+  (function horoscope() {
+    const PRED = {
+      Carmen: ["Hoy organizarás un plan que nadie te ha pedido. Saldrá perfecto.", "Alguien te dará las gracias y dirás «no hacía falta». Sí hacía falta.", "Crearás un grupo de WhatsApp nuevo antes de las seis de la tarde."],
+      Chey: ["Un plan improvisado llamará a tu puerta a las 21:47.", "Hoy no compres tarta. (La vas a comprar igual.)", "Avisarás de algo con diez minutos de margen. Récord personal."],
+      Gisela: ["Dirás que no a un plan… y acabarás yendo.", "Los astros piden una excusa nueva: la de siempre ya no cuela.", "Alguien te propondrá quedar. Responde «mejor otro día» con seguridad."],
+      Omy: ["La noche será larga. «Una más y nos vamos» no se cumplirá.", "Subir el volumen será la decisión correcta.", "Encenderás una fiesta en un sitio donde no había fiesta."],
+      Diana: ["Tu canción sonará tres veces. Las tres las pondrás tú.", "Hoy brillarás más que la bola de discoteca.", "Alguien tocará tu playlist. Los astros dicen: no lo permitas."],
+      Xavi: ["Harás un bizum antes de que nadie lo pida.", "Las cuentas cuadrarán al céntimo. Como siempre.", "Alguien te deberá 3,50 €. Lo recordarás para siempre."],
+      Hugo: ["Encontrarás comida donde nadie la esperaba.", "Llegarás justo a tiempo… para comer.", "Hoy compartirás una patata. Una."],
+      Nis: ["Harás 300 fotos. El grupo verá 0.", "Hoy por fin pasarás las fotos de 2023. (No.)", "Tu mejor foto del día saldrá movida, pero será arte."],
+      Maria: ["Darás un abrazo de siete minutos. Récord mundial.", "Alguien necesitará uno de tus abrazos. Ve preparada.", "Tu cariño cotiza hoy al alza."],
+      Mou: ["Decidirás sitio y hora. Nadie se atreverá a votar.", "Hoy tu palabra será ley (como cada día).", "Alguien propondrá otro sitio. Los astros dicen: ignóralo."],
+    };
+    const LUCK = ["mensajes sin leer", "minutos de retraso", "fotos sin pasar", "€ de bizum", "trozos de tarta", "audios de 4 minutos"];
+    const ADVICE = ["Lleva cargador.", "No abras el grupo antes del café.", "Silencia el grupo 8 horas. Mínimo.", "Di que sí a la tarta.", "Hoy no prometas fotos.", "Confirma la hora dos veces.", "Ten un bizum preparado.", "Evita votar nada."];
+    const host = $("horoCard");
+    const pickHost = $("horoPick");
+    $("horoDate").textContent = `Predicciones para hoy, ${new Date().getDate()} de ${MONTHS_ES[new Date().getMonth()]} · 100% falsas`;
+
+    function show(p) {
+      const seed = hash(p.name + todayStr);
+      const others = PEOPLE.filter(o => o !== p);
+      const mate = others[(seed >>> 9) % others.length];
+      host.style.setProperty("--accent", p.accent);
+      host.innerHTML = `
+        <div class="horo-sign" aria-hidden="true">${p.zodiac.sym}&#xFE0E;</div>
+        <div>
+          <h3>${p.name}<small>${p.zodiac.name}</small></h3>
+          <p class="horo-pred">${PRED[p.name][seed % 3]}</p>
+          <div class="horo-meta">
+            <span>🍀 Número de la suerte: <b>${3 + (seed >>> 5) % 97}</b> (${LUCK[(seed >>> 3) % LUCK.length]})</span>
+            <span>💞 Compatibilidad: <b>${mate.name} ${40 + (seed >>> 11) % 61}%</b></span>
+            <span>💡 Consejo: <b>${ADVICE[(seed >>> 7) % ADVICE.length]}</b></span>
+          </div>
+        </div>`;
+      pickHost.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.name === p.name ? "true" : "false"));
+    }
+    PEOPLE.forEach(p => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.name = p.name;
+      b.style.setProperty("--accent", p.accent);
+      b.innerHTML = `<img src="${photo(p, true)}" alt="" width="160" height="160" loading="lazy" />${p.name}`;
+      b.addEventListener("click", () => show(p));
+      pickHost.appendChild(b);
+    });
+    show(nextUp);
+  })();
+
+  /* ============================================================
+     EXCUSÓMETRO (patrocinado por Gisela)
+  ============================================================ */
+  (function excuses() {
+    const WHO = ["mi gato", "mi abuela", "el vecino del quinto", "mi horóscopo", "el wifi", "mi planta", "mi jefe", "la lavadora", "el algoritmo de TikTok", "mi sofá", "el perro de mi prima", "Mercurio"];
+    const WHAT = ["tiene una crisis existencial", "me ha pedido que no salga", "ha convocado una reunión urgente", "se ha quedado sin batería", "está en modo avión", "ha decidido que hoy toca manta", "me ha cerrado la puerta por dentro", "necesita apoyo emocional", "está retrógrado", "me ha dejado en visto"];
+    const END = ["y no puedo dejarle solo.", "pero el próximo plan, seguro. (No.)", "lo siento muchísimo 😔", "así que mejor otro día.", "pero os quiero igual 💖", "y no es negociable."];
+    const bubble = $("excuseText");
+    let current = "", n = 0;
+    function make() {
+      current = `No puedo ir porque ${pick(WHO)} ${pick(WHAT)}, ${pick(END)}`;
+      n++;
+      bubble.textContent = current;
+      bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+      const cred = 2 + ((Math.random() * 37) | 0);
+      $("excuseMeter").style.setProperty("--v", cred + "%");
+      $("excuseCred").textContent = cred + "%";
+      $("excuseNum").textContent = `Excusa nº ${n}`;
+      $("excuseWa").href = waLink(current);
+    }
+    $("excuseNew").addEventListener("click", (e) => { make(); const [x, y] = centerOf(e.currentTarget); burst(x, y, 30, 6); });
+    $("excuseCopy").addEventListener("click", () => copyText(current, "📋 Excusa copiada. Suerte"));
+    $("excuseImg").src = photo(BY_NAME.Gisela, true);
+    make();
+  })();
+
+  /* ============================================================
+     DICCIONARIO DE LA PANDILLA
+  ============================================================ */
+  (function dictionary() {
+    const DICT = [
+      ["Estoy saliendo", "", "todavía no me he duchado"],
+      ["Llego en cinco minutos", "", "en cuarenta, como poco"],
+      ["No hacía falta", "Carmen", "me encanta, gracias"],
+      ["Mejor otro día", "Gisela", "no"],
+      ["Luego las paso", "Nis", "nunca"],
+      ["Una más y nos vamos", "Omy", "hasta las seis"],
+      ["¿Hay algo de comer?", "Hugo", "me lo como todo"],
+      ["Lo que digáis", "", "lo que diga Mou"],
+      ["Pon mi canción", "Diana", "ponla otra vez. Y otra"],
+      ["Ya os he mandado el bizum", "Xavi", "es verdad (siempre)"],
+      ["Vale, voy", "Gisela", "milagro"],
+      ["Ahora lo miro", "", "no lo voy a mirar"],
+    ];
+    const list = $("dict");
+    let offset = (Math.random() * DICT.length) | 0;
+    function render() {
+      const items = Array.from({ length: 6 }, (_, i) => DICT[(offset + i) % DICT.length]);
+      list.innerHTML = items.map(([say, who, means]) => `
+        <li><q>${say}</q>${who ? `<small>— ${who}</small>` : ""}
+          <button type="button" class="censor" aria-label="Ver qué significa «${say}»">${means}</button></li>`).join("");
+      list.querySelectorAll(".censor").forEach(b => b.addEventListener("click", () => {
+        b.classList.toggle("shown");
+        if (b.classList.contains("shown")) { const [x, y] = centerOf(b); burst(x, y, 10, 4); }
+      }));
+    }
+    $("dictMore").addEventListener("click", () => { offset += 6; render(); });
+    render();
+  })();
+
+  /* ============================================================
+     EL CHAT EN DIRECTO (y te contestan)
   ============================================================ */
   (function chat() {
     const host = $("chat");
-    let last = "";
-    function render() {
-      const people = [...PEOPLE].sort(() => Math.random() - 0.5);
-      const pool = [...PHRASES].sort(() => Math.random() - 0.5).slice(0, 4);
-      host.innerHTML = `<span class="wa-day">HOY</span>`;
-      pool.forEach((text, i) => {
-        const who = people[i];
-        const me = i === 2;
-        const row = document.createElement("div");
-        row.className = "msg" + (me ? " me" : "");
-        row.style.setProperty("--accent", who.accent);
-        row.style.setProperty("--d", (i * 0.08) + "s");
-        row.innerHTML = `<img src="${photo(who, true)}" alt="" width="160" height="160" loading="lazy" />
-          <div class="bubble" role="button" tabindex="0" aria-label="Copiar: ${text}">
-            <span class="who">${who.name}</span>${text}<time>${9 + i * 2}:${pad(hash(text) % 60)}</time>
-          </div>`;
-        const bubble = row.querySelector(".bubble");
-        bubble.addEventListener("click", () => copyText(text));
-        bubble.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyText(text); } });
-        host.appendChild(row);
-        last = text;
-      });
-    }
-    async function copyText(text) {
-      last = text;
-      try { await navigator.clipboard.writeText(text); showToast("📋 Copiado. Pégalo en el grupo"); }
-      catch (err) { showToast("Cópialo a mano: «" + text + "»"); }
-    }
-    $("shuffle").addEventListener("click", () => { render(); showToast("🗣️ Otra ronda de mensajes"); });
-    $("copyLast").addEventListener("click", () => last && copyText(last));
-    render();
-
-    /* "Fulano está escribiendo…" de vez en cuando */
     const status = $("waStatus");
-    const base = status.textContent;
-    if (!REDUCED) setInterval(() => {
-      const p = pick(PEOPLE);
-      status.textContent = `${p.name} está escribiendo…`;
+    const baseStatus = status.textContent;
+    const SCENES = [
+      { topic: "🎂 Plan para el próximo cumple", msgs: [
+        ["Carmen", "He creado el grupo para el próximo cumple 🎉"], ["Carmen", "No hacía falta, ya lo sé"],
+        ["Mou", "Sábado, 21:00, el sitio de siempre. No se vota."], ["Gisela", "Uf, el sábado no puedo"],
+        ["Gisela", "Bueno, igual me paso"], ["Hugo", "¿Habrá comida?"],
+        ["Xavi", "Bizum de 8 € cada uno para la tarta. El mío ya está."], ["Chey", "Yo llevo tarta. Tres, en realidad 🎂🎂🎂"],
+        ["Nis", "Yo hago las fotos 📸"], ["Maria", "Y luego no las pasas 🙃"],
+        ["Omy", "Y después, after 🕺"], ["Diana", "La música la pongo yo. Fin del debate 💅"] ] },
+      { topic: "📸 Las fotos de la última quedada", msgs: [
+        ["Maria", "Nis, ¿y las fotos del sábado?"], ["Nis", "Luego las paso"],
+        ["Hugo", "Eso dijiste en agosto"], ["Nis", "Es que estoy eligiendo las mejores"],
+        ["Diana", "Salgo bien en alguna, ¿no?"], ["Nis", "Hay 312. En alguna seguro"],
+        ["Carmen", "He creado un álbum compartido para que las subas 📁"], ["Nis", "Luego las subo"],
+        ["Xavi", "Apuesto un bizum a que no"], ["Mou", "Decreto: fotos antes del domingo."],
+        ["Nis", "🎤 0:47"], ["Omy", "¿Alguien ha escuchado el audio? Yo tampoco"] ] },
+      { topic: "🍕 ¿Qué cenamos?", msgs: [
+        ["Hugo", "Tengo hambre"], ["Hugo", "¿Pedimos algo?"],
+        ["Chey", "¿Y si vamos ahora al italiano?"], ["Gisela", "Yo ya he cenado"],
+        ["Gisela", "Bueno, un trozo de pizza sí"], ["Omy", "Pizza y luego salimos 🕺"],
+        ["Mou", "Pizza barbacoa para todos. Ya está pedida."], ["Diana", "Yo quería cuatro quesos 😤"],
+        ["Mou", "Aquí no se vota."], ["Xavi", "Sale a 6,40 € por cabeza. Os he mandado la solicitud"],
+        ["Maria", "Os quiero aunque discutamos por la pizza 🤗"], ["Hugo", "¿Quedan bordes?"] ] },
+      { topic: "📞 La llamada perdida", msgs: [
+        ["Carmen", "¿Quién ha llamado 4 veces?"], ["Omy", "Yo, para decirte que te había llamado"],
+        ["Carmen", "Estoy trabajando 😤"], ["Chey", "Era para quedar ahora mismo"],
+        ["Gisela", "Ahora no puedo"], ["Diana", "Yo voy si ponen mi canción"],
+        ["Hugo", "Yo voy si hay comida"], ["Nis", "Yo voy y hago fotos"],
+        ["Maria", "Yo voy y os doy un abrazo a todos"], ["Mou", "Se va a las 22:00. Ya lo he decidido."],
+        ["Xavi", "Ya he pagado la reserva 💸"], ["Gisela", "Bueno, vale, voy"] ] },
+      { topic: "🎁 El amigo invisible", msgs: [
+        ["Carmen", "He hecho el sorteo del amigo invisible 🎁"], ["Xavi", "Límite: 15 €. Ni un céntimo más."],
+        ["Chey", "¿Y si lo hacemos mañana mismo?"], ["Gisela", "Yo no participo"],
+        ["Gisela", "Vale, sí participo"], ["Hugo", "¿Puedo regalar comida?"],
+        ["Diana", "A mí no me regaléis nada feo, gracias 💅"], ["Nis", "Yo regalo un álbum de fotos"],
+        ["Maria", "¡¿Por fin vas a pasar las fotos?!"], ["Nis", "No, el álbum va vacío"],
+        ["Omy", "Challenge accepted 😎"], ["Mou", "El intercambio será el sábado a las 21:00. No se vota."] ] },
+    ];
+    const DEFAULTS = {
+      Carmen: ["Lo apunto en el grupo nuevo que he creado 📋", "No hacía falta, pero gracias 🥹"],
+      Chey: ["¿Y si lo hacemos ahora mismo?", "Voy con tarta 🎂"],
+      Gisela: ["Mejor otro día", "Uf, no puedo… bueno, igual sí"],
+      Omy: ["Una más y nos vamos 🕺", "¡FIESTAAAA! 🎉"],
+      Diana: ["Solo si pongo yo la música 💅", "Pon mi canción"],
+      Xavi: ["Hecho. Bizum enviado 💸", "Sale a 4,75 € cada uno"],
+      Hugo: ["¿Hay comida?", "Yo me apunto si hay patatas"],
+      Nis: ["Luego te paso las fotos 📸", "Espera, que hago una foto"],
+      Maria: ["Ven aquí, un abrazo 🤗", "Os quiero mucho 💖"],
+      Mou: ["Ya lo he decidido yo.", "Aquí no se vota."],
+    };
+    const RULES = [
+      [/comid|cena|comer|pizza|hambre|patata|hamburgues|tacos|sushi|kebab/i, "Hugo", ["¿Alguien ha dicho comida? Voy corriendo 🏃", "Yo me apunto. ¿Hay patatas?"]],
+      [/tarta|pastel|vela|dulce/i, "Chey", ["Llevo tres 🎂🎂🎂", "¿Tarta? Ya la he comprado. Bueno, tres."]],
+      [/foto|selfie|v[ií]deo|grab/i, "Nis", ["Luego las paso 📸", "Espera, que hago una foto"]],
+      [/bizum|pag|dinero|€|euro|cuenta|deb/i, "Xavi", ["Hecho. Ya os he mandado el bizum 💸", "Sale a 6,40 € cada uno. Solicitud enviada."]],
+      [/m[uú]sica|canci[oó]n|playlist|bail|spotify|cant/i, "Diana", ["La música la pongo yo 💅", "Pon mi canción. Otra vez."]],
+      [/fiesta|after|salir|copa|discoteca|cerveza|beber|birra/i, "Omy", ["Una más y nos vamos 🕺", "¡FIESTAAAA! 🎉"]],
+      [/abrazo|quiero|amor|❤|💖|guap|amig/i, "Maria", ["Ven aquí, un abrazo de siete minutos 🤗", "Os quiero muchísimo 💖"]],
+      [/cumple|felicidad|feliz|a[ñn]os|regalo/i, "Carmen", ["No hacía falta… pero gracias 🥹", "Ya he creado el grupo para el regalo 📋"]],
+      [/vot|democracia|dictad|mand/i, "Mou", ["Aquí no se vota.", "La democracia está sobrevalorada."]],
+      [/qued|plan|s[aá]bado|viernes|domingo|hoy|ma[ñn]ana|noche|vamos/i, "Gisela", ["Ese día no puedo 😔", "Uf… mejor otro día"]],
+      [/qued|plan|sitio|hora|d[oó]nde|cu[aá]ndo/i, "Mou", ["Da igual: ya he decidido yo el sitio y la hora.", "21:00. El sitio de siempre. No se vota."]],
+    ];
+    const GENERIC = ["jajajajaja 😂", "👀", "¿Qué me he perdido?", "Lo leo luego (no)", "🎤 3:47"];
+
+    let sceneIdx = (Math.random() * SCENES.length) | 0;
+    let run = 0;
+    let visible = false;
+    let clock = 18 * 60 + ((Math.random() * 30) | 0);
+    const stamp = () => { clock += 1 + ((Math.random() * 3) | 0); return `${pad(Math.floor(clock / 60) % 24)}:${pad(clock % 60)}`; };
+
+    function addRow(who, inner, mine) {
+      const row = document.createElement("div");
+      row.className = "msg" + (mine ? " me" : "");
+      if (who) row.style.setProperty("--accent", who.accent);
+      row.innerHTML = (mine ? `<span class="me-ava" aria-hidden="true">TÚ</span>` : `<img src="${photo(who, true)}" alt="" width="160" height="160" />`) + inner;
+      host.appendChild(row);
+      while (host.children.length > 40) host.removeChild(host.firstChild);
+      host.scrollTop = host.scrollHeight;
+      return row;
+    }
+    function bubble(who, text) {
+      const voice = text.startsWith("🎤 ");
+      const body = voice
+        ? `<span class="voice"><span class="play" aria-hidden="true">▶</span><span class="wave" aria-hidden="true"></span><small>${esc(text.slice(3))}</small></span>`
+        : esc(text);
+      const row = addRow(who, `<div class="bubble"${voice ? "" : ` role="button" tabindex="0"`}><span class="who">${who.name}</span>${body}<time>${stamp()}</time></div>`);
+      if (!voice) {
+        const b = row.querySelector(".bubble");
+        b.addEventListener("click", () => copyText(text));
+        b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copyText(text); } });
+      }
+    }
+    async function say(id, who, text) {
+      const typing = addRow(who, `<div class="bubble dots" aria-hidden="true"><i></i><i></i><i></i></div>`);
+      status.textContent = `${who.name} está escribiendo…`;
       status.classList.add("typing");
-      setTimeout(() => { status.textContent = base; status.classList.remove("typing"); }, 2600);
-    }, 7000);
+      await sleep(REDUCED ? 150 : 550 + Math.min(1500, text.length * 26));
+      typing.remove();
+      status.textContent = baseStatus;
+      status.classList.remove("typing");
+      if (id !== run) return false;
+      bubble(who, text);
+      return true;
+    }
+    async function playScene() {
+      const id = ++run;
+      const scene = SCENES[sceneIdx++ % SCENES.length];
+      host.innerHTML = `<span class="wa-day">HOY</span><span class="wa-topic">📌 Tema: ${scene.topic}</span>`;
+      for (const [name, text] of scene.msgs) {
+        while (!visible && id === run) await sleep(400);
+        if (id !== run) return;
+        await sleep(REDUCED ? 80 : 300 + Math.random() * 600);
+        if (id !== run || !(await say(id, BY_NAME[name], text))) return;
+      }
+      await sleep(9000);
+      if (id === run) playScene();
+    }
+    function repliesFor(text) {
+      const out = [], used = new Set();
+      PEOPLE.forEach(p => {
+        if (out.length < 2 && new RegExp(`\\b${p.name}\\b`, "i").test(text)) { used.add(p.name); out.push([p, pick(DEFAULTS[p.name])]); }
+      });
+      for (const [re, name, lines] of RULES) {
+        if (out.length >= 2) break;
+        if (re.test(text) && !used.has(name)) { used.add(name); out.push([BY_NAME[name], pick(lines)]); }
+      }
+      if (!out.length) { const p = pick(PEOPLE); out.push([p, Math.random() < .7 ? pick(DEFAULTS[p.name]) : pick(GENERIC)]); }
+      return out;
+    }
+
+    $("waForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = $("waText");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      const id = ++run;
+      addRow(null, `<div class="bubble"><span class="who">Tú</span>${esc(text)}<time>${stamp()}</time></div>`, true);
+      for (const [p, t] of repliesFor(text)) {
+        await sleep(REDUCED ? 80 : 350 + Math.random() * 500);
+        if (id !== run || !(await say(id, p, t))) return;
+      }
+      await sleep(14000);
+      if (id === run) playScene();
+    });
+    $("nextScene").addEventListener("click", () => playScene());
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }, { threshold: 0.2 }).observe(host);
+    } else {
+      visible = true;
+    }
+    playScene();
+  })();
+
+  /* ============================================================
+     MODO FIESTA
+  ============================================================ */
+  (function partyMode() {
+    const btn = $("partyBtn");
+    let timer = 0, ball = null;
+    btn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("party");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.textContent = on ? "🛑 Parar la fiesta" : "🪩 Modo fiesta";
+      if (on) {
+        ball = document.createElement("div");
+        ball.className = "disco";
+        ball.setAttribute("aria-hidden", "true");
+        ball.textContent = "🪩";
+        document.body.appendChild(ball);
+        rain(80);
+        timer = setInterval(() => rain(30), 1500);
+        showToast("🪩 Modo fiesta activado. Avisad a los vecinos");
+      } else {
+        clearInterval(timer);
+        if (ball) ball.remove();
+        showToast("🧹 Fiesta terminada. Alguien tiene que recoger");
+      }
+    });
   })();
 
   /* ============================================================
