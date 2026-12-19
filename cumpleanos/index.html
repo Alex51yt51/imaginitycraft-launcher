@@ -1674,8 +1674,9 @@
 
   function renderPhrases() {
     chatHost.innerHTML = "";
+    const order = [...PEOPLE].sort(() => Math.random() - 0.5); /* cada frase, un amigo distinto */
     pickPhrases(4).forEach((text, i) => {
-      const who = PEOPLE[(hash(text) + i) % PEOPLE.length];
+      const who = order[i % order.length];
       const row = document.createElement("div");
       row.className = "chat-msg" + (i % 2 ? " right" : "");
       row.style.setProperty("--accent", who.accent);
