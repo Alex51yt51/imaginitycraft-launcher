@@ -3,31 +3,33 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>🎉 Cumples — Los mejores días del año</title>
-<meta name="description" content="Cuenta atrás y calendario de los cumpleaños de la pandilla: Carmen, Chey, Gisela, Omy, Diana, Xavi, Hugo, Nis, Maria y Mou." />
-<meta name="theme-color" content="#120a2b" />
-<meta property="og:title" content="🎉 Cumples — Los mejores días del año" />
-<meta property="og:description" content="Cuenta atrás, signos y calendario de todos los cumpleaños de la pandilla." />
+<title>🎉 Cumples de la pandilla</title>
+<meta name="description" content="El grupo de los cumples: cuenta atrás, frases míticas, reacciones y calendario de Carmen, Chey, Gisela, Omy, Diana, Xavi, Hugo, Nis, Maria y Mou." />
+<meta name="theme-color" content="#0e0821" />
+<meta property="og:title" content="🎉 Cumples de la pandilla" />
+<meta property="og:description" content="Cuenta atrás, captions de meme y calendario de todos los cumpleaños del grupo." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #120a2b;
-    --bg-2: #1d0f3f;
-    --card: rgba(255, 255, 255, 0.06);
+    --bg: #0e0821;
+    --bg-2: #170c33;
+    --card: rgba(255, 255, 255, 0.055);
     --card-strong: rgba(255, 255, 255, 0.1);
-    --stroke: rgba(255, 255, 255, 0.13);
-    --text: #f6f2ff;
-    --muted: #b9aee0;
+    --stroke: rgba(255, 255, 255, 0.12);
+    --text: #f7f3ff;
+    --muted: #b3a6da;
     --gold: #ffd166;
     --pink: #ff5fa2;
     --violet: #8b5cf6;
     --cyan: #5eead4;
-    --radius: 26px;
-    --shadow: 0 24px 60px rgba(6, 2, 20, 0.55);
+    --wa: #25d366;
+    --radius: 24px;
+    --shadow: 0 24px 60px rgba(4, 1, 16, 0.6);
+    --impact: Impact, "Haettenschweiler", "Arial Narrow Bold", "Franklin Gothic Bold", "Anton", sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -36,9 +38,10 @@
 
   body {
     font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: radial-gradient(1200px 700px at 80% -10%, #34165e 0%, transparent 60%),
-                radial-gradient(900px 600px at -10% 30%, #3b1152 0%, transparent 55%),
-                linear-gradient(160deg, var(--bg) 0%, var(--bg-2) 55%, #2a1150 100%);
+    background:
+      radial-gradient(1100px 650px at 82% -12%, #3a1466 0%, transparent 62%),
+      radial-gradient(900px 600px at -12% 28%, #45134f 0%, transparent 58%),
+      linear-gradient(165deg, var(--bg) 0%, var(--bg-2) 55%, #241046 100%);
     color: var(--text);
     min-height: 100vh;
     overflow-x: hidden;
@@ -47,18 +50,26 @@
 
   ::selection { background: rgba(255, 209, 102, .35); }
 
-  /* ---------- fondo animado ---------- */
+  /* ---------- papel pintado de chat ---------- */
+  .doodles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .doodle {
+    position: absolute;
+    opacity: .055;
+    filter: saturate(.4);
+    user-select: none;
+  }
+
   .aurora { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
   .blob {
     position: absolute;
     border-radius: 50%;
     filter: blur(90px);
-    opacity: 0.45;
+    opacity: .42;
     animation: drift 18s ease-in-out infinite alternate;
   }
   .blob.b1 { width: 460px; height: 460px; background: #7c3aed; top: -140px; left: -120px; }
-  .blob.b2 { width: 380px; height: 380px; background: #ff2d87; bottom: -120px; right: -80px; animation-delay: -6s; opacity: .35; }
-  .blob.b3 { width: 320px; height: 320px; background: #f59e0b; top: 40%; left: 55%; animation-delay: -12s; opacity: .22; }
+  .blob.b2 { width: 380px; height: 380px; background: #ff2d87; bottom: -120px; right: -80px; animation-delay: -6s; opacity: .32; }
+  .blob.b3 { width: 320px; height: 320px; background: #f59e0b; top: 42%; left: 56%; animation-delay: -12s; opacity: .2; }
 
   @keyframes drift {
     from { transform: translate3d(0, 0, 0) scale(1); }
@@ -82,13 +93,13 @@
     top: 100%;
     width: 1.5px;
     height: 70px;
-    background: linear-gradient(to bottom, rgba(255,255,255,.55), transparent);
+    background: linear-gradient(to bottom, rgba(255,255,255,.5), transparent);
     transform: translateX(-50%);
   }
   @keyframes floatUp {
     0%   { transform: translateY(0) rotate(-6deg); opacity: 0; }
-    8%   { opacity: .85; }
-    90%  { opacity: .75; }
+    8%   { opacity: .8; }
+    90%  { opacity: .7; }
     100% { transform: translateY(-115vh) rotate(8deg); opacity: 0; }
   }
 
@@ -98,37 +109,58 @@
   .wrap {
     position: relative;
     z-index: 2;
-    max-width: 1120px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 48px 22px 70px;
+    padding: 30px 20px 70px;
   }
 
-  /* ---------- header ---------- */
-  header { text-align: center; margin-bottom: 40px; }
-
-  .kicker {
-    display: inline-flex;
+  /* ---------- cabecera tipo chat ---------- */
+  .chat-head {
+    display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .18em;
-    text-transform: uppercase;
-    color: var(--gold);
-    background: rgba(255, 209, 102, 0.1);
-    border: 1px solid rgba(255, 209, 102, 0.35);
-    padding: 8px 18px;
-    border-radius: 999px;
+    gap: 16px;
+    background: rgba(255, 255, 255, .055);
+    border: 1px solid var(--stroke);
+    border-radius: 22px;
+    padding: 14px 18px;
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow);
     margin-bottom: 18px;
   }
-
-  h1 {
-    font-family: "Fredoka", "Nunito", sans-serif;
+  .group-avatar {
+    position: relative;
+    width: 58px; height: 58px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    background: linear-gradient(135deg, #ffd166, #ff5fa2 55%, #8b5cf6);
+    box-shadow: 0 10px 24px rgba(255, 95, 162, .35);
+  }
+  .group-avatar .count {
+    position: absolute;
+    right: -6px; bottom: -6px;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--wa);
+    color: #06210f;
+    font-size: 12px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    border: 3px solid #1a0f36;
+  }
+  .group-meta { flex: 1; min-width: 0; }
+  .group-meta h1 {
+    font-family: "Fredoka", sans-serif;
+    font-size: clamp(22px, 4vw, 30px);
     font-weight: 700;
-    font-size: clamp(46px, 9vw, 92px);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
-    background: linear-gradient(92deg, #ffd166 0%, #ff5fa2 34%, #a78bfa 66%, #5eead4 100%);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+    background: linear-gradient(92deg, #ffd166 0%, #ff5fa2 38%, #a78bfa 70%, #5eead4 100%);
     background-size: 220% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -136,87 +168,87 @@
     animation: shine 7s linear infinite;
   }
   @keyframes shine { to { background-position: 220% center; } }
-
-  .subtitle {
-    margin-top: 14px;
-    color: var(--muted);
-    font-size: clamp(15px, 2.2vw, 19px);
-    font-weight: 600;
-  }
-  .subtitle b { color: #fff; }
-
-  .stats {
-    margin-top: 22px;
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .stat {
-    background: var(--card);
-    border: 1px solid var(--stroke);
-    backdrop-filter: blur(14px);
-    border-radius: 999px;
-    padding: 9px 18px;
-    font-size: 14px;
+  .group-meta p {
+    margin-top: 3px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--muted);
-  }
-  .stat b { color: var(--gold); }
-  .stat.names { max-width: min(100%, 640px); line-height: 1.45; }
-
-  .toolbar {
-    margin-top: 16px;
     display: flex;
-    gap: 10px;
-    justify-content: center;
+    align-items: center;
+    gap: 7px;
     flex-wrap: wrap;
+  }
+  .live-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--wa);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, .6);
+    animation: livePulse 2s ease-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .55); }
+    70% { box-shadow: 0 0 0 9px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+  }
+  .group-meta b { color: var(--gold); }
+
+  /* ---------- barra de acciones ---------- */
+  .toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
   }
   .tool {
     font-family: "Fredoka", sans-serif;
-    font-size: 14.5px;
+    font-size: 13.5px;
     font-weight: 600;
     color: var(--text);
-    background: rgba(255,255,255,.07);
+    background: rgba(255,255,255,.06);
     border: 1px solid var(--stroke);
     border-radius: 999px;
-    padding: 11px 20px;
+    padding: 10px 17px;
     cursor: pointer;
-    transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    transition: transform .16s ease, background .16s ease, border-color .16s ease;
   }
   .tool:hover { transform: translateY(-2px); background: rgba(255,255,255,.13); border-color: rgba(255,255,255,.28); }
   .tool:active { transform: scale(.97); }
   .tool.primary {
-    background: linear-gradient(135deg, rgba(255,209,102,.95), rgba(255,159,67,.95));
+    background: linear-gradient(135deg, #ffd166, #ff9f43);
     color: #2b1500;
     border-color: transparent;
-    box-shadow: 0 10px 26px rgba(255,159,67,.3);
+    box-shadow: 0 10px 24px rgba(255,159,67,.28);
   }
   .tool.primary:hover { background: linear-gradient(135deg, #ffd166, #ff9f43); }
+  .tool.meme-btn {
+    background: linear-gradient(135deg, rgba(139,92,246,.28), rgba(255,95,162,.24));
+    border-color: rgba(255, 95, 162, .4);
+  }
 
-  /* ---------- héroe: próximo cumple ---------- */
+  /* ---------- héroe ---------- */
   .hero {
     position: relative;
-    border-radius: 34px;
-    padding: 4px;
-    background: linear-gradient(135deg, rgba(255,209,102,.9), rgba(255,95,162,.75), rgba(139,92,246,.85), rgba(94,234,212,.7));
+    border-radius: 30px;
+    padding: 3px;
+    background: linear-gradient(135deg, rgba(255,209,102,.85), rgba(255,95,162,.7), rgba(139,92,246,.85), rgba(94,234,212,.65));
     background-size: 300% 300%;
     animation: borderFlow 9s ease infinite;
     box-shadow: var(--shadow);
-    margin-bottom: 26px;
+    margin-bottom: 18px;
   }
   @keyframes borderFlow {
     0%, 100% { background-position: 0% 50%; }
     50%      { background-position: 100% 50%; }
   }
   .hero-inner {
-    border-radius: 30px;
-    background: linear-gradient(150deg, rgba(24, 12, 48, 0.94), rgba(38, 16, 72, 0.92));
+    border-radius: 27px;
+    background: linear-gradient(150deg, rgba(22, 11, 44, 0.95), rgba(37, 15, 70, 0.93));
     backdrop-filter: blur(20px);
-    padding: clamp(28px, 5vw, 52px);
+    padding: clamp(24px, 4.5vw, 44px);
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 34px;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 30px;
     align-items: center;
     position: relative;
     overflow: hidden;
@@ -226,7 +258,7 @@
     position: absolute;
     right: -30px;
     top: -40px;
-    font-size: 240px;
+    font-size: 220px;
     opacity: .07;
     transform: rotate(-12deg);
     pointer-events: none;
@@ -237,20 +269,20 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 900;
     letter-spacing: .16em;
     text-transform: uppercase;
-    color: #16c79a;
-    background: rgba(22, 199, 154, 0.12);
-    border: 1px solid rgba(22, 199, 154, 0.4);
-    padding: 7px 15px;
+    color: var(--wa);
+    background: rgba(37, 211, 102, 0.12);
+    border: 1px solid rgba(37, 211, 102, 0.4);
+    padding: 7px 14px;
     border-radius: 999px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .hero-tag .dot {
     width: 8px; height: 8px; border-radius: 50%;
-    background: #16c79a;
+    background: var(--wa);
     animation: pulse 1.4s ease-in-out infinite;
   }
   .hero-tag.party {
@@ -266,10 +298,11 @@
 
   .hero-name {
     font-family: "Fredoka", sans-serif;
-    font-size: clamp(44px, 7vw, 76px);
+    font-size: clamp(38px, 6.4vw, 66px);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.02em;
+    text-shadow: 0 10px 30px rgba(139, 92, 246, .35);
   }
   .hero-name .wave { display: inline-block; animation: wave 2.4s ease-in-out infinite; transform-origin: 70% 70%; }
   @keyframes wave {
@@ -280,36 +313,37 @@
   }
 
   .hero-date {
-    margin-top: 12px;
+    margin-top: 10px;
     color: var(--muted);
-    font-size: clamp(16px, 2.4vw, 20px);
+    font-size: clamp(15px, 2.2vw, 18px);
     font-weight: 700;
     text-transform: capitalize;
   }
   .hero-date .zod {
     display: inline-block;
-    margin-left: 10px;
+    margin-left: 8px;
     background: rgba(255,255,255,.09);
     border: 1px solid var(--stroke);
     border-radius: 999px;
-    padding: 3px 12px;
-    font-size: 13px;
+    padding: 3px 11px;
+    font-size: 12.5px;
     color: var(--gold);
     text-transform: none;
   }
 
-  .countdown { display: flex; gap: 14px; margin-top: 26px; }
+  .countdown { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
   .cd-cell {
+    flex: 1 1 74px;
+    max-width: 120px;
     background: rgba(255,255,255,.07);
     border: 1px solid var(--stroke);
-    border-radius: 20px;
-    padding: 14px 10px;
-    min-width: 92px;
+    border-radius: 17px;
+    padding: 12px 8px;
     text-align: center;
   }
   .cd-num {
     font-family: "Fredoka", sans-serif;
-    font-size: clamp(30px, 5vw, 44px);
+    font-size: clamp(26px, 4.4vw, 38px);
     font-weight: 700;
     line-height: 1;
     background: linear-gradient(180deg, #fff, #ffd166);
@@ -319,9 +353,9 @@
     font-variant-numeric: tabular-nums;
   }
   .cd-lbl {
-    margin-top: 6px;
-    font-size: 11px;
-    font-weight: 800;
+    margin-top: 5px;
+    font-size: 10px;
+    font-weight: 900;
     letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--muted);
@@ -331,97 +365,95 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
     text-align: center;
   }
   .cake {
-    font-size: clamp(90px, 14vw, 150px);
+    font-size: clamp(80px, 13vw, 132px);
     line-height: 1;
     animation: bounce 3s ease-in-out infinite;
     filter: drop-shadow(0 18px 30px rgba(255, 95, 162, .35));
   }
   @keyframes bounce {
     0%, 100% { transform: translateY(0) rotate(-2deg); }
-    50%      { transform: translateY(-14px) rotate(2deg); }
+    50%      { transform: translateY(-12px) rotate(2deg); }
   }
 
   .hero-quote {
-    margin-top: 4px;
     color: var(--muted);
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     font-style: italic;
-    max-width: 260px;
+    max-width: 280px;
+    line-height: 1.45;
   }
 
   .btn {
     font-family: "Fredoka", sans-serif;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 600;
     color: #20103f;
     background: linear-gradient(135deg, #ffd166, #ff9f43);
     border: none;
     border-radius: 999px;
-    padding: 15px 34px;
+    padding: 14px 30px;
     cursor: pointer;
-    box-shadow: 0 12px 30px rgba(255, 159, 67, .35);
-    transition: transform .2s ease, box-shadow .2s ease;
+    box-shadow: 0 12px 28px rgba(255, 159, 67, .32);
+    transition: transform .18s ease, box-shadow .18s ease;
   }
-  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 18px 40px rgba(255, 159, 67, .5); }
+  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 18px 38px rgba(255, 159, 67, .48); }
   .btn:active { transform: scale(.97); }
 
   /* ---------- siguientes ---------- */
-  .upnext-label {
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--muted);
-    align-self: center;
-    margin-right: 2px;
-  }
   .upnext {
     display: flex;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-    justify-content: center;
-    margin-bottom: 44px;
+    align-items: center;
+    margin-bottom: 34px;
+  }
+  .upnext-label {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-right: 2px;
   }
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     font-family: "Nunito", sans-serif;
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 13px;
+    font-weight: 800;
     color: var(--text);
-    background: rgba(255,255,255,.055);
+    background: rgba(255,255,255,.05);
     border: 1px solid var(--stroke);
     border-radius: 999px;
-    padding: 8px 16px 8px 9px;
+    padding: 6px 14px 6px 7px;
     cursor: pointer;
-    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    transition: transform .16s ease, border-color .16s ease, background .16s ease;
   }
   .chip:hover { transform: translateY(-2px); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
   .chip .pin {
-    width: 24px; height: 24px;
+    width: 23px; height: 23px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 900;
     color: #170b33;
     background: var(--accent, var(--pink));
   }
-  .chip small { color: var(--muted); font-weight: 800; }
-  .chip b { color: var(--gold); font-weight: 800; }
+  .chip b { color: var(--gold); }
 
-  /* ---------- rejilla ---------- */
+  /* ---------- títulos ---------- */
   .section-title {
     font-family: "Fredoka", sans-serif;
-    font-size: clamp(24px, 4vw, 34px);
+    font-size: clamp(22px, 3.6vw, 30px);
     font-weight: 600;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -430,200 +462,375 @@
     content: "";
     flex: 1;
     height: 1.5px;
-    background: linear-gradient(90deg, rgba(255,255,255,.28), transparent);
+    background: linear-gradient(90deg, rgba(255,255,255,.26), transparent);
+  }
+  .section-title small {
+    font-family: "Nunito", sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    letter-spacing: .02em;
+    text-transform: none;
   }
 
+  /* ---------- rejilla de mensajes ---------- */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+    gap: 18px;
+    margin-bottom: 46px;
   }
 
-  .card {
+  .msg {
+    --tilt: 0deg;
     position: relative;
-    background: var(--card);
+    background: linear-gradient(165deg, rgba(255,255,255,.085), rgba(255,255,255,.035));
     border: 1px solid var(--stroke);
-    backdrop-filter: blur(16px);
     border-radius: var(--radius);
-    padding: 26px 24px 18px;
+    padding: 18px 18px 14px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 16px 34px rgba(4, 1, 16, .35);
+    transform: rotate(var(--tilt));
+    transition: transform .28s cubic-bezier(.2,.8,.3,1), box-shadow .28s, border-color .28s;
+    opacity: 1;
+    animation: rise .6s cubic-bezier(.2,.8,.3,1) both;
+    scroll-margin-top: 80px;
     overflow: hidden;
-    transition: transform .3s cubic-bezier(.2,.8,.3,1), border-color .3s, box-shadow .3s;
-    opacity: 0;
-    transform: translateY(26px);
-    animation: rise .7s cubic-bezier(.2,.8,.3,1) forwards;
-    scroll-margin-top: 90px;
   }
-  @keyframes rise { to { opacity: 1; transform: translateY(0); } }
-
-  .card::before {
+  .msg::before {
     content: "";
     position: absolute;
     inset: 0 0 auto 0;
-    height: 4px;
+    height: 3px;
     background: var(--accent, var(--pink));
   }
-  .card::after {
+  .msg::after {
     content: "";
     position: absolute;
-    width: 190px; height: 190px;
+    width: 170px; height: 170px;
     right: -70px; top: -80px;
     border-radius: 50%;
     background: var(--accent, var(--pink));
-    opacity: .16;
-    filter: blur(30px);
+    opacity: .15;
+    filter: blur(32px);
     transition: opacity .3s, transform .4s;
+    pointer-events: none;
   }
-  .card:hover {
-    transform: translateY(-8px);
+  @keyframes rise {
+    from { opacity: 0; translate: 0 26px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+  .msg:hover {
+    transform: rotate(0deg) translateY(-7px);
     border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-    box-shadow: 0 26px 50px rgba(4, 0, 18, .5);
+    box-shadow: 0 26px 48px rgba(4, 0, 18, .5);
   }
-  .card:hover::after { opacity: .3; transform: scale(1.25); }
+  .msg:hover::after { opacity: .28; transform: scale(1.2); }
 
-  .card.flash { animation: flashCard 1.4s ease; }
+  .msg.flash { animation: flashCard 1.4s ease both; }
   @keyframes flashCard {
     0%, 100% { box-shadow: 0 0 0 0 rgba(255,209,102,0); }
     30% { box-shadow: 0 0 0 3px rgba(255,209,102,.65), 0 22px 50px rgba(255,209,102,.25); }
   }
 
-  .card.next {
-    border-color: rgba(255, 209, 102, .55);
-    box-shadow: 0 0 0 1px rgba(255, 209, 102, .25), 0 20px 46px rgba(255, 209, 102, .12);
+  .msg.next {
+    border-color: rgba(255, 209, 102, .5);
+    box-shadow: 0 0 0 1px rgba(255, 209, 102, .22), 0 20px 44px rgba(255, 209, 102, .1);
   }
-  .card.next .ribbon,
-  .card.today .ribbon {
-    position: absolute;
-    top: 16px; right: -34px;
-    transform: rotate(38deg);
-    background: linear-gradient(135deg, #ffd166, #ff9f43);
-    color: #2b1500;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    padding: 5px 40px;
-    box-shadow: 0 6px 14px rgba(0,0,0,.3);
-    z-index: 3;
-  }
-  .card.today {
+  .msg.today {
     border-color: rgba(255, 95, 162, .7);
-    box-shadow: 0 0 0 1px rgba(255, 95, 162, .35), 0 24px 54px rgba(255, 95, 162, .22);
-    animation: rise .7s cubic-bezier(.2,.8,.3,1) forwards, glowToday 2.6s ease-in-out 1s infinite;
+    box-shadow: 0 0 0 1px rgba(255, 95, 162, .3), 0 24px 52px rgba(255, 95, 162, .2);
   }
-  .card.today .ribbon { background: linear-gradient(135deg, #ff5fa2, #ffd166); }
-  @keyframes glowToday {
-    0%, 100% { box-shadow: 0 0 0 1px rgba(255, 95, 162, .35), 0 24px 54px rgba(255, 95, 162, .22); }
-    50%      { box-shadow: 0 0 0 4px rgba(255, 95, 162, .18), 0 30px 64px rgba(255, 95, 162, .34); }
-  }
+  .msg.today::before { height: 4px; background: linear-gradient(90deg, #ff5fa2, #ffd166, #5eead4); }
 
-  .card-top { display: flex; align-items: center; gap: 14px; position: relative; z-index: 2; }
+  .sticker {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 999px;
+    color: #2b1500;
+    background: linear-gradient(135deg, #ffd166, #ff9f43);
+    box-shadow: 0 6px 14px rgba(0,0,0,.3);
+  }
+  .msg.today .sticker { background: linear-gradient(135deg, #ff5fa2, #ffd166); }
+
+  .msg-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+    padding-right: 62px;
+  }
   .avatar {
-    width: 56px; height: 56px;
-    border-radius: 18px;
+    width: 46px; height: 46px;
+    border-radius: 15px;
     display: grid;
     place-items: center;
     font-family: "Fredoka", sans-serif;
-    font-size: 26px;
+    font-size: 22px;
     font-weight: 700;
     color: #170b33;
     background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #fff));
-    box-shadow: 0 10px 22px color-mix(in srgb, var(--accent) 40%, transparent);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 38%, transparent);
     flex-shrink: 0;
     transition: transform .3s ease;
   }
-  .card:hover .avatar { transform: rotate(-6deg) scale(1.06); }
+  .msg:hover .avatar { transform: rotate(-7deg) scale(1.06); }
+  .who { min-width: 0; }
   .who h3 {
     font-family: "Fredoka", sans-serif;
-    font-size: 25px;
+    font-size: 19px;
     font-weight: 600;
     letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .who p {
     color: var(--muted);
-    font-size: 14px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: 1px;
     text-transform: capitalize;
-    margin-top: 2px;
   }
 
-  .card-bottom {
+  /* burbuja con coletilla */
+  .bubble {
     position: relative;
     z-index: 2;
-    margin-top: 18px;
+    margin: 14px 0 0 0;
+    padding: 13px 14px 11px;
+    border-radius: 16px 16px 16px 6px;
+    background: color-mix(in srgb, var(--accent) 14%, rgba(12, 6, 28, .55));
+    border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  }
+  .bubble::after {
+    content: "";
+    position: absolute;
+    left: -1px;
+    bottom: -7px;
+    width: 13px; height: 13px;
+    background: inherit;
+    border-left: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    transform: rotate(6deg);
+  }
+  .meme {
+    font-family: var(--impact);
+    font-size: 15.5px;
+    line-height: 1.3;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow:
+      -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000,
+      0 2px 8px rgba(0,0,0,.6);
+    word-break: break-word;
+  }
+  .bubble-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
+    margin-top: 9px;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: var(--muted);
+    letter-spacing: .05em;
   }
+  .bubble-foot .zod { color: var(--gold); }
   .days {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     font-family: "Fredoka", sans-serif;
-    font-size: 17px;
+    font-size: 12.5px;
     font-weight: 600;
-    color: var(--gold);
-    background: rgba(255, 209, 102, .1);
-    border: 1px solid rgba(255, 209, 102, .3);
+    color: #1c0f38;
+    background: linear-gradient(135deg, #ffd166, #ffb347);
     border-radius: 999px;
-    padding: 7px 15px;
+    padding: 4px 10px;
     white-space: nowrap;
   }
-  .days.today {
-    color: #170b33;
-    background: linear-gradient(135deg, #ffd166, #ff7a9f);
-    border: none;
-    animation: pulse 1.4s ease-in-out infinite;
-  }
-  .zodiac {
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--muted);
-    letter-spacing: .04em;
-    text-align: right;
-  }
-  .zodiac span { display: block; font-size: 20px; margin-bottom: 2px; }
+  .days.today { background: linear-gradient(135deg, #ff5fa2, #ffd166); animation: pulse 1.4s ease-in-out infinite; }
+  .days.soon { background: linear-gradient(135deg, #5eead4, #34d399); }
 
-  .card-actions {
+  /* reacciones */
+  .reactions {
     position: relative;
     z-index: 2;
     display: flex;
-    gap: 8px;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255,255,255,.08);
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .rx {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: "Nunito", sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--muted);
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 999px;
+    padding: 4px 9px;
+    cursor: pointer;
+    transition: background .16s ease, border-color .16s ease, transform .16s ease, color .16s ease;
+  }
+  .rx:hover { background: rgba(255,255,255,.12); color: #fff; transform: translateY(-1px); }
+  .rx.mine {
+    color: #1a0e34;
+    background: color-mix(in srgb, var(--accent) 70%, #fff);
+    border-color: transparent;
+  }
+  .rx.pop { animation: rxPop .38s cubic-bezier(.2,.9,.3,1.6); }
+  @keyframes rxPop {
+    0% { transform: scale(1); }
+    45% { transform: scale(1.28) rotate(-4deg); }
+    100% { transform: scale(1); }
+  }
+
+  /* acciones de la tarjeta */
+  .msg-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
   }
   .ghost {
     flex: 1;
     font-family: "Nunito", sans-serif;
-    font-size: 13px;
-    font-weight: 800;
+    font-size: 12.5px;
+    font-weight: 900;
     color: var(--muted);
     background: rgba(255,255,255,.05);
     border: 1px solid rgba(255,255,255,.1);
-    border-radius: 13px;
-    padding: 9px 8px;
+    border-radius: 12px;
+    padding: 9px 6px;
     cursor: pointer;
-    transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+    transition: background .16s ease, color .16s ease, border-color .16s ease, transform .16s ease;
   }
   .ghost:hover {
     color: #fff;
     background: color-mix(in srgb, var(--accent) 26%, transparent);
-    border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+    border-color: color-mix(in srgb, var(--accent) 58%, transparent);
     transform: translateY(-1px);
   }
   .ghost:active { transform: scale(.97); }
 
+  /* ---------- panel de frases ---------- */
+  .phrases {
+    background: linear-gradient(170deg, rgba(255,255,255,.06), rgba(255,255,255,.025));
+    border: 1px solid var(--stroke);
+    border-radius: 26px;
+    padding: 22px 20px 18px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+  }
+  .phrases-sub {
+    margin: -10px 0 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .chat-msg {
+    display: flex;
+    align-items: flex-end;
+    gap: 9px;
+    max-width: 88%;
+    animation: popIn .45s cubic-bezier(.2,.8,.3,1) both;
+  }
+  @keyframes popIn {
+    from { opacity: 0; translate: 0 12px; scale: .97; }
+    to   { opacity: 1; translate: 0 0; scale: 1; }
+  }
+  .chat-msg.right { margin-left: auto; flex-direction: row-reverse; }
+  .chat-ava {
+    width: 30px; height: 30px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 900;
+    color: #170b33;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #fff));
+  }
+  .chat-bubble {
+    position: relative;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 15px 15px 15px 5px;
+    padding: 10px 13px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background .16s ease, transform .16s ease;
+  }
+  .chat-msg.right .chat-bubble {
+    border-radius: 15px 15px 5px 15px;
+    background: color-mix(in srgb, var(--accent) 26%, rgba(12, 6, 28, .5));
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .chat-bubble:hover { background: rgba(255,255,255,.14); transform: translateY(-1px); }
+  .chat-msg.right .chat-bubble:hover { background: color-mix(in srgb, var(--accent) 34%, rgba(12, 6, 28, .5)); }
+  .chat-name {
+    display: block;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2px;
+  }
+  .chat-time {
+    display: block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: var(--muted);
+    text-align: right;
+  }
+  .chat-foot {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,.08);
+  }
+
   /* ---------- pie ---------- */
   footer {
-    margin-top: 56px;
+    margin-top: 46px;
     text-align: center;
     color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.6;
   }
-  footer .hearts { font-size: 22px; display: block; margin-bottom: 8px; animation: beat 1.6s ease-in-out infinite; }
-  footer .signature { margin-top: 10px; font-size: 12.5px; opacity: .75; }
+  footer .hearts { font-size: 21px; display: block; margin-bottom: 6px; animation: beat 1.6s ease-in-out infinite; }
+  footer .signature { margin-top: 8px; font-size: 12px; opacity: .72; font-weight: 600; }
   @keyframes beat {
     0%, 100% { transform: scale(1); }
-    30% { transform: scale(1.25); }
+    30% { transform: scale(1.22); }
     60% { transform: scale(1); }
   }
 
@@ -631,39 +838,69 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: 26px;
-    transform: translate(-50%, 150%);
+    bottom: 24px;
+    transform: translate(-50%, 160%);
     z-index: 60;
     font-family: "Fredoka", sans-serif;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     color: #24123f;
     background: linear-gradient(135deg, #ffd166, #ffb347);
     border-radius: 999px;
-    padding: 12px 24px;
-    box-shadow: 0 18px 40px rgba(0,0,0,.4);
+    padding: 11px 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.42);
     transition: transform .35s cubic-bezier(.2,.8,.3,1.2);
     pointer-events: none;
-    max-width: calc(100vw - 40px);
+    max-width: calc(100vw - 36px);
     text-align: center;
   }
   .toast.show { transform: translate(-50%, 0); }
+
+  /* ---------- spam de felicitaciones ---------- */
+  .spam-layer { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden; }
+  .spam-bubble {
+    position: absolute;
+    bottom: -60px;
+    font-family: var(--impact);
+    font-size: 15px;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: #1a0e34;
+    background: linear-gradient(135deg, #ffd166, #ff9f43);
+    border-radius: 14px 14px 14px 4px;
+    padding: 8px 13px;
+    box-shadow: 0 12px 26px rgba(0,0,0,.4);
+    white-space: nowrap;
+    animation: spamUp 3.4s ease-out forwards;
+  }
+  @keyframes spamUp {
+    0%   { transform: translateY(0) rotate(var(--r, -3deg)) scale(.7); opacity: 0; }
+    12%  { opacity: 1; transform: translateY(-14vh) rotate(var(--r, -3deg)) scale(1); }
+    100% { transform: translateY(-106vh) rotate(calc(var(--r, -3deg) * 2)) scale(.95); opacity: 0; }
+  }
 
   /* ---------- responsive ---------- */
   @media (max-width: 780px) {
     .hero-inner { grid-template-columns: 1fr; text-align: center; }
     .hero-visual { order: -1; }
-    .countdown { justify-content: center; flex-wrap: wrap; }
+    .countdown, .hero-tag { justify-content: center; }
     .hero-tag { margin-inline: auto; }
-    .wrap { padding-top: 34px; }
-    .grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-    .cd-cell { min-width: 74px; padding: 12px 6px; }
+    .wrap { padding-top: 20px; }
+    .chat-head { padding: 12px 14px; gap: 12px; }
+    .group-avatar { width: 50px; height: 50px; font-size: 26px; }
+    .chat-msg { max-width: 96%; }
   }
 
-  @media (max-width: 420px) {
-    .card-actions { flex-direction: column; }
-    .upnext { gap: 8px; }
-    .chip { font-size: 12.5px; padding: 7px 13px 7px 8px; }
+  @media (max-width: 620px) {
+    .section-title small { display: none; }
+  }
+
+  @media (max-width: 440px) {
+    .msg-actions { flex-direction: column; }
+    .toolbar { gap: 7px; }
+    .tool { font-size: 12.5px; padding: 9px 14px; }
+    .meme { font-size: 14.5px; }
+    .grid { grid-template-columns: 1fr; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -678,39 +915,39 @@
 </head>
 <body>
 
+<div class="doodles" id="doodles" aria-hidden="true"></div>
 <div class="aurora" aria-hidden="true">
   <div class="blob b1"></div>
   <div class="blob b2"></div>
   <div class="blob b3"></div>
 </div>
-
 <div class="balloons" id="balloons" aria-hidden="true"></div>
+<div class="spam-layer" id="spamLayer" aria-hidden="true"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <div class="wrap">
 
-  <header>
-    <div class="kicker" id="kicker">✨ Fiesta cargada ✨</div>
-    <h1>¡Cumples!</h1>
-    <p class="subtitle">Los días más <b>felices</b> del año, celebrados con <b>mucho cariño</b> 🎈</p>
-    <div class="stats">
-      <div class="stat">🎂 <b id="statCount">10</b> cumpleaños</div>
-      <div class="stat">⏳ Próximo en <b id="statDays">…</b></div>
-      <div class="stat names">💖 <span id="statNames">…</span></div>
-    </div>
-    <div class="toolbar">
-      <button class="tool primary" id="icsAll" type="button">📅 Añadir todos al calendario</button>
-      <button class="tool" id="share" type="button">🔗 Compartir</button>
+  <header class="chat-head">
+    <div class="group-avatar" aria-hidden="true">🎂<span class="count" id="groupCount">10</span></div>
+    <div class="group-meta">
+      <h1>Cumples de la pandilla</h1>
+      <p><span class="live-dot"></span> <span id="groupLine">10 participantes · 3 en línea</span> · <span>próximo en <b id="statDays">…</b></span></p>
     </div>
   </header>
+
+  <div class="toolbar">
+    <button class="tool primary" id="icsAll" type="button">📅 Calendario de todos</button>
+    <button class="tool" id="share" type="button">🔗 Compartir</button>
+    <button class="tool meme-btn" id="spamBtn" type="button">🗯️ Spam de felicitaciones</button>
+  </div>
 
   <section class="hero" id="hero" aria-labelledby="heroName">
     <div class="hero-inner">
       <div class="hero-info">
-        <div class="hero-tag" id="heroTag"><span class="dot"></span> Próximo cumpleaños</div>
+        <div class="hero-tag" id="heroTag"><span class="dot"></span> Próximo en soplar velas</div>
         <div class="hero-name" id="heroName">…</div>
         <div class="hero-date" id="heroDate">…</div>
-        <div class="countdown" id="countdown" aria-live="off">
+        <div class="countdown" id="countdown">
           <div class="cd-cell"><div class="cd-num" id="cdDays">–</div><div class="cd-lbl">Días</div></div>
           <div class="cd-cell"><div class="cd-num" id="cdHours">–</div><div class="cd-lbl">Horas</div></div>
           <div class="cd-cell"><div class="cd-num" id="cdMins">–</div><div class="cd-lbl">Min</div></div>
@@ -720,22 +957,32 @@
       <div class="hero-visual">
         <div class="cake" id="heroCake">🎂</div>
         <button class="btn" id="celebrate" type="button">🎉 ¡Celebrar!</button>
-        <p class="hero-quote" id="heroQuote">«Que nunca falten tartas ni motivos para soplar velas»</p>
+        <p class="hero-quote" id="heroQuote">«Que nunca falten tartas ni excusas para juntarse»</p>
       </div>
     </div>
   </section>
 
   <div class="upnext" id="upnext" aria-label="Siguientes cumpleaños">
-    <span class="upnext-label">⏭️ Después vienen</span>
+    <span class="upnext-label">⏭️ Después</span>
   </div>
 
-  <h2 class="section-title">🗓️ Todos los cumpleaños</h2>
+  <h2 class="section-title">🗓️ Los cumples del grupo <small>con su caption correspondiente</small></h2>
   <section class="grid" id="grid"></section>
+
+  <section class="phrases" aria-labelledby="phrasesTitle">
+    <h2 class="section-title" id="phrasesTitle">🗣️ Frases del grupo</h2>
+    <p class="phrases-sub">Lo que se dice en el chat cuando se acerca un cumple. Toca una frase para copiarla.</p>
+    <div class="chat" id="chatPhrases"></div>
+    <div class="chat-foot">
+      <button class="tool" id="shufflePhrases" type="button">🔁 Otra ronda</button>
+      <button class="tool" id="copyLast" type="button">📋 Copiar la última</button>
+    </div>
+  </section>
 
   <footer>
     <span class="hearts">💖🎂🎈</span>
-    Hecho con mucho cariño para la pandilla · <span id="year"></span>
-    <div class="signature" id="footerTip">Pulsa cualquier tarjeta para lanzar confeti · o usa 📅 para llevar los cumples a tu calendario</div>
+    Hecho con mucho cariño (y demasiados memes) para la pandilla · <span id="year"></span>
+    <div class="signature">Toca una tarjeta para lanzar confeti · 📅 para llevar el cumple a tu calendario</div>
   </footer>
 
 </div>
@@ -745,16 +992,46 @@
 <script>
   /* ================= datos ================= */
   const PEOPLE = [
-    { name: "Carmen", month: 3,  day: 9,  accent: "#ff5fa2", emoji: "🌸" },
-    { name: "Chey",   month: 3,  day: 23, accent: "#fb923c", emoji: "🌷" },
-    { name: "Gisela", month: 3,  day: 28, accent: "#e879f9", emoji: "🌼" },
-    { name: "Omy",    month: 5,  day: 3,  accent: "#34d399", emoji: "🍀" },
-    { name: "Diana",  month: 6,  day: 27, accent: "#a78bfa", emoji: "🌙" },
-    { name: "Xavi",   month: 7,  day: 1,  accent: "#5eead4", emoji: "🌊" },
-    { name: "Hugo",   month: 7,  day: 2,  accent: "#60a5fa", emoji: "🚀" },
-    { name: "Nis",    month: 7,  day: 21, accent: "#22d3ee", emoji: "🍉" },
-    { name: "Maria",  month: 8,  day: 6,  accent: "#ffd166", emoji: "☀️" },
-    { name: "Mou",    month: 11, day: 2,  accent: "#f87171", emoji: "🔥" },
+    { name: "Carmen", month: 3,  day: 9,  accent: "#ff5fa2", emoji: "🌸",
+      caption: "POV: dice «no hacía falta» mientras reparte el tercer trozo" },
+    { name: "Chey",   month: 3,  day: 23, accent: "#fb923c", emoji: "🌷",
+      caption: "Nadie pidió tarta. Nosotros: tres tartas" },
+    { name: "Gisela", month: 3,  day: 28, accent: "#e879f9", emoji: "🌼",
+      caption: "El grupo: «¿quedamos?» Ella: cumple y ya veremos" },
+    { name: "Omy",    month: 5,  day: 3,  accent: "#34d399", emoji: "🍀",
+      caption: "Modo celebración: activado. Modo vergüenza: desinstalado" },
+    { name: "Diana",  month: 6,  day: 27, accent: "#a78bfa", emoji: "🌙",
+      caption: "Su cumple, su playlist, nuestras quejas en silencio" },
+    { name: "Xavi",   month: 7,  day: 1,  accent: "#5eead4", emoji: "🌊",
+      caption: "Llega el 1 de julio y el verano empieza oficialmente" },
+    { name: "Hugo",   month: 7,  day: 2,  accent: "#60a5fa", emoji: "🚀",
+      caption: "24 horas después de Xavi y sin pedir perdón" },
+    { name: "Nis",    month: 7,  day: 21, accent: "#22d3ee", emoji: "🍉",
+      caption: "Cumple en pleno julio: tarta derretida, 100% garantizado" },
+    { name: "Maria",  month: 8,  day: 6,  accent: "#ffd166", emoji: "☀️",
+      caption: "Agosto sin ella no es agosto, es solo calor" },
+    { name: "Mou",    month: 11, day: 2,  accent: "#f87171", emoji: "🔥",
+      caption: "Aparece, sopla las velas y desaparece como un ninja" },
+  ];
+
+  /* frases del grupo (se pueden cambiar por las de verdad) */
+  const PHRASES = [
+    "¿Y al final quién lleva la tarta?",
+    "Yo ese día no puedo, ¿lo movemos al sábado?",
+    "Nadie: … Yo: FELIZ CUMPLE 🎉🎉🎉🎉",
+    "Llego 20 min tarde, pedid vosotros",
+    "¿El bizum del regalo a quién se lo hago? 👀",
+    "Sube la foto al grupo que no la tengo",
+    "Estoy dentro, pero me tengo que ir pronto",
+    "Pizza o menú del día. Votad y no os quejéis luego",
+    "Que sí, que voy. Dejad de mencionarme",
+    "El regalo lo pago yo y luego me lo pasáis",
+    "¿Alguien tiene el contacto del sitio?",
+    "Silencio… está escribiendo y no envía nada",
+    "Yo solo venía por la comida 🍕",
+    "POV: llevas 40 minutos esperando en la puerta",
+    "Grupo creado. Ahora a no hablar en él hasta el año que viene",
+    "Lo apunto en el calendario para no dejarlo plantado otra vez",
   ];
 
   const MONTHS_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -780,7 +1057,7 @@
       const [fm, fd] = z.from, [tm, td] = z.to;
       if (fm <= tm) {
         if ((m > fm || (m === fm && d >= fd)) && (m < tm || (m === tm && d <= td))) return z;
-      } else { // cruza el año
+      } else {
         if ((m > fm || (m === fm && d >= fd)) || (m < tm || (m === tm && d <= td))) return z;
       }
     }
@@ -792,7 +1069,6 @@
     return new Date(n.getFullYear(), n.getMonth(), n.getDate());
   }
 
-  /** días enteros hasta la próxima ocurrencia (0 = hoy, 1 = mañana) */
   function daysUntil(m, d) {
     const t = startOfToday();
     let next = new Date(t.getFullYear(), m - 1, d);
@@ -812,6 +1088,14 @@
     return `${d} de ${MONTHS_ES[m - 1]} · ${WEEKDAYS_ES[dt.getDay()]}`;
   }
 
+  function shortStamp(m, d) {
+    return `${d} ${MONTHS_ES[m - 1].slice(0, 3)} · 09:00`;
+  }
+
+  function slug(name) {
+    return name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+  }
+
   /* ================= datos derivados ================= */
   PEOPLE.forEach(p => {
     p.days = daysUntil(p.month, p.day);
@@ -827,14 +1111,12 @@
   if (todayPeople.length) document.body.classList.add("is-birthday");
 
   /* ================= cabecera ================= */
-  document.getElementById("statCount").textContent = PEOPLE.length;
-  document.getElementById("statNames").textContent = PEOPLE.map(p => p.name).join(" · ");
+  document.getElementById("groupCount").textContent = PEOPLE.length;
   document.getElementById("statDays").textContent =
     isToday ? "¡hoy! 🎉" : (isTomorrow ? "mañana 🎈" : nextUp.days + " días");
+  document.getElementById("groupLine").textContent =
+    `${PEOPLE.length} participantes · ${todayPeople.length ? "todos pendientes de la tarta" : "3 en línea"}`;
   document.getElementById("year").textContent = new Date().getFullYear();
-  if (todayPeople.length) {
-    document.getElementById("kicker").textContent = "🎉 ¡Hay cumple hoy! 🎉";
-  }
 
   /* ================= héroe ================= */
   document.getElementById("heroName").innerHTML =
@@ -848,28 +1130,13 @@
     tag.classList.add("party");
     tag.innerHTML = `<span class="dot"></span> ¡Es hoy! · a soplar velas`;
     document.getElementById("heroQuote").textContent =
-      `«Hoy toca torta, abrazos y una canción desafinada para ${nextUp.name}»`;
+      `«Hoy toca tarta, abrazos y una canción desafinada para ${nextUp.name}»`;
   } else if (isTomorrow) {
     document.getElementById("heroQuote").textContent =
       `«Mañana es el gran día de ${nextUp.name}: deja la tarta cerca del frigorífico»`;
-  }
-
-  const MONTH_WISHES = {
-    0: "«Año nuevo, cumpleaños nuevos: que no falte de nada»",
-    1: "«Febrero corto, pero con velas bien largas»",
-    2: "«Marzo viene cargado: Carmen, Chey y Gisela, tres tartas»",
-    3: "«Abril, aguas mil… y ganas de tarta»",
-    4: "«Mayo huele a flores y a bizcocho recién hecho»",
-    5: "«Junio: sol, playa y un cumple a final de mes»",
-    6: "«Julio es el mes fuerte: Xavi, Hugo y Nis»",
-    7: "«Agosto: calor, helado y cumple de Maria»",
-    8: "«Septiembre vuelve a la rutina… pero sin perder el confeti»",
-    9: "«Octubre, hojas y ganas de celebrar»",
-    10: "«Noviembre: Mou apaga las velas con su fuego»",
-    11: "«Diciembre: luces, turrón y cuenta atrás para los siguientes»",
-  };
-  if (!isToday && !isTomorrow && MONTH_WISHES[startOfToday().getMonth()]) {
-    document.getElementById("heroQuote").textContent = MONTH_WISHES[startOfToday().getMonth()];
+  } else if (nextUp.days <= 7) {
+    document.getElementById("heroQuote").textContent =
+      `«Queda nada para ${nextUp.name}. Alguien que compre velas, por favor»`;
   }
 
   function tick() {
@@ -890,8 +1157,8 @@
   tick();
   setInterval(tick, 1000);
 
-  /* recarga automática al cambiar de día (para que la cuenta atrás no se quede vieja) */
-  let currentDayKey = new Date().toDateString();
+  /* recarga al cambiar de día para que la cuenta atrás no se quede vieja */
+  const currentDayKey = new Date().toDateString();
   setInterval(() => {
     if (new Date().toDateString() !== currentDayKey) location.reload();
   }, 60000);
@@ -917,57 +1184,106 @@
     upnextHost.appendChild(chip);
   });
 
-  function slug(name) {
-    return name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+  /* ================= reacciones guardadas ================= */
+  const RX_KEY = "cumples-reacciones-v1";
+  const RX_SET = ["🎉", "😂", "❤️", "🍰"];
+  let rxStore = {};
+  try { rxStore = JSON.parse(localStorage.getItem(RX_KEY) || "{}") || {}; } catch (err) { rxStore = {}; }
+
+  function hash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return Math.abs(h);
+  }
+
+  function saveRx() {
+    try { localStorage.setItem(RX_KEY, JSON.stringify(rxStore)); } catch (err) { /* modo privado: se queda en memoria */ }
   }
 
   /* ================= tarjetas ================= */
   const grid = document.getElementById("grid");
   sorted.forEach((p, i) => {
+    const id = slug(p.name);
     const card = document.createElement("article");
-    card.className = "card" + (p.days === 0 ? " today" : (i === 0 ? " next" : ""));
-    card.id = "card-" + slug(p.name);
+    card.className = "msg" + (p.days === 0 ? " today" : (i === 0 ? " next" : ""));
+    card.id = "card-" + id;
     card.style.setProperty("--accent", p.accent);
-    card.style.animationDelay = (0.08 * i + 0.1) + "s";
+    card.style.setProperty("--tilt", (i % 2 === 0 ? "-0.55deg" : "0.55deg"));
+    card.style.animationDelay = (0.06 * i + 0.08) + "s";
 
-    let badge;
-    if (p.days === 0) badge = `<span class="days today">¡Hoy es suyo! 🎉</span>`;
-    else if (p.days === 1) badge = `<span class="days">¡Mañana! 🎈</span>`;
+    let badge, sticker = "";
+    if (p.days === 0) { badge = `<span class="days today">¡Hoy! 🎉</span>`; sticker = "¡es hoy!"; }
+    else if (p.days === 1) { badge = `<span class="days soon">¡Mañana! 🎈</span>`; sticker = "mañana"; }
+    else if (p.days <= 7) { badge = `<span class="days soon">⏳ ${p.days} días</span>`; sticker = "casi"; }
     else badge = `<span class="days">⏳ ${p.days} días</span>`;
+    if (!sticker && i === 0) sticker = "próximo";
 
-    const ribbon = p.days === 0 ? '<div class="ribbon">¡Hoy!</div>' : (i === 0 ? '<div class="ribbon">Próximo</div>' : "");
+    const rxHtml = RX_SET.map(e => {
+      const key = id + "|" + e;
+      const mine = (rxStore[key] || 0);
+      const base = 2 + (hash(p.name + e) % 11);
+      return `<button class="rx${mine ? " mine" : ""}" type="button" data-emoji="${e}" data-base="${base}"
+                aria-label="Reaccionar con ${e} al cumple de ${p.name}">${e} <span>${base + mine}</span></button>`;
+    }).join("");
 
     card.innerHTML = `
-      ${ribbon}
-      <div class="card-top">
+      ${sticker ? `<span class="sticker">${sticker}</span>` : ""}
+      <div class="msg-head">
         <div class="avatar" aria-hidden="true">${p.name.charAt(0)}</div>
         <div class="who">
           <h3>${p.emoji} ${p.name}</h3>
           <p>${longDate(p.month, p.day)}</p>
         </div>
       </div>
-      <div class="card-bottom">
-        ${badge}
-        <div class="zodiac"><span>${p.zodiac.sym}</span>${p.zodiac.name}</div>
+      <div class="bubble">
+        <p class="meme">${p.caption}</p>
+        <div class="bubble-foot">
+          ${badge}
+          <span class="zod">${p.zodiac.sym} ${p.zodiac.name}</span>
+        </div>
       </div>
-      <div class="card-actions">
-        <button class="ghost" type="button" data-action="celebrate" aria-label="Celebrar el cumpleaños de ${p.name}">🎉 Celebrar</button>
-        <button class="ghost" type="button" data-action="ics" aria-label="Añadir el cumpleaños de ${p.name} al calendario">📅 Calendario</button>
+      <div class="reactions">${rxHtml}</div>
+      <div class="msg-actions">
+        <button class="ghost" type="button" data-action="celebrate" aria-label="Felicitar a ${p.name}">🎉 Felicitar</button>
+        <button class="ghost" type="button" data-action="ics" aria-label="Añadir el cumple de ${p.name} al calendario">📅 Guardar</button>
       </div>`;
 
+    /* reacciones */
+    card.querySelectorAll(".rx").forEach(btn => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const emoji = btn.dataset.emoji;
+        const key = id + "|" + emoji;
+        rxStore[key] = (rxStore[key] || 0) + 1;
+        saveRx();
+        btn.querySelector("span").textContent = Number(btn.dataset.base) + rxStore[key];
+        btn.classList.add("mine");
+        btn.classList.remove("pop");
+        void btn.offsetWidth;
+        btn.classList.add("pop");
+        const r = btn.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top, 12, 5);
+      });
+    });
+
+    /* acciones */
     card.addEventListener("click", (ev) => {
       const btn = ev.target.closest("button[data-action]");
       const rect = card.getBoundingClientRect();
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 3;
       if (btn && btn.dataset.action === "ics") {
-        downloadIcs([p], `cumple-${slug(p.name)}.ics`);
+        downloadIcs([p], `cumple-${id}.ics`);
         return;
       }
       if (btn && btn.dataset.action === "celebrate") {
         burst(x, y, 70);
+        showToast(isToday ? `🎉 ¡Felicidades, ${p.name}!` : `🎈 Aviso enviado a ${p.name} (mentalmente)`);
       } else if (!btn) {
-        burst(x, y, 40);
+        burst(x, y, 36, 7);
       }
     });
 
@@ -1034,7 +1350,7 @@
   /* ================= acciones generales ================= */
   document.getElementById("icsAll").addEventListener("click", () => {
     downloadIcs(sorted, "cumples-pandilla.ics");
-    burst(innerWidth / 2, innerHeight * 0.25, 70);
+    burst(innerWidth / 2, innerHeight * 0.25, 60, 8);
   });
 
   document.getElementById("share").addEventListener("click", async () => {
@@ -1055,6 +1371,98 @@
     }
   });
 
+  /* spam de felicitaciones */
+  const SPAM_TEXTS = [
+    "FELIZ CUMPLE 🎉",
+    "🎂🎂🎂🎂",
+    "el mejor del grupo ❤️",
+    "¡tarta YA! 🍰",
+    "+1 al grupo 🎈",
+    "vamos a celebrarlo 🥳",
+    "¡otra vuelta! 🕺",
+    "mencionadme cuando haya comida 🍕",
+  ];
+  const spamLayer = document.getElementById("spamLayer");
+
+  function spamBubbles(n = 14) {
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement("span");
+      b.className = "spam-bubble";
+      b.textContent = SPAM_TEXTS[(Math.random() * SPAM_TEXTS.length) | 0];
+      b.style.left = (4 + Math.random() * 82) + "%";
+      b.style.setProperty("--r", ((Math.random() - 0.5) * 12).toFixed(1) + "deg");
+      b.style.animationDelay = (Math.random() * 0.7).toFixed(2) + "s";
+      b.style.fontSize = (13 + Math.random() * 6).toFixed(1) + "px";
+      spamLayer.appendChild(b);
+      setTimeout(() => b.remove(), 4300);
+    }
+  }
+
+  document.getElementById("spamBtn").addEventListener("click", () => {
+    spamBubbles(16);
+    burst(innerWidth / 2, innerHeight * 0.5, 70, 9);
+    showToast("🗯️ Spam enviado. Ahora toca felicitar de verdad");
+  });
+
+  /* ================= frases del grupo ================= */
+  const chatHost = document.getElementById("chatPhrases");
+  let lastPhraseText = "";
+
+  function pickPhrases(n) {
+    const pool = [...PHRASES];
+    const out = [];
+    while (out.length < n && pool.length) {
+      out.push(pool.splice((Math.random() * pool.length) | 0, 1)[0]);
+    }
+    return out;
+  }
+
+  function renderPhrases() {
+    chatHost.innerHTML = "";
+    const chosen = pickPhrases(5);
+    chosen.forEach((text, i) => {
+      const who = PEOPLE[(hash(text) + i) % PEOPLE.length];
+      const row = document.createElement("div");
+      row.className = "chat-msg" + (i % 2 ? " right" : "");
+      row.style.setProperty("--accent", who.accent);
+      row.style.animationDelay = (i * 0.07) + "s";
+      const time = `${9 + i}:${String((hash(text) % 50) + 10).slice(0, 2)}`;
+      row.innerHTML = `
+        <div class="chat-ava" aria-hidden="true">${who.name.charAt(0)}</div>
+        <div class="chat-bubble" role="button" tabindex="0">
+          <span class="chat-name">${who.name}</span>
+          ${text}
+          <span class="chat-time">${time}</span>
+        </div>`;
+      const bubble = row.querySelector(".chat-bubble");
+      const copy = () => copyPhrase(text);
+      bubble.addEventListener("click", copy);
+      bubble.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); copy(); } });
+      chatHost.appendChild(row);
+    });
+    lastPhraseText = chosen[chosen.length - 1] || "";
+  }
+
+  async function copyPhrase(text) {
+    lastPhraseText = text;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("📋 Frase copiada, pégala en el grupo");
+    } catch (err) {
+      showToast("Copia a mano: «" + text + "»");
+    }
+  }
+
+  document.getElementById("shufflePhrases").addEventListener("click", () => {
+    renderPhrases();
+    showToast("🗣️ Frases nuevas del chat");
+  });
+  document.getElementById("copyLast").addEventListener("click", () => {
+    if (lastPhraseText) copyPhrase(lastPhraseText);
+  });
+  renderPhrases();
+
+  /* ================= toast ================= */
   let toastTimer;
   function showToast(message) {
     const toast = document.getElementById("toast");
@@ -1064,15 +1472,29 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
   }
 
+  /* ================= papel pintado de chat ================= */
+  const DOODLE_EMOJI = ["🎂", "🎈", "🎉", "🍰", "🕯️", "🥳", "🎁", "❤️", "🍕", "🫶"];
+  const doodlesHost = document.getElementById("doodles");
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement("span");
+    d.className = "doodle";
+    d.textContent = DOODLE_EMOJI[i % DOODLE_EMOJI.length];
+    d.style.left = (Math.random() * 96) + "%";
+    d.style.top = (Math.random() * 96) + "%";
+    d.style.fontSize = (26 + Math.random() * 46) + "px";
+    d.style.transform = `rotate(${(Math.random() * 60 - 30).toFixed(0)}deg)`;
+    doodlesHost.appendChild(d);
+  }
+
   /* ================= globos ================= */
   const balloonsHost = document.getElementById("balloons");
   const BALLOON_EMOJI = ["🎈", "🎈", "🎈", "🩷", "💙", "💛", "💜"];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 9; i++) {
     const b = document.createElement("span");
     b.className = "balloon";
     b.textContent = BALLOON_EMOJI[i % BALLOON_EMOJI.length];
     b.style.left = (4 + Math.random() * 92) + "%";
-    b.style.fontSize = (34 + Math.random() * 26) + "px";
+    b.style.fontSize = (32 + Math.random() * 24) + "px";
     b.style.animationDuration = (14 + Math.random() * 12) + "s";
     b.style.animationDelay = (-Math.random() * 20) + "s";
     balloonsHost.appendChild(b);
@@ -1094,38 +1516,38 @@
   resize();
   addEventListener("resize", resize);
 
-  function burst(x, y, n = 90) {
+  function burst(x, y, n = 80, speedBoost = 9) {
     for (let i = 0; i < n; i++) {
       const angle = Math.random() * Math.PI * 2;
-      const speed = 4 + Math.random() * 9;
+      const speed = 3 + Math.random() * speedBoost;
       pieces.push({
         x, y,
         vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - 4,
-        size: 6 + Math.random() * 8,
+        vy: Math.sin(angle) * speed - 3,
+        size: 5 + Math.random() * 7,
         color: COLORS[(Math.random() * COLORS.length) | 0],
         rot: Math.random() * Math.PI,
         vr: (Math.random() - 0.5) * 0.3,
         life: 1,
-        decay: 0.008 + Math.random() * 0.01,
+        decay: 0.01 + Math.random() * 0.012,
         shape: Math.random() < 0.35 ? "circle" : "rect",
       });
     }
   }
 
-  function rain(n = 60) {
+  function rain(n = 40) {
     for (let i = 0; i < n; i++) {
       pieces.push({
         x: Math.random() * innerWidth,
         y: -20 - Math.random() * 200,
         vx: (Math.random() - 0.5) * 2,
         vy: 2 + Math.random() * 3,
-        size: 6 + Math.random() * 8,
+        size: 5 + Math.random() * 7,
         color: COLORS[(Math.random() * COLORS.length) | 0],
         rot: Math.random() * Math.PI,
         vr: (Math.random() - 0.5) * 0.25,
         life: 1,
-        decay: 0.004 + Math.random() * 0.006,
+        decay: 0.005 + Math.random() * 0.007,
         shape: Math.random() < 0.35 ? "circle" : "rect",
       });
     }
@@ -1135,7 +1557,7 @@
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     for (let i = pieces.length - 1; i >= 0; i--) {
       const p = pieces[i];
-      p.vy += 0.16;              // gravedad
+      p.vy += 0.16;
       p.vx *= 0.99;
       p.x += p.vx;
       p.y += p.vy;
@@ -1164,22 +1586,22 @@
   /* celebración manual */
   document.getElementById("celebrate").addEventListener("click", (e) => {
     const r = e.currentTarget.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height / 2, 130);
-    burst(innerWidth * 0.2, innerHeight * 0.35, 60);
-    burst(innerWidth * 0.8, innerHeight * 0.35, 60);
+    burst(r.left + r.width / 2, r.top + r.height / 2, 110, 10);
+    burst(innerWidth * 0.18, innerHeight * 0.35, 50, 8);
+    burst(innerWidth * 0.82, innerHeight * 0.35, 50, 8);
+    spamBubbles(6);
     showToast(isToday ? `🎉 ¡Felicidades, ${nextUp.name}!` : `🎈 Contando los días para ${nextUp.name}…`);
   });
 
-  /* lluvia suave al cargar + bienvenida */
+  /* lluvia suave al cargar (el confeti de bienvenida) */
   setTimeout(() => {
-    rain(70);
-    burst(innerWidth / 2, innerHeight * 0.3, 110);
+    rain(60);
+    burst(innerWidth / 2, innerHeight * 0.3, 90, 9);
     if (todayPeople.length) {
-      burst(innerWidth * 0.3, innerHeight * 0.4, 80);
-      burst(innerWidth * 0.7, innerHeight * 0.4, 80);
+      burst(innerWidth * 0.3, innerHeight * 0.4, 70, 9);
+      burst(innerWidth * 0.7, innerHeight * 0.4, 70, 9);
     }
   }, 500);
-  setInterval(() => { if (pieces.length < 220) rain(18); }, 4500);
 </script>
 </body>
 </html>
