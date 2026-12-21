@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>🎉 La Pandilla · Revista oficial de cumpleaños</title>
-<meta name="description" content="La revista de cumpleaños de la pandilla: cuenta atrás, cromos de cada amigo, la ruleta de a quién le toca y el chat. Carmen, Chey, Gisela, Omy, Diana, Xavi, Hugo, Nis, Maria y Mou." />
+<meta name="description" content="La revista de cumpleaños de la pandilla: cuenta atrás, cromos de cada amigo, la ruleta de a quién le toca y el chat. Carmen, Chey, Gisela, Omy, Diana, Xavi, Hugo, Nis, Maria, Mou y Luna." />
 <meta name="theme-color" content="#fff5e6" />
 <meta property="og:title" content="🎉 La Pandilla · Revista oficial de cumpleaños" />
 <meta property="og:description" content="Exclusiva: alguien cumple pronto. Cromos, la ruleta de quién paga la tarta y noticias de última hora del grupo." />
@@ -1458,7 +1458,7 @@
           <div class="wa-ava" aria-hidden="true">🎂</div>
           <div class="wa-title">
             <strong>Cumples 🎂 La pandilla</strong>
-            <small id="waStatus">Carmen, Chey, Gisela, Omy y 6 más</small>
+            <small id="waStatus">Carmen, Chey, Gisela, Omy y 7 más</small>
           </div>
           <span class="wa-icons" aria-hidden="true">📹📞⋮</span>
         </div>
@@ -1562,6 +1562,11 @@
       stats: [["Hambre", 100], ["Puntualidad para comer", 99], ["Compartir patatas", 8]],
       deck: "Cumple un día después de Xavi y llega con hambre. Se recomienda pedir comida extra.",
       news: "Hugo pregunta si habrá comida. Spoiler: sí" },
+    { name: "Luna", month: 7, day: 17, accent: "#9fb4ff", emoji: "🌕", role: "la que contesta a las 3 de la mañana",
+      quote: "«¿Alguien despierto?»", power: "despertar a todo el grupo con un mensaje a las 3:14",
+      stats: [["Mensajes de madrugada", 100], ["Horas de sueño", 4], ["Contestaciones a las 3 AM", 93]],
+      deck: "A las 3:14 manda «¿alguien despierto?» al grupo. Nadie reconoce estar despierto, pero todos contestan.",
+      news: "Luna manda «¿alguien despierto?» a las 3:14. El grupo entero contesta" },
     { name: "Nis", month: 7, day: 21, accent: "#45dcf2", emoji: "🍉", role: "la de las fotos que nadie ve",
       quote: "«Luego las paso»", power: "hacer 300 fotos en una sola quedada",
       stats: [["Fotos hechas", 100], ["Fotos enviadas al grupo", 3], ["Ángulos imposibles", 88]],
@@ -1902,7 +1907,7 @@
         special: { Carmen: "Como siempre. Nadie sorprendido.", Mou: "Sitio y hora ya decididos. No se aceptan quejas.", Gisela: "Plan cancelado en 3, 2, 1…", Hugo: "El plan: comer. Fin." } },
       { id: "canta", label: "🎤 ¿Quién canta?", q: "¿Quién canta el cumpleaños feliz… en solitario?", verdict: (n) => `Canta el cumpleaños feliz en solitario: ${n}.`,
         generic: ["Afinado o no, se graba 🎤", "Nis lo grabará y nunca lo pasará", "Aplausos obligatorios"],
-        special: { Omy: "Con él, el cumpleaños feliz se convierte en concierto.", Diana: "Y de paso elige la siguiente canción.", Nis: "Por fin un vídeo en el que sale ella.", Maria: "Y al acabar, abrazo para todos." } },
+        special: { Omy: "Con él, el cumpleaños feliz se convierte en concierto.", Diana: "Y de paso elige la siguiente canción.", Nis: "Por fin un vídeo en el que sale ella.", Maria: "Y al acabar, abrazo para todos.", Luna: "Lo cantará a las 3:14 de la mañana. Con las luces apagadas." } },
     ];
     let mode = MODES[0];
     let rotation = 0;
@@ -2321,7 +2326,7 @@
       b.addEventListener("click", () => {
         person = p;
         pickHost.querySelectorAll("button").forEach(x => x.setAttribute("aria-checked", x === b ? "true" : "false"));
-        if (/\b(Carmen|Chey|Gisela|Omy|Diana|Xavi|Hugo|Nis|Maria|Mou)\b/.test(topIn.value + botIn.value)) useIdea();
+        if (/\b(Carmen|Chey|Gisela|Omy|Diana|Xavi|Hugo|Luna|Nis|Maria|Mou)\b/.test(topIn.value + botIn.value)) useIdea();
         else draw();
       });
       pickHost.appendChild(b);
@@ -2374,7 +2379,8 @@
         ["«Pon mi canción»", ["Diana"]], ["«Ven aquí, un abrazo»", ["Maria"]] ] },
       { q: "Son las 3:00 de la mañana. Tú…", a: [
         ["Sigues de fiesta", ["Omy", "Diana"]], ["Pidiendo algo de comer", ["Hugo"]],
-        ["Llevas horas en la cama", ["Gisela", "Carmen"]], ["Editando las 300 fotos", ["Nis"]] ] },
+        ["Llevas horas en la cama", ["Gisela", "Carmen"]], ["Editando las 300 fotos", ["Nis"]],
+        ["Escribiendo «¿alguien despierto?» a las 3:14", ["Luna"]] ] },
       { q: "Alguien propone votar dónde cenar…", a: [
         ["«Aquí no se vota»", ["Mou"]], ["«Ya he calculado cuánto sale»", ["Xavi"]],
         ["«¿Y si vamos a otro sitio ahora?»", ["Chey"]], ["«Lo que digáis, os quiero»", ["Maria"]] ] },
@@ -2433,6 +2439,7 @@
       Diana: ["Tu canción sonará tres veces. Las tres las pondrás tú.", "Hoy brillarás más que la bola de discoteca.", "Alguien tocará tu playlist. Los astros dicen: no lo permitas."],
       Xavi: ["Harás un bizum antes de que nadie lo pida.", "Las cuentas cuadrarán al céntimo. Como siempre.", "Alguien te deberá 3,50 €. Lo recordarás para siempre."],
       Hugo: ["Encontrarás comida donde nadie la esperaba.", "Llegarás justo a tiempo… para comer.", "Hoy compartirás una patata. Una."],
+      Luna: ["A las 3:14 mandarás «¿alguien despierto?» al grupo. Alguien contestará.", "Dormirás en tu propio cumple. Los astros lo aprueban.", "Te dirán que ya es tarde. Tú contestarás que aún es pronto."],
       Nis: ["Harás 300 fotos. El grupo verá 0.", "Hoy por fin pasarás las fotos de 2023. (No.)", "Tu mejor foto del día saldrá movida, pero será arte."],
       Maria: ["Darás un abrazo de siete minutos. Récord mundial.", "Alguien necesitará uno de tus abrazos. Ve preparada.", "Tu cariño cotiza hoy al alza."],
       Mou: ["Decidirás sitio y hora. Nadie se atreverá a votar.", "Hoy tu palabra será ley (como cada día).", "Alguien propondrá otro sitio. Los astros dicen: ignóralo."],
@@ -2516,6 +2523,7 @@
       ["Ya os he mandado el bizum", "Xavi", "es verdad (siempre)"],
       ["Vale, voy", "Gisela", "milagro"],
       ["Ahora lo miro", "", "no lo voy a mirar"],
+      ["¿Alguien despierto?", "Luna", "son las 3:14"],
     ];
     const list = $("dict");
     let offset = (Math.random() * DICT.length) | 0;
@@ -2547,7 +2555,8 @@
         ["Gisela", "Bueno, igual me paso"], ["Hugo", "¿Habrá comida?"],
         ["Xavi", "Bizum de 8 € cada uno para la tarta. El mío ya está."], ["Chey", "Yo llevo tarta. Tres, en realidad 🎂🎂🎂"],
         ["Nis", "Yo hago las fotos 📸"], ["Maria", "Y luego no las pasas 🙃"],
-        ["Omy", "Y después, after 🕺"], ["Diana", "La música la pongo yo. Fin del debate 💅"] ] },
+        ["Omy", "Y después, after 🕺"], ["Diana", "La música la pongo yo. Fin del debate 💅"],
+        ["Luna", "¿Y si lo celebramos a las 00:00? 🌙"] ] },
       { topic: "📸 Las fotos de la última quedada", msgs: [
         ["Maria", "Nis, ¿y las fotos del sábado?"], ["Nis", "Luego las paso"],
         ["Hugo", "Eso dijiste en agosto"], ["Nis", "Es que estoy eligiendo las mejores"],
@@ -2585,6 +2594,7 @@
       Diana: ["Solo si pongo yo la música 💅", "Pon mi canción"],
       Xavi: ["Hecho. Bizum enviado 💸", "Sale a 4,75 € cada uno"],
       Hugo: ["¿Hay comida?", "Yo me apunto si hay patatas"],
+      Luna: ["¿Estáis despiertos? 🌙", "Yo a estas horas ya estoy despierta"],
       Nis: ["Luego te paso las fotos 📸", "Espera, que hago una foto"],
       Maria: ["Ven aquí, un abrazo 🤗", "Os quiero mucho 💖"],
       Mou: ["Ya lo he decidido yo.", "Aquí no se vota."],
